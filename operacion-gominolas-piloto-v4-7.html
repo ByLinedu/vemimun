@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Operación Gominolas · València: Fil d'Històries</title>
+  <style>
+    :root {
+      --bg-sand: #faf7f2;
+      --bg-card: #ffffff;
+      --bg-muted: #f2ede4;
+      --border-soft: #e3dacb;
+      --text-main: #1d2731;
+      --text-muted: #52606d;
+      --med-900: #0f3b4c;
+      --med-800: #16546c;
+      --med-100: #e2eff4;
+      --terra-700: #a84220;
+      --terra-600: #c8542d;
+      --terra-100: #fbe7e0;
+      --ok-bg: #e6f4ea;
+      --ok-text: #136537;
+      --warn-bg: #fef4e2;
+      --warn-text: #854d0e;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-sm: 0 2px 10px rgba(15, 59, 76, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-sand);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, sans-serif;
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    button, input, textarea, select { font-family: inherit; color: inherit; }
+    button { cursor: pointer; }
+
+    .topbar {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-soft);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-group { display: flex; align-items: center; gap: 12px; }
+
+
+    .brand-logo-img {
+      height: 44px;
+      width: auto;
+      max-width: 150px;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
+    }
+    .challenge-box {
+      background: #f4f8fb;
+      border: 1.5px solid #b6d4e3;
+      border-left: 5px solid var(--med-800);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      margin-top: 14px;
+    }
+    .challenge-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    @media (min-width: 640px) {
+      .challenge-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .challenge-pill {
+      background: #ffffff;
+      border: 1px solid #d4e5ee;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+    }
+    .footer-logo-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .brand-emblem {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--med-900), var(--terra-600));
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .brand-title { margin: 0; font-size: 1.18rem; font-weight: 800; color: var(--med-900); }
+    .brand-sub { margin: 2px 0 0; font-size: 0.8rem; color: var(--text-muted); }
+
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .lang-switch {
+      display: inline-flex;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg-muted);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 11px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .lang-btn.active { background: var(--med-900); color: #ffffff; }
+
+    .thread-pill {
+      background: var(--med-100);
+      color: var(--med-900);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid #c7dfea;
+    }
+
+    .btn {
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      padding: 9px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--med-800); color: #ffffff; }
+    .btn-primary:hover { background: var(--med-900); }
+    .btn-accent { background: var(--terra-600); color: #ffffff; }
+    .btn-accent:hover { background: var(--terra-700); }
+    .btn-secondary { background: var(--bg-muted); color: var(--text-main); border-color: var(--border-soft); }
+    .btn-secondary:hover { background: #e7dfd0; }
+    .btn-soft-accent { background: var(--terra-100); color: var(--terra-700); border-color: #f3c4b4; }
+
+    .progress-strip { max-width: 1200px; margin: 0 auto; padding: 0 18px 12px; }
+    .progress-track { height: 10px; background: var(--bg-muted); border-radius: 999px; overflow: hidden; border: 1px solid var(--border-soft); }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--med-800), var(--terra-600)); transition: width 0.3s ease; }
+
+    .status-banner-wrap { max-width: 1200px; margin: 14px auto 0; padding: 0 18px; }
+    .status-banner { display: none; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: var(--radius-md); font-size: 0.9rem; font-weight: 600; border: 1px solid transparent; }
+    .status-banner.visible { display: flex; }
+    .status-banner.info { background: var(--med-100); color: var(--med-900); border-color: #c2dce6; }
+    .status-banner.success { background: var(--ok-bg); color: var(--ok-text); border-color: #b7e1c4; }
+    .status-banner.warning { background: var(--warn-bg); color: var(--warn-text); border-color: #f4d498; }
+    .status-close { background: transparent; border: none; font-size: 0.82rem; font-weight: 700; text-decoration: underline; }
+
+    .main-grid { max-width: 1200px; margin: 16px auto 36px; padding: 0 18px; display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start; }
+    @media (min-width: 920px) { .main-grid { grid-template-columns: 350px 1fr; } }
+
+    .card { background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: 18px; }
+    .section-kicker { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--terra-700); margin: 0 0 4px; }
+    .card-title { margin: 0 0 10px; font-size: 1.25rem; font-weight: 800; color: var(--med-900); }
+
+    .stops-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .stop-item { width: 100%; text-align: left; background: var(--bg-sand); border: 1.5px solid var(--border-soft); border-radius: var(--radius-md); padding: 12px 14px; }
+    .stop-item.selected { background: var(--med-100); border-color: var(--med-800); }
+    .stop-item.locked { opacity: 0.68; background: #f6f4ef; }
+    .stop-item-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .stop-num { font-size: 0.78rem; font-weight: 800; color: var(--med-800); }
+    .badge { font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+    .badge-done { background: var(--ok-bg); color: var(--ok-text); }
+    .badge-active { background: var(--terra-100); color: var(--terra-700); }
+    .badge-locked { background: #e6e8eb; color: #4a5568; }
+    .stop-name { margin: 4px 0 2px; font-size: 0.98rem; font-weight: 700; }
+    .stop-zone { font-size: 0.8rem; color: var(--text-muted); }
+
+    .right-column { display: flex; flex-direction: column; gap: 18px; }
+    .hito-header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--border-soft); }
+
+    .story-box { background: #fffaf3; border-left: 4px solid var(--terra-600); border-radius: 10px; padding: 13px 15px; margin-top: 12px; }
+    .family-prompt { background: var(--med-100); border: 1px solid #c2dce6; border-radius: var(--radius-md); padding: 12px 14px; margin-top: 12px; font-size: 0.9rem; color: var(--med-900); }
+
+    .dua-box { background: var(--bg-sand); border: 1px solid var(--border-soft); border-radius: var(--radius-md); padding: 14px; margin-top: 12px; }
+    .dua-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .dua-label { font-size: 0.8rem; font-weight: 800; color: var(--med-900); text-transform: uppercase; letter-spacing: 0.04em; }
+    .easy-read-text { margin: 0; font-size: 0.96rem; }
+
+    .guided-reader { display: none; margin-top: 10px; padding: 12px; border-radius: 10px; background: #ffffff; border: 1.5px solid var(--med-800); }
+    .guided-reader.visible { display: block; }
+    .guided-sentence { font-size: 1.05rem; font-weight: 700; color: var(--med-900); margin: 0 0 10px; }
+
+    .haptic-panel { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 12px; background: #f8fafc; border: 1px solid #d9e4ec; border-radius: var(--radius-md); padding: 14px; }
+    @media (min-width: 640px) { .haptic-panel { grid-template-columns: 148px 1fr; align-items: center; } }
+    .haptic-svg-box { width: 148px; height: 148px; border-radius: 14px; background: #ffffff; border: 2px solid var(--med-900); display: flex; align-items: center; justify-content: center; margin: 0 auto; padding: 8px; }
+    .haptic-svg-box svg { width: 100%; height: 100%; display: block; }
+
+    .hints-box { margin-top: 12px; background: var(--warn-bg); border: 1px solid #f2cf8d; border-radius: var(--radius-md); padding: 12px 14px; }
+    .hints-list { margin: 8px 0 0; padding-left: 18px; font-size: 0.88rem; color: #5c3706; }
+
+    .validation-box { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border-soft); }
+    .validation-modes { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+    .mode-btn { padding: 8px 12px; border-radius: 10px; font-size: 0.84rem; font-weight: 700; background: var(--bg-sand); border: 1.5px solid var(--border-soft); }
+    .mode-btn.active { background: var(--med-900); color: #ffffff; border-color: var(--med-900); }
+    .mode-panel { background: var(--bg-sand); border: 1px solid var(--border-soft); border-radius: var(--radius-md); padding: 14px; }
+
+    .field-label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 6px; }
+    .text-input, .text-area { width: 100%; border: 1.5px solid #cfc4b2; border-radius: 10px; padding: 10px 12px; font-size: 0.92rem; background: #ffffff; }
+    .gps-readout { margin-top: 10px; font-size: 0.86rem; font-weight: 600; color: var(--med-900); background: #ffffff; border: 1px dashed #9cb8c4; border-radius: 10px; padding: 10px 12px; }
+    .note-row { margin-top: 12px; }
+    .action-footer { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+
+    .save-panel { margin-top: 12px; padding: 12px; border-radius: var(--radius-md); background: var(--bg-sand); border: 1px solid var(--border-soft); }
+    .code-box { display: none; margin-top: 10px; }
+    .code-box.visible { display: block; }
+
+    .logbook-entries { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .log-entry { background: var(--bg-sand); border: 1px solid var(--border-soft); border-radius: var(--radius-md); padding: 12px 14px; }
+    .log-entry-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; font-size: 0.86rem; font-weight: 800; color: var(--med-900); }
+    .log-entry-body { margin: 6px 0 0; font-size: 0.86rem; }
+
+    .final-summary-card { display: none; background: linear-gradient(135deg, #f3faf6 0%, #eef6fa 100%); border: 2px solid #8bc5a3; border-radius: var(--radius-lg); padding: 18px; margin-top: 14px; }
+    .final-summary-card.visible { display: block; }
+
+    .reset-confirm-box { display: none; background: var(--warn-bg); border: 1.5px solid #eab308; border-radius: var(--radius-md); padding: 12px 14px; margin-top: 10px; font-size: 0.86rem; }
+    .reset-confirm-box.visible { display: block; }
+
+    .footer-auth { max-width: 1200px; margin: 0 auto 32px; padding: 0 18px; font-size: 0.82rem; color: var(--text-muted); }
+
+    @media print {
+      .topbar, .status-banner-wrap, .main-grid > aside, #activeStopCard, .validation-box, .save-panel, .btn, .reset-confirm-box { display: none !important; }
+      .main-grid { display: block; margin: 0; padding: 0; }
+      .final-summary-card { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <img src="https://raw.githubusercontent.com/ByLinedu/formaciones/main/logo.svg" alt="Logo ByLinedu" class="brand-logo-img" onerror="this.style.display='none'; document.getElementById('brandFallbackBadge').style.display='flex';" />
+        <div class="brand-emblem" id="brandFallbackBadge" style="display:none;" aria-hidden="true">ByL</div>
+        <div>
+          <h1 class="brand-title" id="uiBrandTitle"></h1>
+          <p class="brand-sub" id="uiBrandSub"></p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" id="langCaBtn" class="lang-btn active" onclick="setLanguage('ca')">Valencià</button>
+          <button type="button" id="langEsBtn" class="lang-btn" onclick="setLanguage('es')">Castellano</button>
+        </div>
+        <span id="threadCounterBadge" class="thread-pill"></span>
+        <button type="button" id="restartBtn" class="btn btn-secondary" onclick="toggleResetConfirm(true)"></button>
+      </div>
+    </div>
+
+    <div class="progress-strip">
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="routeProgressBar">
+        <div id="routeProgressFill" class="progress-fill"></div>
+      </div>
+      <div id="resetConfirmBox" class="reset-confirm-box" role="region"></div>
+    </div>
+  </header>
+
+  <div class="status-banner-wrap">
+    <div id="statusBanner" class="status-banner info" role="status" aria-live="polite">
+      <span id="statusBannerText"></span>
+      <button type="button" class="status-close" id="statusCloseBtn" onclick="hideStatusBanner()"></button>
+    </div>
+  </div>
+
+  <main class="main-grid">
+    <aside class="card">
+      <p class="section-kicker" id="uiSidebarKicker"></p>
+      <h2 class="card-title" id="uiSidebarTitle"></h2>
+      <p id="uiSidebarIntro" style="margin: 0; font-size: 0.85rem; color: var(--text-muted);"></p>
+      <div id="stopsListContainer" class="stops-list"></div>
+
+      <div class="save-panel" aria-label="Guardar y cargar partida">
+        <div class="dua-label" id="uiSaveTitle" style="margin-bottom: 6px;"></div>
+        <p id="uiSaveDesc" style="margin: 0 0 8px; font-size: 0.8rem; color: var(--text-muted);"></p>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+          <button type="button" class="btn btn-secondary" style="padding: 7px 10px; font-size: 0.8rem;" id="exportJsonBtn" onclick="exportSaveJson()"></button>
+          <button type="button" class="btn btn-secondary" style="padding: 7px 10px; font-size: 0.8rem;" id="importJsonBtn" onclick="document.getElementById('importJsonFile').click()"></button>
+          <button type="button" class="btn btn-secondary" style="padding: 7px 10px; font-size: 0.8rem;" id="toggleCodeBtn" onclick="toggleCodeBox()"></button>
+        </div>
+        <input type="file" id="importJsonFile" accept="application/json,.json" style="display:none" onchange="importSaveJson(event)" />
+        <div id="codeBox" class="code-box">
+          <textarea id="saveCodeArea" rows="3" class="text-area" style="font-size:0.78rem;"></textarea>
+          <div style="margin-top:6px; display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" style="padding:6px 10px; font-size:0.78rem;" id="copyCodeBtn" onclick="copySaveCode()"></button>
+            <button type="button" class="btn btn-accent" style="padding:6px 10px; font-size:0.78rem;" id="loadCodeBtn" onclick="loadSaveCode()"></button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="right-column">
+      <section id="activeStopCard" class="card"></section>
+
+      <section class="card">
+        <p class="section-kicker" id="uiLogKicker"></p>
+        <h2 class="card-title" id="uiLogTitle"></h2>
+        <p id="uiLogIntro" style="margin: 0; font-size: 0.86rem; color: var(--text-muted);"></p>
+
+        <div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px;">
+          <button type="button" class="btn btn-secondary" id="downloadLogBtn" onclick="downloadLogbookTxt()"></button>
+          <button type="button" class="btn btn-secondary" id="printLogBtn" onclick="window.print()"></button>
+        </div>
+
+        <div id="logbookEntries" class="logbook-entries"></div>
+
+        <div id="finalSummaryCard" class="final-summary-card" aria-live="polite">
+          <p class="section-kicker" style="color: var(--ok-text);" id="uiSummaryKicker"></p>
+          <h3 style="margin: 0 0 8px; font-size: 1.2rem; color: var(--med-900);" id="uiSummaryTitle"></h3>
+          <div id="finalSummaryBody" style="font-size: 0.9rem;"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+    <footer class="footer-auth">
+    <div class="footer-logo-row">
+      <img src="https://raw.githubusercontent.com/ByLinedu/formaciones/main/logo.svg" alt="ByLinedu" style="height:28px;width:auto;object-fit:contain;" onerror="this.style.display='none';" />
+      <span id="uiFooterAuth"></span>
+    </div>
+    <p id="uiFooterBib" style="margin:4px 0 0;font-size:0.8rem;color:var(--text-muted);"></p>
+    <p id="uiFooterWeb" style="margin:2px 0 0;font-size:0.8rem;color:var(--text-muted);"></p>
+  </footer>
+
+  <script>
+    const PACK_META = {
+      packId: 'vemimun-piloto-d1-d6',
+      version: 1,
+      expansionsPlanned: [
+        'exp-07-olivereta',
+        'exp-10-12-sur-mar',
+        'exp-14-17-norte-huerta',
+        'exp-18-19-oeste-litoral'
+      ]
+    };
+
+    const I18N = {
+      ca: {
+        brandTitle: "Operación Gominolas · València: Fil d'Històries",
+        brandSub: "Piloto seqüencial (Districtes 1–6) · VEMIMUN · Carrer i casa (DUA)",
+        threads: (n, t) => `Districtes completats: ${n} / ${t}`,
+        restart: 'Reiniciar partida',
+        resetConfirm: 'Segur que vols reiniciar la partida? S’esborraran els districtes, pistes i notes locals.',
+        resetYes: 'Sí, reiniciar des del Districte 1',
+        resetCancel: 'Cancel·lar',
+        close: 'Ocultar',
+        sidebarKicker: 'Ruta seqüencial del llibre',
+        sidebarTitle: 'Districtes 1–6 (Piloto)',
+        sidebarIntro: 'Alterna Mateo y Sofía. Navegación libre entre distritos; se puede jugar en casa o en la calle sin perder el progreso.',
+        saveTitle: 'Guardar / Cargar partida (ByLinedu · local)',
+        saveDesc: 'Autoguardat en este navegador. També pots descarregar un .json o copiar un codi per passar-lo a un altre dispositiu.',
+        exportJson: 'Descarregar .json',
+        importJson: 'Carregar .json',
+        toggleCode: 'Codi / Còpia',
+        copyCode: 'Copiar codi',
+        loadCode: 'Restaurar codi',
+        logKicker: 'Memòria compartida',
+        logTitle: 'Quadern de Ruta Familiar',
+        logIntro: 'Registre dels districtes teixits, converses familiars i expansió preparada per a futures entregues.',
+        downloadLog: 'Descarregar quadern (.txt)',
+        printLog: 'Imprimir / Guardar PDF',
+        summaryKicker: 'Piloto completat (6 / 6 districtes)',
+        summaryTitle: "Resum Final — Operación Gominolas · València: Fil d'Històries (Districtes 1–6)",
+        stopOf: (o, t) => `Districte ${o} de ${t}`,
+        statusDone: 'Completat',
+        statusActive: 'Disponible',
+        statusLocked: 'Pendent',
+        badgeDone: 'Completat · Llaminadura segura',
+        badgeActive: 'Districte desbloquejat',
+        badgeLocked: 'Pendent',
+        storyLabel: 'Escena del llibre',
+        familyPromptLabel: 'Repte familiar (carrer i sofà)',
+        challengeTitle: 'Què fer en este districte (abans de validar)',
+        streetStepLabel: 'Pas al carrer',
+        homeStepLabel: 'Equivalent a casa',
+        duaLabel: 'Lectura fàcil · Enfocament DUA',
+        audioBtn: 'Escoltar àudio / veu',
+        guidedBtn: 'Lectura guiada visual',
+        stopSpeakBtn: 'Aturar',
+        guidedPrev: '← Anterior',
+        guidedNext: 'Següent →',
+        guidedClose: 'Tancar',
+        hintsTitle: (r, t) => `Pistes DUA escalonades (${r} / ${t} visibles)`,
+        nextHintBtn: 'Mostrar següent pista',
+        allHintsBtn: 'Totes les pistes mostrades',
+        noHintsYet: (t) => `Encara no has obert pistes (${t} disponibles).`,
+        lockNotice: (name, order, prev) => `<strong>Districte bloquejat:</strong> Per continuar cap a <strong>${name}</strong>, completa primer el <strong>Districte ${order}: ${prev}</strong>.`,
+        validationTitle: 'Validació del districte',
+        modeRemote: 'A casa / Remot (sense eixir)',
+        modeCode: 'Clau o detall del llibre',
+        modeGps: 'Geolocalització (GPS)',
+        remoteText: 'Mode inclusiu sense desplaçament: valida el districte des de casa o enllaçant amb qui és al carrer.',
+        codeLabel: 'Introdueix la clau del districte (o obri la 2a pista DUA)',
+        codePlaceholder: 'Ex. VELLUTERA-1',
+        gpsIntro: 'Comprova la distància aproximada en metres (requerix HTTPS en mòbils).',
+        gpsBtn: 'Comprovar distància GPS',
+        gpsRef: (lat, lng, r) => `Referència: ${lat}, ${lng} · Radi: ${r} m.`,
+        gpsReadout: (ts, d, name, r, ok) => `Última lectura (${ts}): a ${d} m de ${name} (≤ ${r} m · ${ok ? 'Dins del radi' : 'Fora del radi'}).`,
+        noteLabel: (name) => `Nota per al Quadern Familiar en ${name} (opcional)`,
+        notePlaceholder: 'Anota què heu comentat o quin detall heu trobat...',
+        completeBtn: 'Validar districte i guardar',
+        revalidateBtn: 'Ja completat · Revalidar',
+        nextStopBtn: (o) => `Anar al Districte ${o} →`,
+        seeSummaryBtn: 'Veure Quadern i Resum Final ↓',
+        noLogYetTitle: 'Encara no has completat cap districte',
+        noLogYetBody: 'Valida el Districte 1 (Ciutat Vella) per iniciar el quadern.',
+        logThreadLabel: (o, name, voice) => `Districte ${o}: ${name} · Veu: ${voice}`,
+        logNoteLabel: 'Nota familiar:',
+        noNote: 'Sense nota addicional.',
+        audioLocalOk: 'Reproduint àudio local de l’associació.',
+        audioTtsOk: 'Reproduint veu del navegador (fallback).',
+        audioFallbackNotice: 'No s’ha detectat àudio local ni veu TTS en este equip. S’ha activat la Lectura guiada visual perquè no et perdes res.',
+        savedJsonOk: 'Partida descarregada en .json.',
+        importedJsonOk: 'Partida carregada correctament.',
+        codeCopiedOk: 'Codi de partida copiat al porta-retalls.',
+        codeLoadedOk: 'Partida restaurada des del codi.',
+        codeInvalid: 'El codi no és vàlid o està danyat.',
+        expNote: 'Expansions preparades per a futures versions: Districte 7 (Olivereta), 10–12 (Sud i mar), 14–17 (Nord i horta) i 18–19 (Oest i litoral).',
+        bibRef: 'Referència bibliogràfica: López Ribelles, María. Operación Gominolas. Exlibric, ISBN 978-84-19520-54-8 (8419520543).',
+        webRef: 'Web del projecte: http://vemimun.bylinedu.org/',
+        footerAuth: 'Sobirania i autoria: arxiu local sense dependència de tercers · Base VEMIMUN / Associació ByLinedu · Llicència a definir per l’associació.'
+      },
+      es: {
+        brandTitle: "Operación Gominolas · València: Fil d'Històries",
+        brandSub: "Piloto secuencial (Distritos 1–6) · VEMIMUN · Calle y casa (DUA)",
+        threads: (n, t) => `Distritos completados: ${n} / ${t}`,
+        restart: 'Reiniciar partida',
+        resetConfirm: '¿Seguro que quieres reiniciar la partida? Se borrarán los distritos, pistas y notas locales.',
+        resetYes: 'Sí, reiniciar desde el Distrito 1',
+        resetCancel: 'Cancelar',
+        close: 'Ocultar',
+        sidebarKicker: 'Ruta secuencial del libro',
+        sidebarTitle: 'Distritos 1–6 (Piloto)',
+        sidebarIntro: 'Alterna Mateo y Sofía. Se puede jugar en casa o en la calle; futuras expansiones se sumarán sin borrar el avance.',
+        saveTitle: 'Guardar / Cargar partida (ByLinedu · local)',
+        saveDesc: 'Autoguardado en este navegador. También puedes descargar un .json o copiar un código para pasarla a otro equipo.',
+        exportJson: 'Descargar .json',
+        importJson: 'Cargar .json',
+        toggleCode: 'Código / Copia',
+        copyCode: 'Copiar código',
+        loadCode: 'Restaurar código',
+        logKicker: 'Memoria compartida',
+        logTitle: 'Cuaderno de Ruta Familiar',
+        logIntro: 'Registro de los distritos tejidos, conversaciones familiares y expansión lista para futuras entregas.',
+        downloadLog: 'Descargar cuaderno (.txt)',
+        printLog: 'Imprimir / Guardar PDF',
+        summaryKicker: 'Piloto completado (6 / 6 distritos)',
+        summaryTitle: "Resumen Final — Operación Gominolas · València: Fil d'Històries (Distritos 1–6)",
+        stopOf: (o, t) => `Distrito ${o} de ${t}`,
+        statusDone: 'Completado',
+        statusActive: 'Disponible',
+        statusLocked: 'Pendiente',
+        badgeDone: 'Completado · Gominola a salvo',
+        badgeActive: 'Distrito desbloqueado',
+        badgeLocked: 'Pendiente',
+        storyLabel: 'Escena del libro',
+        familyPromptLabel: 'Reto familiar (calle y sofá)',
+        challengeTitle: 'Qué hacer en este distrito (antes de validar)',
+        streetStepLabel: 'Paso en la calle',
+        homeStepLabel: 'Equivalente en casa',
+        duaLabel: 'Lectura fácil · Enfoque DUA',
+        audioBtn: 'Escuchar audio / voz',
+        guidedBtn: 'Lectura guiada visual',
+        stopSpeakBtn: 'Detener',
+        guidedPrev: '← Anterior',
+        guidedNext: 'Siguiente →',
+        guidedClose: 'Cerrar',
+        hintsTitle: (r, t) => `Pistas DUA escalonadas (${r} / ${t} visibles)`,
+        nextHintBtn: 'Mostrar siguiente pista',
+        allHintsBtn: 'Todas las pistas mostradas',
+        noHintsYet: (t) => `Aún no has abierto pistas (${t} disponibles).`,
+        lockNotice: (name, order, prev) => `<strong>Distrito bloqueado:</strong> Para continuar hacia <strong>${name}</strong>, completa primero el <strong>Distrito ${order}: ${prev}</strong>.`,
+        validationTitle: 'Validación del distrito',
+        modeRemote: 'En casa / Remoto (sin salir)',
+        modeCode: 'Clave o detalle del libro',
+        modeGps: 'Geolocalización (GPS)',
+        remoteText: 'Modo inclusivo sin desplazamiento: valida el distrito desde casa o enlazando con quien esté en la calle.',
+        codeLabel: 'Introduce la clave del distrito (o abre la 2.ª pista DUA)',
+        codePlaceholder: 'Ej. VELLUTERA-1',
+        gpsIntro: 'Comprueba la distancia aproximada en metros (requiere HTTPS en móviles).',
+        gpsBtn: 'Comprobar distancia GPS',
+        gpsRef: (lat, lng, r) => `Referencia: ${lat}, ${lng} · Radio: ${r} m.`,
+        gpsReadout: (ts, d, name, r, ok) => `Última lectura (${ts}): a ${d} m de ${name} (≤ ${r} m · ${ok ? 'Dentro del radio' : 'Fuera del radio'}).`,
+        noteLabel: (name) => `Nota para el Cuaderno Familiar en ${name} (opcional)`,
+        notePlaceholder: 'Anota qué habéis comentado o qué detalle habéis encontrado...',
+        completeBtn: 'Validar distrito y guardar',
+        revalidateBtn: 'Ya completado · Revalidar',
+        nextStopBtn: (o) => `Ir al Distrito ${o} →`,
+        seeSummaryBtn: 'Ver Cuaderno y Resumen Final ↓',
+        noLogYetTitle: 'Aún no has completado ningún distrito',
+        noLogYetBody: 'Valida el Distrito 1 (Ciutat Vella) para iniciar el cuaderno.',
+        logThreadLabel: (o, name, voice) => `Distrito ${o}: ${name} · Voz: ${voice}`,
+        logNoteLabel: 'Nota familiar:',
+        noNote: 'Sin nota adicional.',
+        audioLocalOk: 'Reproduciendo audio local de la asociación.',
+        audioTtsOk: 'Reproduciendo voz del navegador (respaldo).',
+        audioFallbackNotice: 'No se detectó audio local ni voz TTS en este equipo. Se ha activado la Lectura guiada visual para no perder el relato.',
+        savedJsonOk: 'Partida descargada en .json.',
+        importedJsonOk: 'Partida cargada correctamente.',
+        codeCopiedOk: 'Código de partida copiado al portapapeles.',
+        codeLoadedOk: 'Partida restaurada desde el código.',
+        codeInvalid: 'El código no es válido o está dañado.',
+        expNote: 'Expansiones preparadas para futuras entregas: Distrito 7 (Olivereta), 10–12 (Sur y mar), 14–17 (Norte y huerta) y 18–19 (Oeste y litoral).',
+        bibRef: 'Referencia bibliográfica: López Ribelles, María. Operación Gominolas. Exlibric, ISBN 978-84-19520-54-8 (8419520543).',
+        webRef: 'Web del proyecto: http://vemimun.bylinedu.org/',
+        footerAuth: 'Soberanía y autoría: archivo local sin dependencia de terceros · Base VEMIMUN / Asociación ByLinedu · Licencia a definir por la asociación.'
+      }
+    };
+
+    const DISTRICTS = [
+      {
+        id: 'd-01', order: 1, voice: 'Mateo',
+        lat: 39.4746, lng: -0.3783, radiusMeters: 350,
+        acceptedCodes: ['VELLUTERA-1', 'CIUTAT-VELLA', 'FIL-1'],
+        audioSrc: { ca: 'audio/d-01-ca.mp3', es: 'audio/d-01-es.mp3' },
+        imageSrc: 'img/1.png',
+        hapticSvg: `<svg viewBox="0 0 120 120" role="img" aria-label="Isotipo geométrico distrito 1"><rect x="8" y="8" width="104" height="104" rx="14" fill="none" stroke="#9ec5d4" stroke-width="2.5"/><polygon points="24,92 24,28 74,92" fill="none" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/><circle cx="82" cy="44" r="16" fill="none" stroke="#f5b8a3" stroke-width="5"/></svg>`,
+        ca: {
+          name: 'Districte 1 · Ciutat Vella', zone: 'Centre històric · La vellutera i el dossier',
+          story: 'El dossier del pare i el rastre d’una vellutera obrin la recerca: abans que els homes de negre troben la primera llaminadura, cal seguir les pistes entre Sant Francesc, la Xerea, la Seu, el Carme i el Mercat. Cada carrer conserva un detall tèxtil, un portal o una inscripció que ajuda a reconstruir la història compartida de la ciutat.',
+          streetStep: 'Observa un detall en una façana, portal o rètol històric entre el Mercat Central, la Llotja o la Seu.',
+          homeStep: 'Busca en un mapa o llibre de València un racó antic i comenta quin detall us agradaria visitar.',
+          familyPrompt: 'Al carrer: busca un detall en una façana o un rètol del centre. A casa: quin racó antic de València us agradaria ensenyar a qui no el coneix?',
+          easyRead: 'Ciutat Vella és el nucli històric de València. Mateo i Sofía comencen ací la partida cooperant per a no perdre el fil.',
+          hapticTitle: 'Isotip hàptic 1: Escaire i cercle de traçat',
+          hapticAudio: 'Símbol geomètric distintiu del districte (útil per a targetes impreses en relleu/EVA o identificació visual ràpida).',
+          hints: [
+            'Pista 1: Nucli històric on se situa la Llotja i el Mercat Central.',
+            'Pista 2 (Clau): VELLUTERA-1.',
+            'Pista 3: Pots validar en mode "A casa / Remot".'
+          ],
+          threadSummary: 'Inici del fil a Ciutat Vella: memòria de barri i lectura compartida.'
+        },
+        es: {
+          name: 'Distrito 1 · Ciutat Vella', zone: 'Centro histórico · La vellutera y el dossier',
+          story: 'El dossier del padre y el rastro de una vellutera abren la búsqueda: antes de que los hombres de negro hallen la primera gominola, hay que seguir las pistas entre Sant Francesc, Xerea, La Seu, El Carme y El Mercat. Cada calle conserva un detalle textil, un portal o una inscripción que ayuda a reconstruir la historia compartida de la ciudad.',
+          streetStep: 'Observa un detalle en una fachada, portal o rótulo histórico entre el Mercado Central, la Lonja o La Seu.',
+          homeStep: 'Busca en un mapa o libro de València un rincón antiguo y comenta qué detalle os gustaría visitar.',
+          familyPrompt: 'En la calle: busca un detalle en una fachada o rótulo del centro. En casa: ¿qué rincón antiguo de València os gustaría enseñar a quien no lo conoce?',
+          easyRead: 'Ciutat Vella es el núcleo histórico de València. Mateo y Sofía empiezan aquí la partida cooperando para no perder el hilo.',
+          hapticTitle: 'Isotipo háptico 1: Escuadra y círculo de trazado',
+          hapticAudio: 'Símbolo geométrico distintivo del distrito (útil para fichas impresas en relieve/EVA o identificación visual rápida).',
+          hints: [
+            'Pista 1: Núcleo histórico donde se sitúan la Lonja y el Mercado Central.',
+            'Pista 2 (Clave): VELLUTERA-1.',
+            'Pista 3: Puedes validar en modo "En casa / Remoto".'
+          ],
+          threadSummary: 'Inicio del hilo en Ciutat Vella: memoria de barrio y lectura compartida.'
+        }
+      },
+      {
+        id: 'd-02', order: 2, voice: 'Sofía',
+        lat: 39.4685, lng: -0.3698, radiusMeters: 350,
+        acceptedCodes: ['EIXAMPLE-2', 'DRAGONES', 'FIL-2'],
+        audioSrc: { ca: 'audio/d-02-ca.mp3', es: 'audio/d-02-es.mp3' },
+        imageSrc: 'img/2.png',
+        hapticSvg: `<svg viewBox="0 0 120 120" role="img" aria-label="Isotipo geométrico distrito 2"><rect x="8" y="8" width="104" height="104" rx="14" fill="none" stroke="#9ec5d4" stroke-width="2.5"/><rect x="24" y="24" width="30" height="30" fill="none" stroke="#ffffff" stroke-width="4.5"/><rect x="66" y="66" width="30" height="30" fill="none" stroke="#f5b8a3" stroke-width="4.5"/><line x1="54" y1="39" x2="66" y2="81" stroke="#ffffff" stroke-width="4"/></svg>`,
+        ca: {
+          name: 'Districte 2 · Eixample', zone: 'Pla del Remei · Geometria i façanes',
+          story: 'Sofía passa del soroll del centre al traçat regular de l’Eixample. Entre façanes modernistes i la casa dels dracs, observa com canvia l’escala de la ciutat: els xamfrans, els balcons de ferro forjat i els ritmes repetits marquen una altra manera de caminar.',
+          streetStep: 'Compara un xamfrà o una façana modernista amb un tram recte del carrer.',
+          homeStep: 'Dibuixa o anota dos formes geomètriques que vegeu en fotos o records de l’Eixample.',
+          familyPrompt: 'Al carrer: compara una línia recta amb un motiu decoratiu. A casa: què us crida més l’atenció d’un edifici, la seua funció o el seu dibuix?',
+          easyRead: 'L’Eixample mostra carrers rectes i façanes singulars. Sofía aporta atenció al detall per a localitzar la següent pista.',
+          hapticTitle: 'Isotip hàptic 2: Quadrats desplaçats i eix diagonal',
+          hapticAudio: 'Dos quadrats en relleu units per una diagonal geomètrica.',
+          hints: [
+            'Pista 1: Districte veí del centre amb el Pla del Remei.',
+            'Pista 2 (Clau): EIXAMPLE-2.',
+            'Pista 3: Mode remot disponible si jugues des del sofà.'
+          ],
+          threadSummary: 'Segon fil a l’Eixample: observació arquitectònica i contrast urbà.'
+        },
+        es: {
+          name: 'Distrito 2 · Eixample', zone: 'Pla del Remei · Geometría y fachadas',
+          story: 'Sofía pasa del ruido del centro al trazado regular del Eixample. Entre fachadas modernistas y la casa de los dragones, observa cómo cambia la escala de la ciudad: los chaflanes, los balcones de hierro forjado y los ritmos repetidos marcan otra forma de caminar.',
+          streetStep: 'Compara un chaflán o una fachada modernista con un tramo recto de la calle.',
+          homeStep: 'Dibuja o anota dos formas geométricas que veáis en fotos o recuerdos del Eixample.',
+          familyPrompt: 'En la calle: compara una línea recta con un motivo decorativo. En casa: ¿qué os llama más la atención de un edificio, su función o su dibujo?',
+          easyRead: 'El Eixample muestra calles rectas y fachadas singulares. Sofía aporta atención al detalle para localizar la siguiente pista.',
+          hapticTitle: 'Isotipo háptico 2: Cuadrados desplazados y eje diagonal',
+          hapticAudio: 'Dos cuadrados en relieve unidos por una diagonal geométrica.',
+          hints: [
+            'Pista 1: Distrito vecino del centro con el Pla del Remei.',
+            'Pista 2 (Clave): EIXAMPLE-2.',
+            'Pista 3: Modo remoto disponible si juegas desde el sofá.'
+          ],
+          threadSummary: 'Segundo hilo en el Eixample: observación arquitectónica y contraste urbano.'
+        }
+      },
+      {
+        id: 'd-03', order: 3, voice: 'Mateo',
+        lat: 39.4712, lng: -0.3865, radiusMeters: 350,
+        acceptedCodes: ['EXTRAMURS-3', 'BORDA', 'FIL-3'],
+        audioSrc: { ca: 'audio/d-03-ca.mp3', es: 'audio/d-03-es.mp3' },
+        imageSrc: 'img/3.png',
+        hapticSvg: `<svg viewBox="0 0 120 120" role="img" aria-label="Isotipo geométrico distrito 3"><rect x="8" y="8" width="104" height="104" rx="14" fill="none" stroke="#9ec5d4" stroke-width="2.5"/><path d="M22 86 L60 32 L98 86 Z" fill="none" stroke="#ffffff" stroke-width="4.5"/><line x1="22" y1="86" x2="98" y2="86" stroke="#f5b8a3" stroke-width="4.5"/></svg>`,
+        ca: {
+          name: 'Districte 3 · Extramurs', zone: 'Vores de la ciutat · Transició',
+          story: 'Mateo coordina el pas per Extramurs, on la ciutat creixia més enllà de les antigues muralles. El fil convida a notar els canvis de ritme entre carrers estrets i avingudes, on conviuen equipaments veïnals, escoles i memòria de transició.',
+          streetStep: 'Fixa’t en un pas de vianants, una plaça o un jardí de barri i anota el seu ambient.',
+          homeStep: 'Recordeu en família un canvi de barri o un trajecte quotidià que haja canviat amb el temps.',
+          familyPrompt: 'Al carrer: fixa’t en un pas de vianants o un jardí de barri. A casa: quina mudança o canvi de casa recordeu amb afecte?',
+          easyRead: 'Extramurs representa l’expansió històrica fora de la muralla. Un bon punt per a conversar sobre com creixen els barris.',
+          hapticTitle: 'Isotip hàptic 3: Triangle de vora i base ferma',
+          hapticAudio: 'Forma triangular geomètrica sobre línia base contínua.',
+          hints: [
+            'Pista 1: Zona històrica situada a l’oest del centre.',
+            'Pista 2 (Clau): EXTRAMURS-3.',
+            'Pista 3: Pots continuar en mode remot.'
+          ],
+          threadSummary: 'Tercer fil a Extramurs: llindars de creixement i cooperació.'
+        },
+        es: {
+          name: 'Distrito 3 · Extramurs', zone: 'Bordes de la ciudad · Transición',
+          story: 'Mateo coordina el paso por Extramurs, donde la ciudad crecía más allá de las antiguas murallas. El hilo invita a notar los cambios de ritmo entre calles estrechas y avenidas, donde conviven equipamientos vecinales, escuelas y memoria de transición.',
+          streetStep: 'Fíjate en un paso peatonal, una plaza o un jardín de barrio y anota su ambiente.',
+          homeStep: 'Recordad en familia un cambio de barrio o un trayecto cotidiano que haya cambiado con el tiempo.',
+          familyPrompt: 'En la calle: fíjate en un paso peatonal o un jardín de barrio. En casa: ¿qué mudanza o cambio de casa recordáis con cariño?',
+          easyRead: 'Extramurs representa la expansión histórica fuera de la muralla. Un buen punto para conversar sobre cómo crecen los barrios.',
+          hapticTitle: 'Isotipo háptico 3: Triángulo de borde y base firme',
+          hapticAudio: 'Forma triangular geométrica sobre línea base continua.',
+          hints: [
+            'Pista 1: Zona histórica situada al oeste del centro.',
+            'Pista 2 (Clave): EXTRAMURS-3.',
+            'Pista 3: Puedes continuar en modo remoto.'
+          ],
+          threadSummary: 'Tercer hilo en Extramurs: umbrales de crecimiento y cooperación.'
+        }
+      },
+      {
+        id: 'd-04', order: 4, voice: 'Sofía',
+        lat: 39.4846, lng: -0.3977, radiusMeters: 350,
+        acceptedCodes: ['CAMPANAR-4', 'HORTA', 'FIL-4'],
+        audioSrc: { ca: 'audio/d-04-ca.mp3', es: 'audio/d-04-es.mp3' },
+        imageSrc: 'img/4.jpg',
+        hapticSvg: `<svg viewBox="0 0 120 120" role="img" aria-label="Isotipo geométrico distrito 4"><rect x="8" y="8" width="104" height="104" rx="14" fill="none" stroke="#9ec5d4" stroke-width="2.5"/><path d="M20 68 Q40 44 60 68 T100 68" fill="none" stroke="#f5b8a3" stroke-width="4.5"/><rect x="46" y="26" width="28" height="24" rx="4" fill="none" stroke="#ffffff" stroke-width="4"/></svg>`,
+        ca: {
+          name: 'Districte 4 · Campanar', zone: 'Memòria d’horta · Calma i barri',
+          story: 'A Campanar, Sofía recorda l’antiga horta i la importància de cuidar els espais tranquils quan la rutina apreta. Els arbres, les séquies i els patis recorden que la ciutat també necessita pauses sensorials.',
+          streetStep: 'Localitza un arbre, una zona d’ombra o un banc tranquil i escolta els sons del moment.',
+          homeStep: 'Triau un "racó de calma" a casa i compartiu què us ajuda a desconnectar.',
+          familyPrompt: 'Al carrer: busca un arbre o un banc a l’ombra. A casa: quin és el vostre "racó tranquil" per a descansar?',
+          easyRead: 'Campanar combina història de poble i vida urbana. Ideal per a valorar la calma sensorial i la memòria de l’horta.',
+          hapticTitle: 'Isotip hàptic 4: Ona suau i prisma superior',
+          hapticAudio: 'Ona geomètrica sota un rectangle arrodonit.',
+          hints: [
+            'Pista 1: Districte amb tradició d’horta i el barri de Sant Pau.',
+            'Pista 2 (Clau): CAMPANAR-4.',
+            'Pista 3: Validable des de casa sense desplaçament.'
+          ],
+          threadSummary: 'Quart fil a Campanar: memòria agrícola i atenció al benestar.'
+        },
+        es: {
+          name: 'Distrito 4 · Campanar', zone: 'Memoria de huerta · Calma y barrio',
+          story: 'En Campanar, Sofía recuerda la antigua huerta y la importancia de cuidar los espacios tranquilos cuando la rutina aprieta. Los árboles, las acequias y los patios recuerdan que la ciudad también necesita pausas sensorials.',
+          streetStep: 'Localiza un árbol, una zona de sombra o un banco tranquilo y escucha los sonidos del momento.',
+          homeStep: 'Elegid un "rincón de calma" en casa y compartid qué os ayuda a desconectar.',
+          familyPrompt: 'En la calle: busca un árbol o un banco a la sombra. En casa: ¿cuál es vuestro "rincón tranquilo" para descansar?',
+          easyRead: 'Campanar combina historia de pueblo y vida urbana. Ideal para valorar la calma sensorial y la memoria de la huerta.',
+          hapticTitle: 'Isotipo háptico 4: Ola suave y prisma superior',
+          hapticAudio: 'Ola geométrica bajo un rectángulo redondeado.',
+          hints: [
+            'Pista 1: Distrito con tradición de huerta y el barrio de Sant Pau.',
+            'Pista 2 (Clave): CAMPANAR-4.',
+            'Pista 3: Validable desde casa sin desplazamiento.'
+          ],
+          threadSummary: 'Cuarto hilo en Campanar: memoria agrícola y atención al bienestar.'
+        }
+      },
+      {
+        id: 'd-05', order: 5, voice: 'Mateo',
+        lat: 39.4865, lng: -0.3775, radiusMeters: 350,
+        acceptedCodes: ['ZAIDIA-5', 'MARXALENES', 'FIL-5'],
+        audioSrc: { ca: 'audio/d-05-ca.mp3', es: 'audio/d-05-es.mp3' },
+        imageSrc: 'img/5.png',
+        hapticSvg: `<svg viewBox="0 0 120 120" role="img" aria-label="Isotipo geométrico distrito 5"><rect x="8" y="8" width="104" height="104" rx="14" fill="none" stroke="#9ec5d4" stroke-width="2.5"/><line x1="24" y1="40" x2="96" y2="40" stroke="#ffffff" stroke-width="4.5"/><line x1="24" y1="62" x2="96" y2="62" stroke="#f5b8a3" stroke-width="4.5"/><line x1="24" y1="84" x2="96" y2="84" stroke="#ffffff" stroke-width="4.5"/></svg>`,
+        ca: {
+          name: 'Districte 5 · Zaïdia', zone: 'Marxalenes i Morvedre · Camins antics',
+          story: 'Entre Marxalenes, Morvedre i la Trinitat, Mateo i Sofía reprenen el pas amb auriculars de suport: els camins antics seguixen connectant generacions a través de parcs, ponts i relats orals.',
+          streetStep: 'Observa les línies del paviment, la senyalització o l’accés a un parc del districte.',
+          homeStep: 'Demana o recorda una història dels majors sobre com es viatjava o es jugava abans.',
+          familyPrompt: 'Al carrer: fixa’t en les línies del paviment o la senyalització. A casa: quina història us han contat els majors sobre viatjar abans?',
+          easyRead: 'La Zaïdia reunix barris amb història de camins i parcs. El joc celebra la cooperació quan canvia el pla.',
+          hapticTitle: 'Isotip hàptic 5: Tres paral·leles de camí',
+          hapticAudio: 'Tres franges horitzontals paral·leles en alt contrast.',
+          hints: [
+            'Pista 1: Inclou barris com Marxalenes, Morvedre i Trinitat.',
+            'Pista 2 (Clau): ZAIDIA-5.',
+            'Pista 3: Pots validar en mode remot.'
+          ],
+          threadSummary: 'Cinqué fil a la Zaïdia: continuïtat dels camins i suport mutu.'
+        },
+        es: {
+          name: 'Distrito 5 · Zaïdia', zone: 'Marxalenes y Morvedre · Caminos antiguos',
+          story: 'Entre Marxalenes, Morvedre y Trinitat, Mateo y Sofía retoman el paso con auriculares de apoyo: los caminos antiguos siguen conectando generaciones a través de parques, puentes y relatos orales.',
+          streetStep: 'Observa las líneas del pavimento, la señalización o el acceso a un parque del distrito.',
+          homeStep: 'Preguntad o recordad una historia de los mayores sobre cómo se viajaba o se jugaba antes.',
+          familyPrompt: 'En la calle: fíjate en las líneas del pavimento o la señalización. En casa: ¿qué historia os han contado los mayores sobre viajar antes?',
+          easyRead: 'La Zaïdia reúne barrios con historia de caminos y parques. El juego celebra la cooperación cuando cambia el plan.',
+          hapticTitle: 'Isotipo háptico 5: Tres paralelas de camino',
+          hapticAudio: 'Tres franjas horizontales paralelas en alto contraste.',
+          hints: [
+            'Pista 1: Incluye barrios como Marxalenes, Morvedre y Trinitat.',
+            'Pista 2 (Clave): ZAIDIA-5.',
+            'Pista 3: Puedes validar en modo remoto.'
+          ],
+          threadSummary: 'Quinto hilo en la Zaïdia: continuidad de los caminos y apoyo mutuo.'
+        }
+      },
+      {
+        id: 'd-06', order: 6, voice: 'Sofía',
+        lat: 39.4796, lng: -0.3658, radiusMeters: 350,
+        acceptedCodes: ['PLA-DEL-REIAL-6', 'REIAL', 'FIL-6'],
+        audioSrc: { ca: 'audio/d-06-ca.mp3', es: 'audio/d-06-es.mp3' },
+        imageSrc: 'img/6.png',
+        hapticSvg: `<svg viewBox="0 0 120 120" role="img" aria-label="Isotipo geométrico distrito 6"><rect x="8" y="8" width="104" height="104" rx="14" fill="none" stroke="#9ec5d4" stroke-width="2.5"/><polygon points="60,24 94,60 60,96 26,60" fill="none" stroke="#ffffff" stroke-width="4.5"/><circle cx="60" cy="60" r="12" fill="none" stroke="#f5b8a3" stroke-width="4.5"/></svg>`,
+        ca: {
+          name: 'Districte 6 · Pla del Reial', zone: 'Jardins i ciència · Tancament del piloto',
+          story: 'Al Pla del Reial es tanca este primer bloc del piloto: les llaminadures queden a resguard i el quadern queda llest per a futures expansions. És el moment de revisar el camí fet i preparar el següent tram.',
+          streetStep: 'Identifica un punt de trobada o un jardí del Pla del Reial per tancar el recorregut.',
+          homeStep: 'Feu balanç en família: quin districte us ha agradat més i quin voleu explorar després?',
+          familyPrompt: 'En família: quin ha sigut el millor moment del recorregut i quin districte voldríeu afegir a la pròxima expansió?',
+          easyRead: 'El Pla del Reial completa el pilot de 6 districtes. Descarrega o imprimeix el quadern per a guardar la memòria familiar.',
+          hapticTitle: 'Isotip hàptic 6: Rombe i nucli circular',
+          hapticAudio: 'Rombe geomètric amb un anell central.',
+          hints: [
+            'Pista 1: Última parada del pilot abans de les expansions.',
+            'Pista 2 (Clau): PLA-DEL-REIAL-6.',
+            'Pista 3: Valida per a veure el resum final i descarregar el quadern.'
+          ],
+          threadSummary: 'Sisé fil al Pla del Reial: tancament del pilot i pont cap a expansions.'
+        },
+        es: {
+          name: 'Distrito 6 · Pla del Reial', zone: 'Jardines y ciencia · Cierre del piloto',
+          story: 'En el Pla del Reial se cierra este primer bloque del piloto: las gominolas quedan a resguardo y el cuaderno queda listo para futuras expansiones. Es el momento de revisar el camino hecho y preparar el siguiente tramo.',
+          streetStep: 'Identifica un punto de encuentro o un jardín del Pla del Reial para cerrar el recorrido.',
+          homeStep: 'Haced balance en familia: ¿qué distrito os ha gustado más y cuál queréis explorar después?',
+          familyPrompt: 'En familia: ¿cuál ha sido el mejor momento del recorrido y qué distrito querríais añadir en la próxima expansión?',
+          easyRead: 'El Pla del Reial completa el piloto de 6 distritos. Descarga o imprime el cuaderno para guardar la memoria familiar.',
+          hapticTitle: 'Isotipo háptico 6: Rombo y núcleo circular',
+          hapticAudio: 'Rombo geométrico con un anillo central.',
+          hints: [
+            'Pista 1: Última parada del piloto antes de las expansiones.',
+            'Pista 2 (Clave): PLA-DEL-REIAL-6.',
+            'Pista 3: Valida para ver el resumen final y descargar el cuaderno.'
+          ],
+          threadSummary: 'Sexto hilo en el Pla del Reial: cierre del piloto y puente hacia expansiones.'
+        }
+      }
+    ];
+
+        const EXPANSION_IMAGES = {
+      'd-07': 'img/7.png',
+      'd-08': 'img/8.png',
+      'd-18': 'img/18.png',
+      'd-19': 'img/19.jpg'
+    };
+    const STORAGE_KEY = 'vemimun_operacion_gominolas_v4';
+
+    function createInitialState() {
+      const base = {
+        packId: PACK_META.packId,
+        lang: 'ca',
+        selectedStopId: DISTRICTS[0].id,
+        completedIds: [],
+        validationMode: 'remote',
+        hintsRevealedByStop: {},
+        notesByStop: {},
+        codeInputByStop: {},
+        lastGpsInfo: null
+      };
+      DISTRICTS.forEach(d => {
+        base.hintsRevealedByStop[d.id] = 0;
+        base.notesByStop[d.id] = '';
+        base.codeInputByStop[d.id] = '';
+      });
+      return base;
+    }
+
+    function loadState() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createInitialState();
+        return normalizeState(JSON.parse(raw));
+      } catch (_e) {
+        return createInitialState();
+      }
+    }
+
+    function normalizeState(parsed) {
+      const base = createInitialState();
+      if (!parsed || typeof parsed !== 'object') return base;
+      const validIds = DISTRICTS.map(d => d.id);
+      const completed = Array.isArray(parsed.completedIds) ? parsed.completedIds.filter(id => validIds.includes(id)) : [];
+      const selected = validIds.includes(parsed.selectedStopId) ? parsed.selectedStopId : base.selectedStopId;
+      const hints = Object.assign({}, base.hintsRevealedByStop);
+      const notes = Object.assign({}, base.notesByStop);
+      const codes = Object.assign({}, base.codeInputByStop);
+      validIds.forEach(id => {
+        if (parsed.hintsRevealedByStop && typeof parsed.hintsRevealedByStop[id] === 'number') hints[id] = parsed.hintsRevealedByStop[id];
+        if (parsed.notesByStop && typeof parsed.notesByStop[id] === 'string') notes[id] = parsed.notesByStop[id];
+        if (parsed.codeInputByStop && typeof parsed.codeInputByStop[id] === 'string') codes[id] = parsed.codeInputByStop[id];
+      });
+      return {
+        packId: PACK_META.packId,
+        lang: ['ca', 'es'].includes(parsed.lang) ? parsed.lang : base.lang,
+        selectedStopId: selected,
+        completedIds: completed,
+        validationMode: ['remote', 'gps'].includes(parsed.validationMode) ? parsed.validationMode : base.validationMode,
+        hintsRevealedByStop: hints,
+        notesByStop: notes,
+        codeInputByStop: codes,
+        lastGpsInfo: parsed.lastGpsInfo || null
+      };
+    }
+
+    let state = loadState();
+    let guidedIndex = 0;
+    let guidedSentences = [];
+    let currentAudio = null;
+
+    const t = () => I18N[state.lang] || I18N.ca;
+    const stopData = (d) => d[state.lang] || d.ca;
+
+    function persist() {
+      try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_e) {}
+    }
+
+    function setLanguage(lang) {
+      if (!['ca', 'es'].includes(lang)) return;
+      state.lang = lang;
+      document.documentElement.lang = lang;
+      persist();
+      renderAll();
+    }
+
+    function isUnlocked(_stop) {
+      return true;
+    }
+
+    function showBanner(msg, type = 'info') {
+      const b = document.getElementById('statusBanner');
+      document.getElementById('statusBannerText').textContent = msg;
+      b.className = `status-banner visible ${type}`;
+    }
+
+    function hideStatusBanner() {
+      document.getElementById('statusBanner').className = 'status-banner';
+    }
+
+    function stopAudioAll() {
+      if (currentAudio) {
+        try { currentAudio.pause(); currentAudio.currentTime = 0; } catch (_e) {}
+        currentAudio = null;
+      }
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (_e) {}
+      }
+    }
+
+    function splitSentences(text) {
+      return String(text || '')
+        .split(/(?<=[.!?])\s+/)
+        .map(s => s.trim())
+        .filter(Boolean);
+    }
+
+    function openGuidedReaderForStop(stopId) {
+      const stop = DISTRICTS.find(d => d.id === stopId) || DISTRICTS[0];
+      const data = stopData(stop);
+      openGuidedReader(`${data.name}. ${data.story} ${data.easyRead} ${data.hapticAudio}`);
+    }
+    function openGuidedReader(text) {
+      guidedSentences = splitSentences(text);
+      guidedIndex = 0;
+      const box = document.getElementById('guidedReaderBox');
+      if (box) {
+        box.classList.add('visible');
+        renderGuidedSentence();
+      }
+    }
+
+    function closeGuidedReader() {
+      const box = document.getElementById('guidedReaderBox');
+      if (box) box.classList.remove('visible');
+    }
+
+    function moveGuided(delta) {
+      if (!guidedSentences.length) return;
+      guidedIndex = Math.max(0, Math.min(guidedSentences.length - 1, guidedIndex + delta));
+      renderGuidedSentence();
+    }
+
+    function renderGuidedSentence() {
+      const el = document.getElementById('guidedSentenceText');
+      const countEl = document.getElementById('guidedCounter');
+      if (!el || !guidedSentences.length) return;
+      el.textContent = guidedSentences[guidedIndex];
+      if (countEl) countEl.textContent = `${guidedIndex + 1} / ${guidedSentences.length}`;
+    }
+
+    function playStopAudio(stopId) {
+      const stop = DISTRICTS.find(d => d.id === stopId);
+      if (!stop) return;
+      const data = stopData(stop);
+      const speechText = `${data.name}. ${data.story} ${data.easyRead} ${data.hapticAudio}`;
+      const src = stop.audioSrc && stop.audioSrc[state.lang];
+
+      stopAudioAll();
+
+      const tryTtsOrFallback = () => {
+        if ('speechSynthesis' in window) {
+          const voices = window.speechSynthesis.getVoices() || [];
+          const langPrefix = state.lang === 'ca' ? 'ca' : 'es';
+          const hasLangVoice = voices.some(v => (v.lang || '').toLowerCase().startsWith(langPrefix));
+          if (hasLangVoice || voices.length > 0) {
+            try {
+              const u = new SpeechSynthesisUtterance(speechText);
+              u.lang = state.lang === 'ca' ? 'ca-ES' : 'es-ES';
+              u.rate = 0.95;
+              u.onerror = () => {
+                openGuidedReader(speechText);
+                showBanner(t().audioFallbackNotice, 'warning');
+              };
+              window.speechSynthesis.speak(u);
+              showBanner(t().audioTtsOk, 'info');
+              return;
+            } catch (_e) {}
+          }
+        }
+        openGuidedReader(speechText);
+        showBanner(t().audioFallbackNotice, 'warning');
+      };
+
+      if (src) {
+        const audio = new Audio(src);
+        currentAudio = audio;
+        audio.play().then(() => {
+          showBanner(t().audioLocalOk, 'info');
+        }).catch(() => {
+          tryTtsOrFallback();
+        });
+      } else {
+        tryTtsOrFallback();
+      }
+    }
+
+    function distMeters(lat1, lng1, lat2, lng2) {
+      const R = 6371000, r = d => d * Math.PI / 180;
+      const a = Math.sin(r(lat2 - lat1)/2)**2 + Math.cos(r(lat1))*Math.cos(r(lat2))*Math.sin(r(lng2 - lng1)/2)**2;
+      return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+    }
+
+    function checkGps(stopId) {
+      const stop = DISTRICTS.find(d => d.id === stopId);
+      if (!stop || !('geolocation' in navigator)) {
+        showBanner(state.lang === 'ca' ? 'GPS no disponible. Usa "A casa / Remot" o Clau.' : 'GPS no disponible. Usa "En casa / Remoto" o Clave.', 'warning');
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(pos => {
+        const d = distMeters(pos.coords.latitude, pos.coords.longitude, stop.lat, stop.lng);
+        state.lastGpsInfo = { stopId, distanceMeters: d, withinRange: d <= stop.radiusMeters, timestamp: new Date().toLocaleTimeString() };
+        persist();
+        renderActiveStop();
+      }, () => {
+        showBanner(state.lang === 'ca' ? 'No s’ha pogut obtindre el GPS. Pots validar des de casa.' : 'No se pudo obtener el GPS. Puedes validar desde casa.', 'warning');
+      }, { enableHighAccuracy: true, timeout: 10000 });
+    }
+
+    function selectStop(id) { stopAudioAll(); state.selectedStopId = id; persist(); renderAll(); }
+    function setMode(mode) { state.validationMode = mode; persist(); renderActiveStop(); }
+    function revealHint(id) {
+      const stop = DISTRICTS.find(d => d.id === id);
+      const cur = state.hintsRevealedByStop[id] || 0;
+      if (cur < stopData(stop).hints.length) { state.hintsRevealedByStop[id] = cur + 1; persist(); renderActiveStop(); }
+    }
+    function updateNote(id, v) { state.notesByStop[id] = v; persist(); }
+    function updateCode(id, v) { state.codeInputByStop[id] = v; persist(); }
+
+    function completeStop(id) {
+      const stop = DISTRICTS.find(d => d.id === id);
+      if (!stop || !isUnlocked(stop)) return;
+      if (state.validationMode === 'gps') {
+        const ok = state.lastGpsInfo && state.lastGpsInfo.stopId === id && state.lastGpsInfo.withinRange;
+        if (!ok) {
+          showBanner(state.lang === 'ca' ? 'Comprova el GPS dins del radi o passa a "A casa / Remot".' : 'Comprueba el GPS dentro del radio o pasa a "En casa / Remoto".', 'warning');
+          return;
+        }
+      }
+      if (!state.completedIds.includes(id)) state.completedIds.push(id);
+      const next = DISTRICTS[stop.order];
+      if (next) state.selectedStopId = next.id;
+      persist();
+      renderAll();
+      showBanner(state.lang === 'ca' ? `Districte ${stop.order} completat.` : `¡Distrito ${stop.order} completado!`, 'success');
+    }
+
+    function toggleResetConfirm(show) {
+      const box = document.getElementById('resetConfirmBox');
+      if (!show) { box.classList.remove('visible'); return; }
+      const tr = t();
+      box.innerHTML = `<strong>${tr.resetConfirm}</strong><div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="btn btn-accent" onclick="confirmReset()">${tr.resetYes}</button><button type="button" class="btn btn-secondary" onclick="toggleResetConfirm(false)">${tr.resetCancel}</button></div>`;
+      box.classList.add('visible');
+    }
+
+    function confirmReset() {
+      stopAudioAll();
+      const lang = state.lang;
+      state = createInitialState();
+      state.lang = lang;
+      try { window.localStorage.removeItem(STORAGE_KEY); } catch (_e) {}
+      toggleResetConfirm(false);
+      renderAll();
+    }
+
+    function exportSaveJson() {
+      const payload = { meta: PACK_META, exportedAt: new Date().toISOString(), state };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `vemimun-partida-${PACK_META.packId}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showBanner(t().savedJsonOk, 'success');
+    }
+
+    function importSaveJson(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || '{}'));
+          state = normalizeState(parsed.state || parsed);
+          persist();
+          renderAll();
+          showBanner(t().importedJsonOk, 'success');
+        } catch (_e) {
+          showBanner(t().codeInvalid, 'warning');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function encodeSaveCode(obj) {
+      const jsonStr = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(jsonStr);
+      let bin = '';
+      bytes.forEach(b => { bin += String.fromCharCode(b); });
+      return btoa(bin);
+    }
+
+    function decodeSaveCode(code) {
+      const bin = atob(code.trim());
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const jsonStr = new TextDecoder().decode(bytes);
+      return JSON.parse(jsonStr);
+    }
+
+    function toggleCodeBox() {
+      const box = document.getElementById('codeBox');
+      const area = document.getElementById('saveCodeArea');
+      box.classList.toggle('visible');
+      if (box.classList.contains('visible')) {
+        area.value = encodeSaveCode({ meta: PACK_META, state });
+      }
+    }
+
+    function copySaveCode() {
+      const area = document.getElementById('saveCodeArea');
+      area.value = encodeSaveCode({ meta: PACK_META, state });
+      area.select();
+      try { navigator.clipboard.writeText(area.value); } catch (_e) { document.execCommand('copy'); }
+      showBanner(t().codeCopiedOk, 'info');
+    }
+
+    function loadSaveCode() {
+      const area = document.getElementById('saveCodeArea');
+      try {
+        const parsed = decodeSaveCode(area.value);
+        state = normalizeState(parsed.state || parsed);
+        persist();
+        renderAll();
+        showBanner(t().codeLoadedOk, 'success');
+      } catch (_e) {
+        showBanner(t().codeInvalid, 'warning');
+      }
+    }
+
+    function downloadLogbookTxt() {
+      const tr = t();
+      const lines = [
+        `${tr.brandTitle} — ${tr.logTitle}`,
+        `${new Date().toLocaleDateString()} · ${tr.threads(state.completedIds.length, DISTRICTS.length)}`,
+        ''
+      ];
+      DISTRICTS.forEach(d => {
+        const data = stopData(d);
+        const done = state.completedIds.includes(d.id);
+        const note = (state.notesByStop[d.id] || '').trim();
+        lines.push(`${d.order}. ${data.name} (${d.voice}) [${done ? tr.statusDone : tr.statusLocked}]`);
+        lines.push(`   ${data.threadSummary}`);
+        if (note) lines.push(`   ${tr.logNoteLabel} ${note}`);
+        lines.push('');
+      });
+      lines.push(tr.expNote);
+      lines.push(tr.bibRef);
+      lines.push(tr.webRef);
+      lines.push(tr.footerAuth);
+      const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `vemimun-quadern-${state.lang}.txt`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function escA(s) { return esc(s).replace(/'/g,'&#39;'); }
+
+    function renderChrome() {
+      const tr = t();
+      document.getElementById('langCaBtn').classList.toggle('active', state.lang === 'ca');
+      document.getElementById('langEsBtn').classList.toggle('active', state.lang === 'es');
+      document.getElementById('uiBrandTitle').textContent = tr.brandTitle;
+      document.getElementById('uiBrandSub').textContent = tr.brandSub;
+      document.getElementById('restartBtn').textContent = tr.restart;
+      document.getElementById('statusCloseBtn').textContent = tr.close;
+      document.getElementById('uiSidebarKicker').textContent = tr.sidebarKicker;
+      document.getElementById('uiSidebarTitle').textContent = tr.sidebarTitle;
+      document.getElementById('uiSidebarIntro').textContent = tr.sidebarIntro;
+      document.getElementById('uiSaveTitle').textContent = tr.saveTitle;
+      document.getElementById('uiSaveDesc').textContent = tr.saveDesc;
+      document.getElementById('exportJsonBtn').textContent = tr.exportJson;
+      document.getElementById('importJsonBtn').textContent = tr.importJson;
+      document.getElementById('toggleCodeBtn').textContent = tr.toggleCode;
+      document.getElementById('copyCodeBtn').textContent = tr.copyCode;
+      document.getElementById('loadCodeBtn').textContent = tr.loadCode;
+      document.getElementById('uiLogKicker').textContent = tr.logKicker;
+      document.getElementById('uiLogTitle').textContent = tr.logTitle;
+      document.getElementById('uiLogIntro').textContent = tr.logIntro;
+      document.getElementById('downloadLogBtn').textContent = tr.downloadLog;
+      document.getElementById('printLogBtn').textContent = tr.printLog;
+      document.getElementById('uiSummaryKicker').textContent = tr.summaryKicker;
+      document.getElementById('uiSummaryTitle').textContent = tr.summaryTitle;
+      document.getElementById('uiFooterAuth').textContent = tr.footerAuth;
+      document.getElementById('uiFooterBib').textContent = tr.bibRef;
+      const webLabel = state.lang === "ca" ? "Web del projecte: " : "Web del proyecto: ";
+      document.getElementById('uiFooterWeb').innerHTML = `${esc(webLabel)}<a href="http://vemimun.bylinedu.org/" target="_blank" rel="noopener noreferrer" style="color:var(--med-800);font-weight:600;">http://vemimun.bylinedu.org/</a>`;
+
+      const count = state.completedIds.length;
+      document.getElementById('threadCounterBadge').textContent = tr.threads(count, DISTRICTS.length);
+      document.getElementById('routeProgressFill').style.width = `${Math.round(count / DISTRICTS.length * 100)}%`;
+      document.getElementById('routeProgressBar').setAttribute('aria-valuenow', String(count));
+    }
+
+    function renderSidebar() {
+      const tr = t();
+      const box = document.getElementById('stopsListContainer');
+      box.innerHTML = '';
+      DISTRICTS.forEach(d => {
+        const data = stopData(d);
+        const done = state.completedIds.includes(d.id);
+        const unlocked = isUnlocked(d);
+        const badgeClass = done ? 'badge-done' : unlocked ? 'badge-active' : 'badge-locked';
+        const badgeLabel = done ? tr.statusDone : unlocked ? tr.statusActive : tr.statusLocked;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `stop-item ${state.selectedStopId === d.id ? 'selected' : ''} ${!unlocked ? 'locked' : ''}`;
+        btn.onclick = () => selectStop(d.id);
+        btn.innerHTML = `<div class="stop-item-top"><span class="stop-num">${esc(tr.stopOf(d.order, DISTRICTS.length))} · ${esc(d.voice)}</span><span class="badge ${badgeClass}">${esc(badgeLabel)}</span></div><div class="stop-name">${esc(data.name)}</div><div class="stop-zone">${esc(data.zone)}</div>`;
+        box.appendChild(btn);
+      });
+    }
+
+    function renderActiveStop() {
+      const tr = t();
+      const stop = DISTRICTS.find(d => d.id === state.selectedStopId) || DISTRICTS[0];
+      const data = stopData(stop);
+      const unlocked = isUnlocked(stop);
+      const done = state.completedIds.includes(stop.id);
+      const hintsShown = state.hintsRevealedByStop[stop.id] || 0;
+      const speech = `${data.name}. ${data.story} ${data.easyRead} ${data.hapticAudio}`;
+
+      const badge = done ? `<span class="badge badge-done">${esc(tr.badgeDone)}</span>` : unlocked ? `<span class="badge badge-active">${esc(tr.badgeActive)}</span>` : `<span class="badge badge-locked">${esc(tr.badgeLocked)}</span>`;
+
+      const hintsHtml = hintsShown > 0
+        ? `<ol class="hints-list">${data.hints.slice(0, hintsShown).map(h => `<li>${esc(h)}</li>`).join('')}</ol>`
+        : `<p style="margin:6px 0 0;font-size:0.84rem;color:#5c3706;">${esc(tr.noHintsYet(data.hints.length))}</p>`;
+
+      let modeHtml = '';
+      if (state.validationMode === 'remote') {
+        modeHtml = `<div class="mode-panel"><p style="margin:0;font-size:0.88rem;">${esc(tr.remoteText)}</p></div>`;
+      } else {
+        const g = state.lastGpsInfo && state.lastGpsInfo.stopId === stop.id ? state.lastGpsInfo : null;
+        modeHtml = `<div class="mode-panel"><p style="margin:0 0 8px;font-size:0.88rem;">${esc(tr.gpsIntro)}</p><button type="button" class="btn btn-primary" onclick="checkGps('${stop.id}')">${esc(tr.gpsBtn)}</button><div class="gps-readout">${g ? esc(tr.gpsReadout(g.timestamp, g.distanceMeters, data.name, stop.radiusMeters, g.withinRange)) : esc(tr.gpsRef(stop.lat, stop.lng, stop.radiusMeters))}</div></div>`;
+      }
+
+      const prev = stop.order > 1 ? stopData(DISTRICTS[stop.order - 2]).name : '';
+      const next = DISTRICTS[stop.order];
+      const nextBtn = next ? `<button type="button" class="btn btn-soft-accent" onclick="selectStop('${next.id}')">${esc(tr.nextStopBtn(next.order))}</button>` : `<button type="button" class="btn btn-soft-accent" onclick="document.getElementById('finalSummaryCard').scrollIntoView({behavior:'smooth',block:'nearest'})">${esc(tr.seeSummaryBtn)}</button>`;
+
+      document.getElementById('activeStopCard').innerHTML = `
+        <div class="hito-header">
+          <div><p class="section-kicker">${esc(tr.stopOf(stop.order, DISTRICTS.length))} · ${esc(data.zone)}</p><h2 class="card-title" style="margin-bottom:2px;">${esc(data.name)}</h2></div>
+          ${badge}
+        </div>
+        <div class="story-box"><div class="dua-label" style="margin-bottom:4px;">${esc(tr.storyLabel)} · ${esc(stop.voice)}</div><p style="margin:0;">${esc(data.story)}</p></div>
+        <div class="family-prompt"><strong>${esc(tr.familyPromptLabel)}:</strong> ${esc(data.familyPrompt)}</div>
+        <div class="dua-box">
+          <div class="dua-toolbar"><span class="dua-label">${esc(tr.duaLabel)}</span><div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" onclick="playStopAudio('${stop.id}')">${esc(tr.audioBtn)}</button>
+            <button type="button" class="btn btn-secondary" onclick="openGuidedReaderForStop('${stop.id}')">${esc(tr.guidedBtn)}</button>
+            <button type="button" class="btn btn-secondary" onclick="stopAudioAll()">${esc(tr.stopSpeakBtn)}</button>
+          </div></div>
+          <p class="easy-read-text">${esc(data.easyRead)}</p>
+          <div id="guidedReaderBox" class="guided-reader" aria-live="polite">
+            <p id="guidedSentenceText" class="guided-sentence"></p>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <span id="guidedCounter" style="font-size:0.82rem;font-weight:700;color:var(--text-muted);"></span>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="btn btn-secondary" style="padding:5px 10px;font-size:0.8rem;" onclick="moveGuided(-1)">${esc(tr.guidedPrev)}</button>
+                <button type="button" class="btn btn-secondary" style="padding:5px 10px;font-size:0.8rem;" onclick="moveGuided(1)">${esc(tr.guidedNext)}</button>
+                <button type="button" class="btn btn-secondary" style="padding:5px 10px;font-size:0.8rem;" onclick="closeGuidedReader()">${esc(tr.guidedClose)}</button>
+              </div>
+            </div>
+          </div>
+        </div>
+                <div class="haptic-panel">
+          <div class="haptic-svg-box">
+            ${stop.imageSrc
+              ? `<img src="${escA(stop.imageSrc)}" alt="${escA(data.hapticTitle)}" style="width:100%;height:100%;object-fit:contain;border-radius:10px;background:#ffffff;padding:4px;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;">${stop.hapticSvg}</div>`
+              : stop.hapticSvg}
+          </div>
+          <div><div class="dua-label" style="margin-bottom:4px;">${esc(data.hapticTitle)}</div><p style="margin:0;font-size:0.9rem;">${esc(data.hapticAudio)}</p></div>
+        </div>
+        <div class="hints-box">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;"><strong style="font-size:0.86rem;color:#5c3706;">${esc(tr.hintsTitle(hintsShown, data.hints.length))}</strong><button type="button" class="btn btn-secondary" style="padding:6px 11px;font-size:0.8rem;" onclick="revealHint('${stop.id}')" ${hintsShown >= data.hints.length ? 'disabled' : ''}>${esc(hintsShown >= data.hints.length ? tr.allHintsBtn : tr.nextHintBtn)}</button></div>
+          ${hintsHtml}
+        </div>
+        <div class="challenge-box">
+          <div class="dua-label">${esc(tr.challengeTitle)}</div>
+          <div class="challenge-grid">
+            <div class="challenge-pill"><strong>${esc(tr.streetStepLabel)}:</strong> ${esc(data.streetStep)}</div>
+            <div class="challenge-pill"><strong>${esc(tr.homeStepLabel)}:</strong> ${esc(data.homeStep)}</div>
+          </div>
+        </div>
+        ${!unlocked ? `<div style="margin-top:14px;background:var(--warn-bg);border:1px solid #f2cf8d;border-radius:12px;padding:14px;font-size:0.9rem;color:#5c3706;">${tr.lockNotice(esc(data.name), stop.order - 1, esc(prev))}</div>` : `
+        <div class="validation-box">
+          <div class="dua-label">${esc(tr.validationTitle)}</div>
+          <div class="validation-modes">
+            <button type="button" class="mode-btn ${state.validationMode === 'remote' ? 'active' : ''}" onclick="setMode('remote')">${esc(tr.modeRemote)}</button>
+            <button type="button" class="mode-btn ${state.validationMode === 'gps' ? 'active' : ''}" onclick="setMode('gps')">${esc(tr.modeGps)}</button>
+          </div>
+          ${modeHtml}
+          <div class="note-row"><label class="field-label" for="noteInput">${esc(tr.noteLabel(data.name))}</label><textarea id="noteInput" rows="2" class="text-area" oninput="updateNote('${stop.id}', this.value)" placeholder="${escA(tr.notePlaceholder)}">${esc(state.notesByStop[stop.id] || '')}</textarea></div>
+          <div class="action-footer"><button type="button" class="btn btn-accent" onclick="completeStop('${stop.id}')">${esc(done ? tr.revalidateBtn : tr.completeBtn)}</button>${nextBtn}</div>
+        </div>`}
+      `;
+    }
+
+    function renderLogbook() {
+      const tr = t();
+      const doneStops = DISTRICTS.filter(d => state.completedIds.includes(d.id));
+      const box = document.getElementById('logbookEntries');
+      if (doneStops.length === 0) {
+        box.innerHTML = `<div class="log-entry"><div class="log-entry-head">${esc(tr.noLogYetTitle)}</div><p class="log-entry-body">${esc(tr.noLogYetBody)}</p></div>`;
+      } else {
+        box.innerHTML = doneStops.map(d => {
+          const data = stopData(d);
+          const note = (state.notesByStop[d.id] || '').trim();
+          return `<div class="log-entry"><div class="log-entry-head"><span>${esc(tr.logThreadLabel(d.order, data.name, d.voice))}</span><span class="badge badge-done">${esc(tr.statusDone)}</span></div><p class="log-entry-body">${esc(data.threadSummary)}</p><p class="log-entry-body" style="color:var(--med-900);"><strong>${esc(tr.logNoteLabel)}</strong> ${esc(note || tr.noNote)}</p></div>`;
+        }).join('');
+      }
+      const sumCard = document.getElementById('finalSummaryCard');
+      if (doneStops.length === DISTRICTS.length) {
+        sumCard.classList.add('visible');
+        document.getElementById('finalSummaryBody').innerHTML = `<ul style="margin:0 0 10px;padding-left:20px;">${doneStops.map(d => { const data = stopData(d); const n = (state.notesByStop[d.id] || '').trim(); return `<li><strong>${esc(data.name)}:</strong> ${esc(data.threadSummary)}${n ? ` <em>(${esc(n)})</em>` : ''}</li>`; }).join('')}</ul><p style="margin:0 0 6px;font-size:0.85rem;color:var(--text-muted);">${esc(tr.expNote)}</p><p style="margin:0 0 4px;font-size:0.82rem;color:var(--text-muted);"><strong>${esc(tr.bibRef)}</strong></p><p style="margin:0;font-size:0.82rem;color:var(--text-muted);">${esc(state.lang === "ca" ? "Web del projecte: " : "Web del proyecto: ")}<a href="http://vemimun.bylinedu.org/" target="_blank" rel="noopener noreferrer" style="color:var(--med-800);font-weight:700;">http://vemimun.bylinedu.org/</a></p>`;
+      } else {
+        sumCard.classList.remove('visible');
+      }
+    }
+
+    function renderAll() {
+      try {
+        renderChrome();
+        renderSidebar();
+        renderActiveStop();
+        renderLogbook();
+      } catch (err) {
+        const host = document.getElementById('activeStopCard');
+        if (host) {
+          host.innerHTML = '<p style="color:#a84220;font-weight:700;">Error de renderizado: ' + String(err && err.message || err) + '</p>';
+        }
+      }
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', renderAll);
+    } else {
+      renderAll();
+    }
+  </script>
+</body>
+</html>
