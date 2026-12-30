@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Operación Gominolas · València: Fil d'Històries (VEMIMUN)</title>
+  <title>Operación Gominolas · València: Fil d'Històries (VEMIMUN · v7)</title>
   <style>
     :root {
       --bg: #faf6ef;
@@ -236,7 +236,7 @@
     <div class="topbar-inner">
       <div class="brand">
         <div class="brand-logo">
-          <img src="https://bylinedu.github.io/vemimun/img/logo-vemimun.png" alt="Logo VEMIMUN"
+          <img src="https://bylinedu.github.io/vemimun/logo.svg" alt="Logo VEMIMUN"
                onerror="this.style.display='none';this.nextElementSibling.style.display='grid';" />
           <div class="brand-badge" style="display:none;">VG</div>
         </div>
@@ -270,8 +270,7 @@
       <div class="dua-label" id="duaLabel">Lectura fácil · Enfoque DUA</div>
       <div class="dua-actions">
         <button type="button" class="btn btn-primary" id="btnAudio" onclick="speakStory()">Escuchar audio / voz</button>
-        <button type="button" class="btn btn-secondary" id="btnGuided" onclick="toggleGuidedRead()">Lectura guiada visual</button>
-        <button type="button" class="btn btn-secondary" id="btnStop" onclick="stopAudio()">Detener</button>
+                <button type="button" class="btn btn-secondary" id="btnStop" onclick="stopAudio()">Detener</button>
       </div>
     </div>
   </section>
@@ -1657,7 +1656,7 @@
     function buildSavePayload() {
       return {
         app: 'vemimun-operacion-gominolas',
-        version: 'v6.1',
+        version: 'v7.0',
         savedAt: new Date().toISOString(),
         state: state
       };
@@ -1803,8 +1802,6 @@
       document.getElementById('brandSub').textContent = t.brandSub;
       document.getElementById('duaLabel').textContent = t.duaLabel;
       document.getElementById('btnAudio').textContent = t.audio;
-      document.getElementById('btnGuided').textContent = t.guided;
-      document.getElementById('btnGuided').classList.toggle('active-tool', !!state.guidedRead);
       document.getElementById('btnStop').textContent = t.stop;
       document.getElementById('resetBtn').textContent = t.reset;
       document.getElementById('asideKicker').textContent = t.asideKicker;
