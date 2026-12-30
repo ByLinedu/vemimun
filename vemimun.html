@@ -1,1357 +1,1962 @@
 <!DOCTYPE html>
-<html lang="ca">
+<html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Operación Gominolas · València: Fil d'Històries</title>
+  <title>Operación Gominolas · València: Fil d'Històries (VEMIMUN)</title>
   <style>
     :root {
-      --bg-sand: #faf7f2;
-      --bg-card: #ffffff;
-      --bg-muted: #f2ede4;
-      --border-soft: #e3dacb;
-      --text-main: #1d2731;
-      --text-muted: #52606d;
+      --bg: #faf6ef;
+      --card: #ffffff;
+      --muted: #f2ece1;
+      --border: #dfd4c3;
+      --text: #1c2630;
+      --sub: #546270;
       --med-900: #0f3b4c;
-      --med-800: #16546c;
-      --med-100: #e2eff4;
-      --terra-700: #a84220;
-      --terra-600: #c8542d;
-      --terra-100: #fbe7e0;
+      --med-800: #175973;
+      --med-100: #e3f0f5;
+      --terra-700: #a33f1e;
+      --terra-600: #c7532c;
+      --terra-100: #fbe8e1;
       --ok-bg: #e6f4ea;
-      --ok-text: #136537;
-      --warn-bg: #fef4e2;
-      --warn-text: #854d0e;
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --shadow-sm: 0 2px 10px rgba(15, 59, 76, 0.06);
+      --ok-text: #146437;
+      --err-bg: #fdecec;
+      --err-text: #9b1c1c;
+      --radius: 16px;
+      --shadow: 0 3px 14px rgba(15, 59, 76, 0.07);
     }
-
     * { box-sizing: border-box; }
-
-    html, body {
+    body {
       margin: 0;
-      padding: 0;
-      background-color: var(--bg-sand);
-      color: var(--text-main);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, sans-serif;
-      line-height: 1.55;
-      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
     }
-
-    button, input, textarea, select { font-family: inherit; color: inherit; }
+    button, select, textarea { font-family: inherit; color: inherit; }
     button { cursor: pointer; }
 
     .topbar {
-      background: var(--bg-card);
-      border-bottom: 1px solid var(--border-soft);
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      box-shadow: var(--shadow-sm);
+      position: sticky; top: 0; z-index: 30;
+      background: var(--card); border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow);
     }
-
     .topbar-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 14px 18px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      max-width: 1240px; margin: 0 auto; padding: 12px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
     }
-
-    .brand-group { display: flex; align-items: center; gap: 12px; }
-
-
-    .brand-logo-img {
-      height: 44px;
-      width: auto;
-      max-width: 150px;
-      object-fit: contain;
-      display: block;
-      flex-shrink: 0;
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 52px; height: 52px; border-radius: 14px; overflow: hidden;
+      border: 1.5px solid var(--border); background: var(--med-100);
+      display: grid; place-items: center; flex-shrink: 0;
     }
-    .challenge-box {
-      background: #f4f8fb;
-      border: 1.5px solid #b6d4e3;
-      border-left: 5px solid var(--med-800);
-      border-radius: var(--radius-md);
-      padding: 13px 15px;
-      margin-top: 14px;
-    }
-    .challenge-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      margin-top: 8px;
-    }
-    @media (min-width: 640px) {
-      .challenge-grid { grid-template-columns: 1fr 1fr; }
-    }
-    .challenge-pill {
-      background: #ffffff;
-      border: 1px solid #d4e5ee;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.88rem;
-    }
-    .footer-logo-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 6px;
-    }
-
-    .brand-emblem {
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
+    .brand-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .brand-badge {
+      width: 100%; height: 100%;
       background: linear-gradient(135deg, var(--med-900), var(--terra-600));
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 20px;
-      flex-shrink: 0;
+      color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 1.05rem;
     }
+    .brand h1 { margin: 0; font-size: 1.15rem; color: var(--med-900); }
+    .brand p { margin: 2px 0 0; font-size: 0.82rem; color: var(--sub); }
 
-    .brand-title { margin: 0; font-size: 1.18rem; font-weight: 800; color: var(--med-900); }
-    .brand-sub { margin: 2px 0 0; font-size: 0.8rem; color: var(--text-muted); }
-
-    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-
-    .lang-switch {
-      display: inline-flex;
-      border: 1.5px solid var(--border-soft);
-      border-radius: 10px;
-      overflow: hidden;
-      background: var(--bg-muted);
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill {
+      background: var(--terra-100); color: var(--terra-700);
+      border: 1px solid #f0c2b2; border-radius: 999px;
+      padding: 6px 12px; font-weight: 800; font-size: 0.85rem;
     }
-
-    .lang-btn {
-      border: none;
-      background: transparent;
-      padding: 7px 11px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--text-muted);
+    .mode-switch {
+      display: inline-flex; border: 1.5px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--muted);
     }
-
-    .lang-btn.active { background: var(--med-900); color: #ffffff; }
-
-    .thread-pill {
-      background: var(--med-100);
-      color: var(--med-900);
-      font-weight: 700;
-      font-size: 0.82rem;
-      padding: 7px 12px;
-      border-radius: 999px;
-      border: 1px solid #c7dfea;
+    .mode-switch button {
+      border: none; background: transparent; padding: 7px 12px; font-weight: 800; font-size: 0.84rem; color: var(--sub);
     }
+    .mode-switch button.active { background: var(--med-900); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2); }
 
     .btn {
-      border: 1px solid transparent;
-      border-radius: var(--radius-md);
-      padding: 9px 14px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      transition: transform 0.12s ease, background-color 0.15s ease;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      border: 1px solid transparent; border-radius: 10px; padding: 8px 13px;
+      font-weight: 700; font-size: 0.86rem; display: inline-flex; align-items: center; gap: 6px;
     }
+    .btn-primary { background: var(--med-800); color: #fff; }
+    .btn-accent { background: var(--terra-600); color: #fff; }
+    .btn-secondary { background: var(--muted); border-color: var(--border); }
+    .btn.active-tool { outline: 2.5px solid var(--med-900); background: var(--med-100); color: var(--med-900); }
 
-    .btn:active { transform: scale(0.98); }
-    .btn-primary { background: var(--med-800); color: #ffffff; }
-    .btn-primary:hover { background: var(--med-900); }
-    .btn-accent { background: var(--terra-600); color: #ffffff; }
-    .btn-accent:hover { background: var(--terra-700); }
-    .btn-secondary { background: var(--bg-muted); color: var(--text-main); border-color: var(--border-soft); }
-    .btn-secondary:hover { background: #e7dfd0; }
-    .btn-soft-accent { background: var(--terra-100); color: var(--terra-700); border-color: #f3c4b4; }
+    .progress-wrap { max-width: 1240px; margin: 0 auto; padding: 0 18px 12px; }
+    .progress-track { height: 10px; background: var(--muted); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--med-800), var(--terra-600)); transition: width 0.25s ease; }
 
-    .progress-strip { max-width: 1200px; margin: 0 auto; padding: 0 18px 12px; }
-    .progress-track { height: 10px; background: var(--bg-muted); border-radius: 999px; overflow: hidden; border: 1px solid var(--border-soft); }
-    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--med-800), var(--terra-600)); transition: width 0.3s ease; }
+    .container {
+      max-width: 1240px; margin: 18px auto 36px; padding: 0 18px;
+      display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start;
+    }
+    @media (min-width: 960px) { .container { grid-template-columns: 325px 1fr; } }
 
-    .status-banner-wrap { max-width: 1200px; margin: 14px auto 0; padding: 0 18px; }
-    .status-banner { display: none; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: var(--radius-md); font-size: 0.9rem; font-weight: 600; border: 1px solid transparent; }
-    .status-banner.visible { display: flex; }
-    .status-banner.info { background: var(--med-100); color: var(--med-900); border-color: #c2dce6; }
-    .status-banner.success { background: var(--ok-bg); color: var(--ok-text); border-color: #b7e1c4; }
-    .status-banner.warning { background: var(--warn-bg); color: var(--warn-text); border-color: #f4d498; }
-    .status-close { background: transparent; border: none; font-size: 0.82rem; font-weight: 700; text-decoration: underline; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px;
+    }
+    .kicker { margin: 0 0 4px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--terra-700); }
+    .title { margin: 0 0 8px; font-size: 1.28rem; color: var(--med-900); }
 
-    .main-grid { max-width: 1200px; margin: 16px auto 36px; padding: 0 18px; display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start; }
-    @media (min-width: 920px) { .main-grid { grid-template-columns: 350px 1fr; } }
+    .dua-bar {
+      max-width: 1240px; margin: 14px auto 0; padding: 0 18px;
+    }
+    .dua-inner {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: var(--shadow);
+    }
+    .dua-label { font-size: 0.85rem; font-weight: 800; color: var(--med-900); }
+    .dua-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
-    .card { background: var(--bg-card); border: 1px solid var(--border-soft); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); padding: 18px; }
-    .section-kicker { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--terra-700); margin: 0 0 4px; }
-    .card-title { margin: 0 0 10px; font-size: 1.25rem; font-weight: 800; color: var(--med-900); }
+    .mode-chooser {
+      display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 14px;
+    }
+    @media (min-width: 640px) { .mode-chooser { grid-template-columns: 1fr 1fr; } }
+    .mode-card {
+      text-align: left; padding: 14px; border-radius: 12px;
+      border: 2px solid var(--border); background: var(--bg);
+    }
+    .mode-card.active { border-color: var(--med-900); background: var(--med-100); box-shadow: 0 0 0 2px rgba(15,59,76,0.12); }
+    .mode-card strong { display: block; color: var(--med-900); font-size: 0.98rem; }
+    .mode-card span { font-size: 0.84rem; color: var(--sub); }
 
-    .stops-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
-    .stop-item { width: 100%; text-align: left; background: var(--bg-sand); border: 1.5px solid var(--border-soft); border-radius: var(--radius-md); padding: 12px 14px; }
-    .stop-item.selected { background: var(--med-100); border-color: var(--med-800); }
-    .stop-item.locked { opacity: 0.68; background: #f6f4ef; }
-    .stop-item-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .stop-num { font-size: 0.78rem; font-weight: 800; color: var(--med-800); }
-    .badge { font-size: 0.72rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+    .todo-box {
+      margin: 12px 0; padding: 13px 15px; border-radius: 12px;
+      background: var(--med-100); border: 1px solid #b8d8e6;
+    }
+    .todo-box h3 { margin: 0 0 6px; font-size: 0.95rem; color: var(--med-900); }
+    .todo-box ul { margin: 0; padding-left: 18px; font-size: 0.9rem; color: var(--text); }
+
+    .district-list { display: flex; flex-direction: column; gap: 8px; max-height: 68vh; overflow: auto; padding-right: 4px; }
+    .d-item {
+      width: 100%; text-align: left; padding: 10px 12px; border-radius: 11px;
+      border: 1.5px solid var(--border); background: var(--bg);
+    }
+    .d-item.active { border-color: var(--med-800); background: var(--med-100); }
+    .d-item-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.78rem; font-weight: 800; color: var(--med-800); }
+    .badge { padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; }
     .badge-done { background: var(--ok-bg); color: var(--ok-text); }
-    .badge-active { background: var(--terra-100); color: var(--terra-700); }
-    .badge-locked { background: #e6e8eb; color: #4a5568; }
-    .stop-name { margin: 4px 0 2px; font-size: 0.98rem; font-weight: 700; }
-    .stop-zone { font-size: 0.8rem; color: var(--text-muted); }
+    .badge-todo { background: var(--muted); color: var(--sub); }
 
-    .right-column { display: flex; flex-direction: column; gap: 18px; }
-    .hito-header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--border-soft); }
-
-    .story-box { background: #fffaf3; border-left: 4px solid var(--terra-600); border-radius: 10px; padding: 13px 15px; margin-top: 12px; }
-    .family-prompt { background: var(--med-100); border: 1px solid #c2dce6; border-radius: var(--radius-md); padding: 12px 14px; margin-top: 12px; font-size: 0.9rem; color: var(--med-900); }
-
-    .dua-box { background: var(--bg-sand); border: 1px solid var(--border-soft); border-radius: var(--radius-md); padding: 14px; margin-top: 12px; }
-    .dua-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-    .dua-label { font-size: 0.8rem; font-weight: 800; color: var(--med-900); text-transform: uppercase; letter-spacing: 0.04em; }
-    .easy-read-text { margin: 0; font-size: 0.96rem; }
-
-    .guided-reader { display: none; margin-top: 10px; padding: 12px; border-radius: 10px; background: #ffffff; border: 1.5px solid var(--med-800); }
-    .guided-reader.visible { display: block; }
-    .guided-sentence { font-size: 1.05rem; font-weight: 700; color: var(--med-900); margin: 0 0 10px; }
-
-    .haptic-panel { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 12px; background: #f8fafc; border: 1px solid #d9e4ec; border-radius: var(--radius-md); padding: 14px; }
-    @media (min-width: 640px) { .haptic-panel { grid-template-columns: 148px 1fr; align-items: center; } }
-    .haptic-svg-box { width: 148px; height: 148px; border-radius: 14px; background: #ffffff; border: 2px solid var(--med-900); display: flex; align-items: center; justify-content: center; margin: 0 auto; padding: 8px; }
-    .haptic-svg-box svg { width: 100%; height: 100%; display: block; }
-
-    .hints-box { margin-top: 12px; background: var(--warn-bg); border: 1px solid #f2cf8d; border-radius: var(--radius-md); padding: 12px 14px; }
-    .hints-list { margin: 8px 0 0; padding-left: 18px; font-size: 0.88rem; color: #5c3706; }
-
-    .validation-box { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border-soft); }
-    .validation-modes { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
-    .mode-btn { padding: 8px 12px; border-radius: 10px; font-size: 0.84rem; font-weight: 700; background: var(--bg-sand); border: 1.5px solid var(--border-soft); }
-    .mode-btn.active { background: var(--med-900); color: #ffffff; border-color: var(--med-900); }
-    .mode-panel { background: var(--bg-sand); border: 1px solid var(--border-soft); border-radius: var(--radius-md); padding: 14px; }
-
-    .field-label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 6px; }
-    .text-input, .text-area { width: 100%; border: 1.5px solid #cfc4b2; border-radius: 10px; padding: 10px 12px; font-size: 0.92rem; background: #ffffff; }
-    .gps-readout { margin-top: 10px; font-size: 0.86rem; font-weight: 600; color: var(--med-900); background: #ffffff; border: 1px dashed #9cb8c4; border-radius: 10px; padding: 10px 12px; }
-    .note-row { margin-top: 12px; }
-    .action-footer { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
-
-    .save-panel { margin-top: 12px; padding: 12px; border-radius: var(--radius-md); background: var(--bg-sand); border: 1px solid var(--border-soft); }
-    .code-box { display: none; margin-top: 10px; }
-    .code-box.visible { display: block; }
-
-    .logbook-entries { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
-    .log-entry { background: var(--bg-sand); border: 1px solid var(--border-soft); border-radius: var(--radius-md); padding: 12px 14px; }
-    .log-entry-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; font-size: 0.86rem; font-weight: 800; color: var(--med-900); }
-    .log-entry-body { margin: 6px 0 0; font-size: 0.86rem; }
-
-    .final-summary-card { display: none; background: linear-gradient(135deg, #f3faf6 0%, #eef6fa 100%); border: 2px solid #8bc5a3; border-radius: var(--radius-lg); padding: 18px; margin-top: 14px; }
-    .final-summary-card.visible { display: block; }
-
-    .reset-confirm-box { display: none; background: var(--warn-bg); border: 1.5px solid #eab308; border-radius: var(--radius-md); padding: 12px 14px; margin-top: 10px; font-size: 0.86rem; }
-    .reset-confirm-box.visible { display: block; }
-
-    .footer-auth { max-width: 1200px; margin: 0 auto 32px; padding: 0 18px; font-size: 0.82rem; color: var(--text-muted); }
-
-    @media print {
-      .topbar, .status-banner-wrap, .main-grid > aside, #activeStopCard, .validation-box, .save-panel, .btn, .reset-confirm-box { display: none !important; }
-      .main-grid { display: block; margin: 0; padding: 0; }
-      .final-summary-card { display: block !important; }
+    .hero-img-wrap {
+      margin: 12px 0; border-radius: 12px; overflow: hidden;
+      border: 1px solid var(--border); background: var(--muted);
+      aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center;
     }
+    .hero-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .img-fallback { padding: 18px; text-align: center; color: var(--sub); font-size: 0.88rem; }
+
+    details.accordion {
+      margin: 12px 0; border: 1px solid var(--border); border-radius: 12px; background: var(--bg);
+      padding: 12px 14px;
+    }
+    details.accordion summary { font-weight: 800; color: var(--med-900); cursor: pointer; }
+    details.accordion p { margin: 10px 0 0; font-size: 0.95rem; }
+
+    .guided-read .story-p {
+      padding: 8px 10px; border-radius: 8px; margin: 6px 0;
+      background: #fff8e6; border-left: 4px solid var(--terra-600); font-weight: 600;
+    }
+
+    .hito-box {
+      border: 1.5px solid var(--border); border-radius: 12px; padding: 14px;
+      margin-top: 12px; background: #fcfaf6;
+    }
+    .hito-box.done { border-color: #8bc5a3; background: #f4fbf6; }
+    .gps-line { font-size: 0.84rem; color: var(--med-900); font-weight: 700; margin: 8px 0; }
+    .gps-guide {
+      font-size: 0.86rem; color: var(--sub); background: #fff; border: 1px dashed var(--border);
+      border-radius: 10px; padding: 9px 11px; margin: 6px 0 10px;
+    }
+    .opts { display: flex; flex-direction: column; gap: 7px; margin: 8px 0; }
+    .opt-btn {
+      text-align: left; padding: 9px 12px; border-radius: 9px;
+      border: 1.5px solid var(--border); background: #fff; font-size: 0.9rem;
+    }
+    .opt-btn.selected { border-color: var(--med-800); background: var(--med-100); font-weight: 700; }
+
+    .note-box {
+      margin-top: 16px; padding: 14px; border-radius: 12px;
+      background: #fffdf8; border: 1.5px solid var(--border);
+    }
+    .note-box textarea {
+      width: 100%; min-height: 82px; margin-top: 8px; padding: 10px 12px;
+      border-radius: 10px; border: 1.5px solid var(--border); background: #fff; resize: vertical;
+    }
+
+    .feedback {
+      margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 0.88rem; font-weight: 600;
+    }
+    .feedback.ok { background: var(--ok-bg); color: var(--ok-text); }
+    .feedback.err { background: var(--err-bg); color: var(--err-text); }
+
+    .banner { max-width: 1240px; margin: 12px auto 0; padding: 0 18px; }
+    .banner-inner {
+      display: none; padding: 11px 15px; border-radius: 12px;
+      background: var(--med-100); color: var(--med-900); font-weight: 700; font-size: 0.9rem;
+    }
+    .banner-inner.show { display: block; }
+
+    footer {
+      max-width: 1240px; margin: 0 auto 36px; padding: 16px 18px;
+      border-top: 1px solid var(--border); color: var(--sub); font-size: 0.84rem;
+    }
+    footer p { margin: 4px 0; }
+    footer a { color: var(--med-800); font-weight: 700; }
+  
+    .save-panel {
+      max-width: 1240px; margin: 12px auto 0; padding: 0 18px;
+    }
+    .save-inner {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 13px 16px; box-shadow: var(--shadow);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .save-meta strong { display: block; color: var(--med-900); font-size: 0.94rem; }
+    .save-meta span { font-size: 0.83rem; color: var(--sub); }
+    .save-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .code-drawer {
+      margin-top: 10px; padding: 12px; border-radius: 12px;
+      background: var(--bg); border: 1.5px solid var(--border);
+    }
+    .code-drawer textarea {
+      width: 100%; min-height: 92px; padding: 10px; border-radius: 10px;
+      border: 1.5px solid var(--border); background: #fff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem; resize: vertical;
+    }
+
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-group">
-        <img src="https://raw.githubusercontent.com/ByLinedu/formaciones/main/logo.svg" alt="Logo ByLinedu" class="brand-logo-img" onerror="this.style.display='none'; document.getElementById('brandFallbackBadge').style.display='flex';" />
-        <div class="brand-emblem" id="brandFallbackBadge" style="display:none;" aria-hidden="true">ByL</div>
+      <div class="brand">
+        <div class="brand-logo">
+          <img src="https://bylinedu.github.io/vemimun/img/logo-vemimun.png" alt="Logo VEMIMUN"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='grid';" />
+          <div class="brand-badge" style="display:none;">VG</div>
+        </div>
         <div>
-          <h1 class="brand-title" id="uiBrandTitle"></h1>
-          <p class="brand-sub" id="uiBrandSub"></p>
+          <h1 id="brandTitle">Operación Gominolas · València: Fil d'Històries</h1>
+          <p id="brandSub">VEMIMUN · 19 districtes · Ruta familiar sense presses</p>
         </div>
       </div>
-
-      <div class="header-actions">
-        <div class="lang-switch" role="group" aria-label="Idioma">
-          <button type="button" id="langCaBtn" class="lang-btn active" onclick="setLanguage('ca')">Valencià</button>
-          <button type="button" id="langEsBtn" class="lang-btn" onclick="setLanguage('es')">Castellano</button>
+      <div class="controls">
+        <span class="pill" id="gominolasCounter">Gominolas: 0 / 19</span>
+        <div class="mode-switch" role="group" aria-label="Idioma">
+          <button type="button" id="langVal" onclick="setLang('val')">Valencià</button>
+          <button type="button" id="langEs" onclick="setLang('es')">Castellano</button>
         </div>
-        <span id="threadCounterBadge" class="thread-pill"></span>
-        <button type="button" id="restartBtn" class="btn btn-secondary" onclick="toggleResetConfirm(true)"></button>
+        <div class="mode-switch" role="group" aria-label="Selector de modo de juego">
+          <button type="button" id="switchCasa" onclick="setMode('casa')">Modo Casa</button>
+          <button type="button" id="switchCalle" onclick="setMode('calle')">Modo Calle</button>
+        </div>
+        <button type="button" class="btn btn-secondary" id="resetBtn" onclick="resetProgress()">Reiniciar</button>
       </div>
     </div>
-
-    <div class="progress-strip">
-      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="routeProgressBar">
-        <div id="routeProgressFill" class="progress-fill"></div>
+    <div class="progress-wrap">
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
       </div>
-      <div id="resetConfirmBox" class="reset-confirm-box" role="region"></div>
     </div>
   </header>
 
-  <div class="status-banner-wrap">
-    <div id="statusBanner" class="status-banner info" role="status" aria-live="polite">
-      <span id="statusBannerText"></span>
-      <button type="button" class="status-close" id="statusCloseBtn" onclick="hideStatusBanner()"></button>
+  <section class="dua-bar" aria-label="Lectura fácil y enfoque DUA">
+    <div class="dua-inner">
+      <div class="dua-label" id="duaLabel">Lectura fácil · Enfoque DUA</div>
+      <div class="dua-actions">
+        <button type="button" class="btn btn-primary" id="btnAudio" onclick="speakStory()">Escuchar audio / voz</button>
+        <button type="button" class="btn btn-secondary" id="btnGuided" onclick="toggleGuidedRead()">Lectura guiada visual</button>
+        <button type="button" class="btn btn-secondary" id="btnStop" onclick="stopAudio()">Detener</button>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <main class="main-grid">
-    <aside class="card">
-      <p class="section-kicker" id="uiSidebarKicker"></p>
-      <h2 class="card-title" id="uiSidebarTitle"></h2>
-      <p id="uiSidebarIntro" style="margin: 0; font-size: 0.85rem; color: var(--text-muted);"></p>
-      <div id="stopsListContainer" class="stops-list"></div>
-
-      <div class="save-panel" aria-label="Guardar y cargar partida">
-        <div class="dua-label" id="uiSaveTitle" style="margin-bottom: 6px;"></div>
-        <p id="uiSaveDesc" style="margin: 0 0 8px; font-size: 0.8rem; color: var(--text-muted);"></p>
-        <div style="display: flex; flex-wrap: wrap; gap: 6px;">
-          <button type="button" class="btn btn-secondary" style="padding: 7px 10px; font-size: 0.8rem;" id="exportJsonBtn" onclick="exportSaveJson()"></button>
-          <button type="button" class="btn btn-secondary" style="padding: 7px 10px; font-size: 0.8rem;" id="importJsonBtn" onclick="document.getElementById('importJsonFile').click()"></button>
-          <button type="button" class="btn btn-secondary" style="padding: 7px 10px; font-size: 0.8rem;" id="toggleCodeBtn" onclick="toggleCodeBox()"></button>
-        </div>
-        <input type="file" id="importJsonFile" accept="application/json,.json" style="display:none" onchange="importSaveJson(event)" />
-        <div id="codeBox" class="code-box">
-          <textarea id="saveCodeArea" rows="3" class="text-area" style="font-size:0.78rem;"></textarea>
-          <div style="margin-top:6px; display:flex; gap:6px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary" style="padding:6px 10px; font-size:0.78rem;" id="copyCodeBtn" onclick="copySaveCode()"></button>
-            <button type="button" class="btn btn-accent" style="padding:6px 10px; font-size:0.78rem;" id="loadCodeBtn" onclick="loadSaveCode()"></button>
-          </div>
+  <section class="save-panel" aria-label="Guardar o cargar partida">
+    <div class="save-inner">
+      <div class="save-meta">
+        <strong id="saveTitle">Guardar / Cargar partida (ByLinedu · local)</strong>
+        <span id="saveDesc">Autoguardado en este navegador. También puedes descargar un .json o copiar un código para pasarla a otro equipo.</span>
+      </div>
+      <div class="save-actions">
+        <button type="button" class="btn btn-primary" id="btnExportJson" onclick="exportSaveJson()">Descargar .json</button>
+        <button type="button" class="btn btn-secondary" id="btnImportJson" onclick="triggerImportJson()">Cargar .json</button>
+        <button type="button" class="btn btn-secondary" id="btnToggleCode" onclick="toggleCodeDrawer()">Código / Copia</button>
+        <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none;" onchange="handleImportJsonFile(event)" />
+      </div>
+      <div class="code-drawer" id="codeDrawer" style="display:none; width:100%;">
+        <textarea id="saveCodeArea" placeholder="Pega aquí un código de partida o copia el actual..."></textarea>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+          <button type="button" class="btn btn-primary" id="btnCopyCode" onclick="copySaveCode()">Copiar código</button>
+          <button type="button" class="btn btn-accent" id="btnLoadCode" onclick="loadSaveCode()">Cargar código</button>
+          <button type="button" class="btn btn-secondary" id="btnRefreshCode" onclick="syncSaveCodeArea()">Actualizar código actual</button>
         </div>
       </div>
+    </div>
+  </section>
+
+  <div class="banner">
+    <div class="banner-inner" id="bannerBox" role="status" aria-live="polite"></div>
+  </div>
+
+  <main class="container">
+    <aside class="card">
+      <p class="kicker" id="asideKicker">Zonas y distritos</p>
+      <h2 class="title" id="asideTitle">19 Distritos</h2>
+      <p id="asideDesc" style="margin:0 0 10px;font-size:0.84rem;color:var(--sub);">Elige cualquier distrito para avanzar por zonas en el momento que prefieras.</p>
+      <div class="district-list" id="districtList"></div>
     </aside>
 
-    <div class="right-column">
-      <section id="activeStopCard" class="card"></section>
-
-      <section class="card">
-        <p class="section-kicker" id="uiLogKicker"></p>
-        <h2 class="card-title" id="uiLogTitle"></h2>
-        <p id="uiLogIntro" style="margin: 0; font-size: 0.86rem; color: var(--text-muted);"></p>
-
-        <div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px;">
-          <button type="button" class="btn btn-secondary" id="downloadLogBtn" onclick="downloadLogbookTxt()"></button>
-          <button type="button" class="btn btn-secondary" id="printLogBtn" onclick="window.print()"></button>
-        </div>
-
-        <div id="logbookEntries" class="logbook-entries"></div>
-
-        <div id="finalSummaryCard" class="final-summary-card" aria-live="polite">
-          <p class="section-kicker" style="color: var(--ok-text);" id="uiSummaryKicker"></p>
-          <h3 style="margin: 0 0 8px; font-size: 1.2rem; color: var(--med-900);" id="uiSummaryTitle"></h3>
-          <div id="finalSummaryBody" style="font-size: 0.9rem;"></div>
-        </div>
-      </section>
-    </div>
+    <section class="card" id="mainPanel"></section>
   </main>
 
-    <footer class="footer-auth">
-    <div class="footer-logo-row">
-      <img src="https://raw.githubusercontent.com/ByLinedu/formaciones/main/logo.svg" alt="ByLinedu" style="height:28px;width:auto;object-fit:contain;" onerror="this.style.display='none';" />
-      <span id="uiFooterAuth"></span>
-    </div>
-    <p id="uiFooterBib" style="margin:4px 0 0;font-size:0.8rem;color:var(--text-muted);"></p>
-    <p id="uiFooterWeb" style="margin:2px 0 0;font-size:0.8rem;color:var(--text-muted);"></p>
+  <footer>
+    <p><strong>VEMIMUN es un proyecto de la Asociación ByLinedu · Licencia CC BY-NC-ND</strong></p>
+    <p>Referencia bibliográfica: López Ribelles, María. <em>Operación Gominolas</em>. Exlibric, ISBN 978-84-19520-54-8 (8419520543).</p>
+    <p>Web: <a href="https://vemimun.bylinedu.org/" target="_blank" rel="noopener noreferrer">https://vemimun.bylinedu.org/</a></p>
+    <p>Accesibilidad y neurodivergencia: diseño familiar sin temporizadores obligatorios, lectura fácil DUA con voz y lectura guiada, relato ampliado plegable, guía GPS explícita y validación manual alternativa.</p>
   </footer>
 
   <script>
-    const PACK_META = {
-      packId: 'vemimun-piloto-d1-d6',
-      version: 1,
-      expansionsPlanned: [
-        'exp-07-olivereta',
-        'exp-10-12-sur-mar',
-        'exp-14-17-norte-huerta',
-        'exp-18-19-oeste-litoral'
-      ]
-    };
-
-    const I18N = {
-      ca: {
-        brandTitle: "Operación Gominolas · València: Fil d'Històries",
-        brandSub: "Piloto seqüencial (Districtes 1–6) · VEMIMUN · Carrer i casa (DUA)",
-        threads: (n, t) => `Districtes completats: ${n} / ${t}`,
-        restart: 'Reiniciar partida',
-        resetConfirm: 'Segur que vols reiniciar la partida? S’esborraran els districtes, pistes i notes locals.',
-        resetYes: 'Sí, reiniciar des del Districte 1',
-        resetCancel: 'Cancel·lar',
-        close: 'Ocultar',
-        sidebarKicker: 'Ruta seqüencial del llibre',
-        sidebarTitle: 'Districtes 1–6 (Piloto)',
-        sidebarIntro: 'Alterna Mateo y Sofía. Navegación libre entre distritos; se puede jugar en casa o en la calle sin perder el progreso.',
-        saveTitle: 'Guardar / Cargar partida (ByLinedu · local)',
-        saveDesc: 'Autoguardat en este navegador. També pots descarregar un .json o copiar un codi per passar-lo a un altre dispositiu.',
-        exportJson: 'Descarregar .json',
-        importJson: 'Carregar .json',
-        toggleCode: 'Codi / Còpia',
-        copyCode: 'Copiar codi',
-        loadCode: 'Restaurar codi',
-        logKicker: 'Memòria compartida',
-        logTitle: 'Quadern de Ruta Familiar',
-        logIntro: 'Registre dels districtes teixits, converses familiars i expansió preparada per a futures entregues.',
-        downloadLog: 'Descarregar quadern (.txt)',
-        printLog: 'Imprimir / Guardar PDF',
-        summaryKicker: 'Piloto completat (6 / 6 districtes)',
-        summaryTitle: "Resum Final — Operación Gominolas · València: Fil d'Històries (Districtes 1–6)",
-        stopOf: (o, t) => `Districte ${o} de ${t}`,
-        statusDone: 'Completat',
-        statusActive: 'Disponible',
-        statusLocked: 'Pendent',
-        badgeDone: 'Completat · Llaminadura segura',
-        badgeActive: 'Districte desbloquejat',
-        badgeLocked: 'Pendent',
-        storyLabel: 'Escena del llibre',
-        familyPromptLabel: 'Repte familiar (carrer i sofà)',
-        challengeTitle: 'Què fer en este districte (abans de validar)',
-        streetStepLabel: 'Pas al carrer',
-        homeStepLabel: 'Equivalent a casa',
-        duaLabel: 'Lectura fàcil · Enfocament DUA',
-        audioBtn: 'Escoltar àudio / veu',
-        guidedBtn: 'Lectura guiada visual',
-        stopSpeakBtn: 'Aturar',
-        guidedPrev: '← Anterior',
-        guidedNext: 'Següent →',
-        guidedClose: 'Tancar',
-        hintsTitle: (r, t) => `Pistes DUA escalonades (${r} / ${t} visibles)`,
-        nextHintBtn: 'Mostrar següent pista',
-        allHintsBtn: 'Totes les pistes mostrades',
-        noHintsYet: (t) => `Encara no has obert pistes (${t} disponibles).`,
-        lockNotice: (name, order, prev) => `<strong>Districte bloquejat:</strong> Per continuar cap a <strong>${name}</strong>, completa primer el <strong>Districte ${order}: ${prev}</strong>.`,
-        validationTitle: 'Validació del districte',
-        modeRemote: 'A casa / Remot (sense eixir)',
-        modeCode: 'Clau o detall del llibre',
-        modeGps: 'Geolocalització (GPS)',
-        remoteText: 'Mode inclusiu sense desplaçament: valida el districte des de casa o enllaçant amb qui és al carrer.',
-        codeLabel: 'Introdueix la clau del districte (o obri la 2a pista DUA)',
-        codePlaceholder: 'Ex. VELLUTERA-1',
-        gpsIntro: 'Comprova la distància aproximada en metres (requerix HTTPS en mòbils).',
-        gpsBtn: 'Comprovar distància GPS',
-        gpsRef: (lat, lng, r) => `Referència: ${lat}, ${lng} · Radi: ${r} m.`,
-        gpsReadout: (ts, d, name, r, ok) => `Última lectura (${ts}): a ${d} m de ${name} (≤ ${r} m · ${ok ? 'Dins del radi' : 'Fora del radi'}).`,
-        noteLabel: (name) => `Nota per al Quadern Familiar en ${name} (opcional)`,
-        notePlaceholder: 'Anota què heu comentat o quin detall heu trobat...',
-        completeBtn: 'Validar districte i guardar',
-        revalidateBtn: 'Ja completat · Revalidar',
-        nextStopBtn: (o) => `Anar al Districte ${o} →`,
-        seeSummaryBtn: 'Veure Quadern i Resum Final ↓',
-        noLogYetTitle: 'Encara no has completat cap districte',
-        noLogYetBody: 'Valida el Districte 1 (Ciutat Vella) per iniciar el quadern.',
-        logThreadLabel: (o, name, voice) => `Districte ${o}: ${name} · Veu: ${voice}`,
-        logNoteLabel: 'Nota familiar:',
-        noNote: 'Sense nota addicional.',
-        audioLocalOk: 'Reproduint àudio local de l’associació.',
-        audioTtsOk: 'Reproduint veu del navegador (fallback).',
-        audioFallbackNotice: 'No s’ha detectat àudio local ni veu TTS en este equip. S’ha activat la Lectura guiada visual perquè no et perdes res.',
-        savedJsonOk: 'Partida descarregada en .json.',
-        importedJsonOk: 'Partida carregada correctament.',
-        codeCopiedOk: 'Codi de partida copiat al porta-retalls.',
-        codeLoadedOk: 'Partida restaurada des del codi.',
-        codeInvalid: 'El codi no és vàlid o està danyat.',
-        expNote: 'Expansions preparades per a futures versions: Districte 7 (Olivereta), 10–12 (Sud i mar), 14–17 (Nord i horta) i 18–19 (Oest i litoral).',
-        bibRef: 'Referència bibliogràfica: López Ribelles, María. Operación Gominolas. Exlibric, ISBN 978-84-19520-54-8 (8419520543).',
-        webRef: 'Web del projecte: http://vemimun.bylinedu.org/',
-        footerAuth: 'Sobirania i autoria: arxiu local sense dependència de tercers · Base VEMIMUN / Associació ByLinedu · Llicència a definir per l’associació.'
-      },
-      es: {
-        brandTitle: "Operación Gominolas · València: Fil d'Històries",
-        brandSub: "Piloto secuencial (Distritos 1–6) · VEMIMUN · Calle y casa (DUA)",
-        threads: (n, t) => `Distritos completados: ${n} / ${t}`,
-        restart: 'Reiniciar partida',
-        resetConfirm: '¿Seguro que quieres reiniciar la partida? Se borrarán los distritos, pistas y notas locales.',
-        resetYes: 'Sí, reiniciar desde el Distrito 1',
-        resetCancel: 'Cancelar',
-        close: 'Ocultar',
-        sidebarKicker: 'Ruta secuencial del libro',
-        sidebarTitle: 'Distritos 1–6 (Piloto)',
-        sidebarIntro: 'Alterna Mateo y Sofía. Se puede jugar en casa o en la calle; futuras expansiones se sumarán sin borrar el avance.',
-        saveTitle: 'Guardar / Cargar partida (ByLinedu · local)',
-        saveDesc: 'Autoguardado en este navegador. También puedes descargar un .json o copiar un código para pasarla a otro equipo.',
-        exportJson: 'Descargar .json',
-        importJson: 'Cargar .json',
-        toggleCode: 'Código / Copia',
-        copyCode: 'Copiar código',
-        loadCode: 'Restaurar código',
-        logKicker: 'Memoria compartida',
-        logTitle: 'Cuaderno de Ruta Familiar',
-        logIntro: 'Registro de los distritos tejidos, conversaciones familiares y expansión lista para futuras entregas.',
-        downloadLog: 'Descargar cuaderno (.txt)',
-        printLog: 'Imprimir / Guardar PDF',
-        summaryKicker: 'Piloto completado (6 / 6 distritos)',
-        summaryTitle: "Resumen Final — Operación Gominolas · València: Fil d'Històries (Distritos 1–6)",
-        stopOf: (o, t) => `Distrito ${o} de ${t}`,
-        statusDone: 'Completado',
-        statusActive: 'Disponible',
-        statusLocked: 'Pendiente',
-        badgeDone: 'Completado · Gominola a salvo',
-        badgeActive: 'Distrito desbloqueado',
-        badgeLocked: 'Pendiente',
-        storyLabel: 'Escena del libro',
-        familyPromptLabel: 'Reto familiar (calle y sofá)',
-        challengeTitle: 'Qué hacer en este distrito (antes de validar)',
-        streetStepLabel: 'Paso en la calle',
-        homeStepLabel: 'Equivalente en casa',
-        duaLabel: 'Lectura fácil · Enfoque DUA',
-        audioBtn: 'Escuchar audio / voz',
-        guidedBtn: 'Lectura guiada visual',
-        stopSpeakBtn: 'Detener',
-        guidedPrev: '← Anterior',
-        guidedNext: 'Siguiente →',
-        guidedClose: 'Cerrar',
-        hintsTitle: (r, t) => `Pistas DUA escalonadas (${r} / ${t} visibles)`,
-        nextHintBtn: 'Mostrar siguiente pista',
-        allHintsBtn: 'Todas las pistas mostradas',
-        noHintsYet: (t) => `Aún no has abierto pistas (${t} disponibles).`,
-        lockNotice: (name, order, prev) => `<strong>Distrito bloqueado:</strong> Para continuar hacia <strong>${name}</strong>, completa primero el <strong>Distrito ${order}: ${prev}</strong>.`,
-        validationTitle: 'Validación del distrito',
-        modeRemote: 'En casa / Remoto (sin salir)',
-        modeCode: 'Clave o detalle del libro',
-        modeGps: 'Geolocalización (GPS)',
-        remoteText: 'Modo inclusivo sin desplazamiento: valida el distrito desde casa o enlazando con quien esté en la calle.',
-        codeLabel: 'Introduce la clave del distrito (o abre la 2.ª pista DUA)',
-        codePlaceholder: 'Ej. VELLUTERA-1',
-        gpsIntro: 'Comprueba la distancia aproximada en metros (requiere HTTPS en móviles).',
-        gpsBtn: 'Comprobar distancia GPS',
-        gpsRef: (lat, lng, r) => `Referencia: ${lat}, ${lng} · Radio: ${r} m.`,
-        gpsReadout: (ts, d, name, r, ok) => `Última lectura (${ts}): a ${d} m de ${name} (≤ ${r} m · ${ok ? 'Dentro del radio' : 'Fuera del radio'}).`,
-        noteLabel: (name) => `Nota para el Cuaderno Familiar en ${name} (opcional)`,
-        notePlaceholder: 'Anota qué habéis comentado o qué detalle habéis encontrado...',
-        completeBtn: 'Validar distrito y guardar',
-        revalidateBtn: 'Ya completado · Revalidar',
-        nextStopBtn: (o) => `Ir al Distrito ${o} →`,
-        seeSummaryBtn: 'Ver Cuaderno y Resumen Final ↓',
-        noLogYetTitle: 'Aún no has completado ningún distrito',
-        noLogYetBody: 'Valida el Distrito 1 (Ciutat Vella) para iniciar el cuaderno.',
-        logThreadLabel: (o, name, voice) => `Distrito ${o}: ${name} · Voz: ${voice}`,
-        logNoteLabel: 'Nota familiar:',
-        noNote: 'Sin nota adicional.',
-        audioLocalOk: 'Reproduciendo audio local de la asociación.',
-        audioTtsOk: 'Reproduciendo voz del navegador (respaldo).',
-        audioFallbackNotice: 'No se detectó audio local ni voz TTS en este equipo. Se ha activado la Lectura guiada visual para no perder el relato.',
-        savedJsonOk: 'Partida descargada en .json.',
-        importedJsonOk: 'Partida cargada correctamente.',
-        codeCopiedOk: 'Código de partida copiado al portapapeles.',
-        codeLoadedOk: 'Partida restaurada desde el código.',
-        codeInvalid: 'El código no es válido o está dañado.',
-        expNote: 'Expansiones preparadas para futuras entregas: Distrito 7 (Olivereta), 10–12 (Sur y mar), 14–17 (Norte y huerta) y 18–19 (Oeste y litoral).',
-        bibRef: 'Referencia bibliográfica: López Ribelles, María. Operación Gominolas. Exlibric, ISBN 978-84-19520-54-8 (8419520543).',
-        webRef: 'Web del proyecto: http://vemimun.bylinedu.org/',
-        footerAuth: 'Soberanía y autoría: archivo local sin dependencia de terceros · Base VEMIMUN / Asociación ByLinedu · Licencia a definir por la asociación.'
-      }
-    };
-
     const DISTRICTS = [
       {
-        id: 'd-01', order: 1, voice: 'Mateo',
-        lat: 39.4746, lng: -0.3783, radiusMeters: 350,
-        acceptedCodes: ['VELLUTERA-1', 'CIUTAT-VELLA', 'FIL-1'],
-        audioSrc: { ca: 'audio/d-01-ca.mp3', es: 'audio/d-01-es.mp3' },
-        imageSrc: 'img/1.png',
-        hapticSvg: `<svg viewBox="0 0 120 120" role="img" aria-label="Isotipo geométrico distrito 1"><rect x="8" y="8" width="104" height="104" rx="14" fill="none" stroke="#9ec5d4" stroke-width="2.5"/><polygon points="24,92 24,28 74,92" fill="none" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/><circle cx="82" cy="44" r="16" fill="none" stroke="#f5b8a3" stroke-width="5"/></svg>`,
-        ca: {
-          name: 'Districte 1 · Ciutat Vella', zone: 'Centre històric · La vellutera i el dossier',
-          story: 'El dossier del pare i el rastre d’una vellutera obrin la recerca: abans que els homes de negre troben la primera llaminadura, cal seguir les pistes entre Sant Francesc, la Xerea, la Seu, el Carme i el Mercat. Cada carrer conserva un detall tèxtil, un portal o una inscripció que ajuda a reconstruir la història compartida de la ciutat.',
-          streetStep: 'Observa un detall en una façana, portal o rètol històric entre el Mercat Central, la Llotja o la Seu.',
-          homeStep: 'Busca en un mapa o llibre de València un racó antic i comenta quin detall us agradaria visitar.',
-          familyPrompt: 'Al carrer: busca un detall en una façana o un rètol del centre. A casa: quin racó antic de València us agradaria ensenyar a qui no el coneix?',
-          easyRead: 'Ciutat Vella és el nucli històric de València. Mateo i Sofía comencen ací la partida cooperant per a no perdre el fil.',
-          hapticTitle: 'Isotip hàptic 1: Escaire i cercle de traçat',
-          hapticAudio: 'Símbol geomètric distintiu del districte (útil per a targetes impreses en relleu/EVA o identificació visual ràpida).',
-          hints: [
-            'Pista 1: Nucli històric on se situa la Llotja i el Mercat Central.',
-            'Pista 2 (Clau): VELLUTERA-1.',
-            'Pista 3: Pots validar en mode "A casa / Remot".'
-          ],
-          threadSummary: 'Inici del fil a Ciutat Vella: memòria de barri i lectura compartida.'
-        },
-        es: {
-          name: 'Distrito 1 · Ciutat Vella', zone: 'Centro histórico · La vellutera y el dossier',
-          story: 'El dossier del padre y el rastro de una vellutera abren la búsqueda: antes de que los hombres de negro hallen la primera gominola, hay que seguir las pistas entre Sant Francesc, Xerea, La Seu, El Carme y El Mercat. Cada calle conserva un detalle textil, un portal o una inscripción que ayuda a reconstruir la historia compartida de la ciudad.',
-          streetStep: 'Observa un detalle en una fachada, portal o rótulo histórico entre el Mercado Central, la Lonja o La Seu.',
-          homeStep: 'Busca en un mapa o libro de València un rincón antiguo y comenta qué detalle os gustaría visitar.',
-          familyPrompt: 'En la calle: busca un detalle en una fachada o rótulo del centro. En casa: ¿qué rincón antiguo de València os gustaría enseñar a quien no lo conoce?',
-          easyRead: 'Ciutat Vella es el núcleo histórico de València. Mateo y Sofía empiezan aquí la partida cooperando para no perder el hilo.',
-          hapticTitle: 'Isotipo háptico 1: Escuadra y círculo de trazado',
-          hapticAudio: 'Símbolo geométrico distintivo del distrito (útil para fichas impresas en relieve/EVA o identificación visual rápida).',
-          hints: [
-            'Pista 1: Núcleo histórico donde se sitúan la Lonja y el Mercado Central.',
-            'Pista 2 (Clave): VELLUTERA-1.',
-            'Pista 3: Puedes validar en modo "En casa / Remoto".'
-          ],
-          threadSummary: 'Inicio del hilo en Ciutat Vella: memoria de barrio y lectura compartida.'
-        }
-      },
-      {
-        id: 'd-02', order: 2, voice: 'Sofía',
-        lat: 39.4685, lng: -0.3698, radiusMeters: 350,
-        acceptedCodes: ['EIXAMPLE-2', 'DRAGONES', 'FIL-2'],
-        audioSrc: { ca: 'audio/d-02-ca.mp3', es: 'audio/d-02-es.mp3' },
-        imageSrc: 'img/2.png',
-        hapticSvg: `<svg viewBox="0 0 120 120" role="img" aria-label="Isotipo geométrico distrito 2"><rect x="8" y="8" width="104" height="104" rx="14" fill="none" stroke="#9ec5d4" stroke-width="2.5"/><rect x="24" y="24" width="30" height="30" fill="none" stroke="#ffffff" stroke-width="4.5"/><rect x="66" y="66" width="30" height="30" fill="none" stroke="#f5b8a3" stroke-width="4.5"/><line x1="54" y1="39" x2="66" y2="81" stroke="#ffffff" stroke-width="4"/></svg>`,
-        ca: {
-          name: 'Districte 2 · Eixample', zone: 'Pla del Remei · Geometria i façanes',
-          story: 'Sofía passa del soroll del centre al traçat regular de l’Eixample. Entre façanes modernistes i la casa dels dracs, observa com canvia l’escala de la ciutat: els xamfrans, els balcons de ferro forjat i els ritmes repetits marquen una altra manera de caminar.',
-          streetStep: 'Compara un xamfrà o una façana modernista amb un tram recte del carrer.',
-          homeStep: 'Dibuixa o anota dos formes geomètriques que vegeu en fotos o records de l’Eixample.',
-          familyPrompt: 'Al carrer: compara una línia recta amb un motiu decoratiu. A casa: què us crida més l’atenció d’un edifici, la seua funció o el seu dibuix?',
-          easyRead: 'L’Eixample mostra carrers rectes i façanes singulars. Sofía aporta atenció al detall per a localitzar la següent pista.',
-          hapticTitle: 'Isotip hàptic 2: Quadrats desplaçats i eix diagonal',
-          hapticAudio: 'Dos quadrats en relleu units per una diagonal geomètrica.',
-          hints: [
-            'Pista 1: Districte veí del centre amb el Pla del Remei.',
-            'Pista 2 (Clau): EIXAMPLE-2.',
-            'Pista 3: Mode remot disponible si jugues des del sofà.'
-          ],
-          threadSummary: 'Segon fil a l’Eixample: observació arquitectònica i contrast urbà.'
-        },
-        es: {
-          name: 'Distrito 2 · Eixample', zone: 'Pla del Remei · Geometría y fachadas',
-          story: 'Sofía pasa del ruido del centro al trazado regular del Eixample. Entre fachadas modernistas y la casa de los dragones, observa cómo cambia la escala de la ciudad: los chaflanes, los balcones de hierro forjado y los ritmos repetidos marcan otra forma de caminar.',
-          streetStep: 'Compara un chaflán o una fachada modernista con un tramo recto de la calle.',
-          homeStep: 'Dibuja o anota dos formas geométricas que veáis en fotos o recuerdos del Eixample.',
-          familyPrompt: 'En la calle: compara una línea recta con un motivo decorativo. En casa: ¿qué os llama más la atención de un edificio, su función o su dibujo?',
-          easyRead: 'El Eixample muestra calles rectas y fachadas singulares. Sofía aporta atención al detalle para localizar la siguiente pista.',
-          hapticTitle: 'Isotipo háptico 2: Cuadrados desplazados y eje diagonal',
-          hapticAudio: 'Dos cuadrados en relieve unidos por una diagonal geométrica.',
-          hints: [
-            'Pista 1: Distrito vecino del centro con el Pla del Remei.',
-            'Pista 2 (Clave): EIXAMPLE-2.',
-            'Pista 3: Modo remoto disponible si juegas desde el sofá.'
-          ],
-          threadSummary: 'Segundo hilo en el Eixample: observación arquitectónica y contraste urbano.'
-        }
-      },
-      {
-        id: 'd-03', order: 3, voice: 'Mateo',
-        lat: 39.4712, lng: -0.3865, radiusMeters: 350,
-        acceptedCodes: ['EXTRAMURS-3', 'BORDA', 'FIL-3'],
-        audioSrc: { ca: 'audio/d-03-ca.mp3', es: 'audio/d-03-es.mp3' },
-        imageSrc: 'img/3.png',
-        hapticSvg: `<svg viewBox="0 0 120 120" role="img" aria-label="Isotipo geométrico distrito 3"><rect x="8" y="8" width="104" height="104" rx="14" fill="none" stroke="#9ec5d4" stroke-width="2.5"/><path d="M22 86 L60 32 L98 86 Z" fill="none" stroke="#ffffff" stroke-width="4.5"/><line x1="22" y1="86" x2="98" y2="86" stroke="#f5b8a3" stroke-width="4.5"/></svg>`,
-        ca: {
-          name: 'Districte 3 · Extramurs', zone: 'Vores de la ciutat · Transició',
-          story: 'Mateo coordina el pas per Extramurs, on la ciutat creixia més enllà de les antigues muralles. El fil convida a notar els canvis de ritme entre carrers estrets i avingudes, on conviuen equipaments veïnals, escoles i memòria de transició.',
-          streetStep: 'Fixa’t en un pas de vianants, una plaça o un jardí de barri i anota el seu ambient.',
-          homeStep: 'Recordeu en família un canvi de barri o un trajecte quotidià que haja canviat amb el temps.',
-          familyPrompt: 'Al carrer: fixa’t en un pas de vianants o un jardí de barri. A casa: quina mudança o canvi de casa recordeu amb afecte?',
-          easyRead: 'Extramurs representa l’expansió històrica fora de la muralla. Un bon punt per a conversar sobre com creixen els barris.',
-          hapticTitle: 'Isotip hàptic 3: Triangle de vora i base ferma',
-          hapticAudio: 'Forma triangular geomètrica sobre línia base contínua.',
-          hints: [
-            'Pista 1: Zona històrica situada a l’oest del centre.',
-            'Pista 2 (Clau): EXTRAMURS-3.',
-            'Pista 3: Pots continuar en mode remot.'
-          ],
-          threadSummary: 'Tercer fil a Extramurs: llindars de creixement i cooperació.'
-        },
-        es: {
-          name: 'Distrito 3 · Extramurs', zone: 'Bordes de la ciudad · Transición',
-          story: 'Mateo coordina el paso por Extramurs, donde la ciudad crecía más allá de las antiguas murallas. El hilo invita a notar los cambios de ritmo entre calles estrechas y avenidas, donde conviven equipamientos vecinales, escuelas y memoria de transición.',
-          streetStep: 'Fíjate en un paso peatonal, una plaza o un jardín de barrio y anota su ambiente.',
-          homeStep: 'Recordad en familia un cambio de barrio o un trayecto cotidiano que haya cambiado con el tiempo.',
-          familyPrompt: 'En la calle: fíjate en un paso peatonal o un jardín de barrio. En casa: ¿qué mudanza o cambio de casa recordáis con cariño?',
-          easyRead: 'Extramurs representa la expansión histórica fuera de la muralla. Un buen punto para conversar sobre cómo crecen los barrios.',
-          hapticTitle: 'Isotipo háptico 3: Triángulo de borde y base firme',
-          hapticAudio: 'Forma triangular geométrica sobre línea base continua.',
-          hints: [
-            'Pista 1: Zona histórica situada al oeste del centro.',
-            'Pista 2 (Clave): EXTRAMURS-3.',
-            'Pista 3: Puedes continuar en modo remoto.'
-          ],
-          threadSummary: 'Tercer hilo en Extramurs: umbrales de crecimiento y cooperación.'
-        }
-      },
-      {
-        id: 'd-04', order: 4, voice: 'Sofía',
-        lat: 39.4846, lng: -0.3977, radiusMeters: 350,
-        acceptedCodes: ['CAMPANAR-4', 'HORTA', 'FIL-4'],
-        audioSrc: { ca: 'audio/d-04-ca.mp3', es: 'audio/d-04-es.mp3' },
-        imageSrc: 'img/4.png',
-        hapticSvg: `<svg viewBox="0 0 120 120" role="img" aria-label="Isotipo geométrico distrito 4"><rect x="8" y="8" width="104" height="104" rx="14" fill="none" stroke="#9ec5d4" stroke-width="2.5"/><path d="M20 68 Q40 44 60 68 T100 68" fill="none" stroke="#f5b8a3" stroke-width="4.5"/><rect x="46" y="26" width="28" height="24" rx="4" fill="none" stroke="#ffffff" stroke-width="4"/></svg>`,
-        ca: {
-          name: 'Districte 4 · Campanar', zone: 'Memòria d’horta · Calma i barri',
-          story: 'A Campanar, Sofía recorda l’antiga horta i la importància de cuidar els espais tranquils quan la rutina apreta. Els arbres, les séquies i els patis recorden que la ciutat també necessita pauses sensorials.',
-          streetStep: 'Localitza un arbre, una zona d’ombra o un banc tranquil i escolta els sons del moment.',
-          homeStep: 'Triau un "racó de calma" a casa i compartiu què us ajuda a desconnectar.',
-          familyPrompt: 'Al carrer: busca un arbre o un banc a l’ombra. A casa: quin és el vostre "racó tranquil" per a descansar?',
-          easyRead: 'Campanar combina història de poble i vida urbana. Ideal per a valorar la calma sensorial i la memòria de l’horta.',
-          hapticTitle: 'Isotip hàptic 4: Ona suau i prisma superior',
-          hapticAudio: 'Ona geomètrica sota un rectangle arrodonit.',
-          hints: [
-            'Pista 1: Districte amb tradició d’horta i el barri de Sant Pau.',
-            'Pista 2 (Clau): CAMPANAR-4.',
-            'Pista 3: Validable des de casa sense desplaçament.'
-          ],
-          threadSummary: 'Quart fil a Campanar: memòria agrícola i atenció al benestar.'
-        },
-        es: {
-          name: 'Distrito 4 · Campanar', zone: 'Memoria de huerta · Calma y barrio',
-          story: 'En Campanar, Sofía recuerda la antigua huerta y la importancia de cuidar los espacios tranquilos cuando la rutina aprieta. Los árboles, las acequias y los patios recuerdan que la ciudad también necesita pausas sensorials.',
-          streetStep: 'Localiza un árbol, una zona de sombra o un banco tranquilo y escucha los sonidos del momento.',
-          homeStep: 'Elegid un "rincón de calma" en casa y compartid qué os ayuda a desconectar.',
-          familyPrompt: 'En la calle: busca un árbol o un banco a la sombra. En casa: ¿cuál es vuestro "rincón tranquilo" para descansar?',
-          easyRead: 'Campanar combina historia de pueblo y vida urbana. Ideal para valorar la calma sensorial y la memoria de la huerta.',
-          hapticTitle: 'Isotipo háptico 4: Ola suave y prisma superior',
-          hapticAudio: 'Ola geométrica bajo un rectángulo redondeado.',
-          hints: [
-            'Pista 1: Distrito con tradición de huerta y el barrio de Sant Pau.',
-            'Pista 2 (Clave): CAMPANAR-4.',
-            'Pista 3: Validable desde casa sin desplazamiento.'
-          ],
-          threadSummary: 'Cuarto hilo en Campanar: memoria agrícola y atención al bienestar.'
-        }
-      },
-      {
-        id: 'd-05', order: 5, voice: 'Mateo',
-        lat: 39.4865, lng: -0.3775, radiusMeters: 350,
-        acceptedCodes: ['ZAIDIA-5', 'MARXALENES', 'FIL-5'],
-        audioSrc: { ca: 'audio/d-05-ca.mp3', es: 'audio/d-05-es.mp3' },
-        imageSrc: 'img/5.png',
-        hapticSvg: `<svg viewBox="0 0 120 120" role="img" aria-label="Isotipo geométrico distrito 5"><rect x="8" y="8" width="104" height="104" rx="14" fill="none" stroke="#9ec5d4" stroke-width="2.5"/><line x1="24" y1="40" x2="96" y2="40" stroke="#ffffff" stroke-width="4.5"/><line x1="24" y1="62" x2="96" y2="62" stroke="#f5b8a3" stroke-width="4.5"/><line x1="24" y1="84" x2="96" y2="84" stroke="#ffffff" stroke-width="4.5"/></svg>`,
-        ca: {
-          name: 'Districte 5 · Zaïdia', zone: 'Marxalenes i Morvedre · Camins antics',
-          story: 'Entre Marxalenes, Morvedre i la Trinitat, Mateo i Sofía reprenen el pas amb auriculars de suport: els camins antics seguixen connectant generacions a través de parcs, ponts i relats orals.',
-          streetStep: 'Observa les línies del paviment, la senyalització o l’accés a un parc del districte.',
-          homeStep: 'Demana o recorda una història dels majors sobre com es viatjava o es jugava abans.',
-          familyPrompt: 'Al carrer: fixa’t en les línies del paviment o la senyalització. A casa: quina història us han contat els majors sobre viatjar abans?',
-          easyRead: 'La Zaïdia reunix barris amb història de camins i parcs. El joc celebra la cooperació quan canvia el pla.',
-          hapticTitle: 'Isotip hàptic 5: Tres paral·leles de camí',
-          hapticAudio: 'Tres franges horitzontals paral·leles en alt contrast.',
-          hints: [
-            'Pista 1: Inclou barris com Marxalenes, Morvedre i Trinitat.',
-            'Pista 2 (Clau): ZAIDIA-5.',
-            'Pista 3: Pots validar en mode remot.'
-          ],
-          threadSummary: 'Cinqué fil a la Zaïdia: continuïtat dels camins i suport mutu.'
-        },
-        es: {
-          name: 'Distrito 5 · Zaïdia', zone: 'Marxalenes y Morvedre · Caminos antiguos',
-          story: 'Entre Marxalenes, Morvedre y Trinitat, Mateo y Sofía retoman el paso con auriculares de apoyo: los caminos antiguos siguen conectando generaciones a través de parques, puentes y relatos orales.',
-          streetStep: 'Observa las líneas del pavimento, la señalización o el acceso a un parque del distrito.',
-          homeStep: 'Preguntad o recordad una historia de los mayores sobre cómo se viajaba o se jugaba antes.',
-          familyPrompt: 'En la calle: fíjate en las líneas del pavimento o la señalización. En casa: ¿qué historia os han contado los mayores sobre viajar antes?',
-          easyRead: 'La Zaïdia reúne barrios con historia de caminos y parques. El juego celebra la cooperación cuando cambia el plan.',
-          hapticTitle: 'Isotipo háptico 5: Tres paralelas de camino',
-          hapticAudio: 'Tres franjas horizontales paralelas en alto contraste.',
-          hints: [
-            'Pista 1: Incluye barrios como Marxalenes, Morvedre y Trinitat.',
-            'Pista 2 (Clave): ZAIDIA-5.',
-            'Pista 3: Puedes validar en modo remoto.'
-          ],
-          threadSummary: 'Quinto hilo en la Zaïdia: continuidad de los caminos y apoyo mutuo.'
-        }
-      },
-      {
-        id: 'd-06', order: 6, voice: 'Sofía',
-        lat: 39.4796, lng: -0.3658, radiusMeters: 350,
-        acceptedCodes: ['PLA-DEL-REIAL-6', 'REIAL', 'FIL-6'],
-        audioSrc: { ca: 'audio/d-06-ca.mp3', es: 'audio/d-06-es.mp3' },
-        imageSrc: 'img/6.png',
-        hapticSvg: `<svg viewBox="0 0 120 120" role="img" aria-label="Isotipo geométrico distrito 6"><rect x="8" y="8" width="104" height="104" rx="14" fill="none" stroke="#9ec5d4" stroke-width="2.5"/><polygon points="60,24 94,60 60,96 26,60" fill="none" stroke="#ffffff" stroke-width="4.5"/><circle cx="60" cy="60" r="12" fill="none" stroke="#f5b8a3" stroke-width="4.5"/></svg>`,
-        ca: {
-          name: 'Districte 6 · Pla del Reial', zone: 'Jardins i ciència · Tancament del piloto',
-          story: 'Al Pla del Reial es tanca este primer bloc del piloto: les llaminadures queden a resguard i el quadern queda llest per a futures expansions. És el moment de revisar el camí fet i preparar el següent tram.',
-          streetStep: 'Identifica un punt de trobada o un jardí del Pla del Reial per tancar el recorregut.',
-          homeStep: 'Feu balanç en família: quin districte us ha agradat més i quin voleu explorar després?',
-          familyPrompt: 'En família: quin ha sigut el millor moment del recorregut i quin districte voldríeu afegir a la pròxima expansió?',
-          easyRead: 'El Pla del Reial completa el pilot de 6 districtes. Descarrega o imprimeix el quadern per a guardar la memòria familiar.',
-          hapticTitle: 'Isotip hàptic 6: Rombe i nucli circular',
-          hapticAudio: 'Rombe geomètric amb un anell central.',
-          hints: [
-            'Pista 1: Última parada del pilot abans de les expansions.',
-            'Pista 2 (Clau): PLA-DEL-REIAL-6.',
-            'Pista 3: Valida per a veure el resum final i descarregar el quadern.'
-          ],
-          threadSummary: 'Sisé fil al Pla del Reial: tancament del pilot i pont cap a expansions.'
-        },
-        es: {
-          name: 'Distrito 6 · Pla del Reial', zone: 'Jardines y ciencia · Cierre del piloto',
-          story: 'En el Pla del Reial se cierra este primer bloque del piloto: las gominolas quedan a resguardo y el cuaderno queda listo para futuras expansiones. Es el momento de revisar el camino hecho y preparar el siguiente tramo.',
-          streetStep: 'Identifica un punto de encuentro o un jardín del Pla del Reial para cerrar el recorrido.',
-          homeStep: 'Haced balance en familia: ¿qué distrito os ha gustado más y cuál queréis explorar después?',
-          familyPrompt: 'En familia: ¿cuál ha sido el mejor momento del recorrido y qué distrito querríais añadir en la próxima expansión?',
-          easyRead: 'El Pla del Reial completa el piloto de 6 distritos. Descarga o imprime el cuaderno para guardar la memoria familiar.',
-          hapticTitle: 'Isotipo háptico 6: Rombo y núcleo circular',
-          hapticAudio: 'Rombo geométrico con un anillo central.',
-          hints: [
-            'Pista 1: Última parada del piloto antes de las expansiones.',
-            'Pista 2 (Clave): PLA-DEL-REIAL-6.',
-            'Pista 3: Valida para ver el resumen final y descargar el cuaderno.'
-          ],
-          threadSummary: 'Sexto hilo en el Pla del Reial: cierre del piloto y puente hacia expansiones.'
-        }
+        id: "d-01",
+        order: 1,
+        voice: "Mateo",
+        lat: 39.4746,
+        lng: -0.3783,
+        name: "Ciutat Vella",
+        zone: "Centro histórico · La vellutera y el dossier",
+        imageUrl: 'https://bylinedu.github.io/vemimun/img/d01.jpeg',
+        fallbackImageUrl: 'img/1.jpeg',
+        storyExcerpt: "El dossier del padre y la búsqueda de una vellutera abren el recorrido por los seis barrios de Ciutat Vella (Sant Francesc, Xerea, La Seu, El Carme, El Mercat y El Pilar), recordando la huelga de las artistas de la seda en 1902.",
+        hitos: [
+          {
+            id: "h1",
+            name: "Palacio del Marqués de Dos Aguas",
+            lat: 39.4726,
+            lng: -0.3746,
+            radiusMeters: 25,
+            prompt: "Confirmar el uso actual del edificio y el rasgo más visible de su portada.",
+            options: ["Museo Nacional de Cerámica", "Biblioteca municipal", "Mercado cubierto"]
+          },          {
+            id: "h2",
+            name: "Portal de Valldigna",
+            lat: 39.4785,
+            lng: -0.3786,
+            radiusMeters: 25,
+            prompt: "Identificar el tipo de paso urbano que conecta las calles de El Carme.",
+            options: ["Arco histórico en muro", "Pasarela metálica", "Estación de metro"]
+          },          {
+            id: "h3",
+            name: "Entorno del Mercado Central",
+            lat: 39.4737,
+            lng: -0.3788,
+            radiusMeters: 25,
+            prompt: "Observar la relación entre el mercado y la Lonja en el tramo.",
+            options: ["Plaza y fachadas enfrentadas", "Paseo marítimo", "Túnel ferroviario"]
+          }
+        ],
+        questionBank: [
+          {
+            q: "¿Qué oficio tenía la protagonista de la búsqueda del tesoro en Ciutat Vella?",
+            options: ["Artista de la seda / vellutera", "Relojera", "Carpintera"],
+            answer: 0,
+            feedback: "En el relato, Mateo descubre que una vellutera trabajaba con la seda y luchó por sus derechos en 1902."
+          },          {
+            q: "¿Qué museo ocupa hoy el Palacio del Marqués de Dos Aguas mencionado en el episodio?",
+            options: ["Museo de cerámica", "Museo naval", "Acuario"],
+            answer: 0,
+            feedback: "El texto señala que al mirar la fachada y el cartel se comprueba que hoy es un museo de cerámica."
+          },          {
+            q: "¿En qué barrio sitúa el episodio el Portal de Valldigna?",
+            options: ["El Carme", "Ruzafa", "Patraix"],
+            answer: 0,
+            feedback: "El relato indica que el portal conduce hacia el penúltimo barrio desde El Carme."
+          },          {
+            q: "¿Qué objeto grande encontraron en la última baliza entre arbustos?",
+            options: ["Una caja metálica con pulsera, llavero y botón verde", "Una brújula de latón", "Un reloj de arena"],
+            answer: 0,
+            feedback: "Al abrir la caja metálica aparecen una pulsera roja, un llavero, un botón verde y hojas firmadas."
+          }
+        ]
+      },      {
+        id: "d-02",
+        order: 2,
+        voice: "Sofía",
+        lat: 39.4685,
+        lng: -0.3698,
+        name: "Eixample",
+        zone: "Pla del Remei · Geometría y fachadas",
+        imageUrl: 'https://bylinedu.github.io/vemimun/img/d02.jpeg',
+        fallbackImageUrl: 'img/2.jpeg',
+        storyExcerpt: "Sofía recorre el Pla del Remei y baja al cauce del río Turia hasta el Palau de la Música, compartiendo su sensibilidad auditiva y su pasión por los animales (como el murciélago Pipistrellus pipistrellus y su salamanquesa Dragoneta).",
+        hitos: [
+          {
+            id: "h1",
+            name: "Casa de los Dragones",
+            lat: 39.4694,
+            lng: -0.3706,
+            radiusMeters: 25,
+            prompt: "Fijarte en los elementos escultóricos que coronan la fachada.",
+            options: ["Figuras de dragones", "Reloj de sol", "Molino de viento"]
+          },          {
+            id: "h2",
+            name: "Mercado de Colón",
+            lat: 39.4687,
+            lng: -0.3684,
+            radiusMeters: 25,
+            prompt: "Reconocer el estilo arquitectónico y el uso actual del espacio.",
+            options: ["Mercado modernista rehabilitado", "Faro portuario", "Castillo medieval"]
+          },          {
+            id: "h3",
+            name: "Palau de la Música (Jardín del Turia)",
+            lat: 39.4676,
+            lng: -0.3604,
+            radiusMeters: 25,
+            prompt: "Observar el entorno ajardinado y la explanada frente al auditorio.",
+            options: ["Naranjos, fuente y senderos", "Dunas de arena", "Muelles pesqueros"]
+          }
+        ],
+        questionBank: [
+          {
+            q: "¿Qué arquitecto asocia el relato al diseño de ese tramo del jardín junto al Palau de la Música?",
+            options: ["Ricardo Bofill", "Antonio Gaudí", "Santiago Calatrava"],
+            answer: 0,
+            feedback: "Sofía recuerda que su padre le habló de Ricardo Bofill a propósito de ese tramo del jardín."
+          },          {
+            q: "¿Qué animal herido encuentra Sofía en el balcón al volver a casa?",
+            options: ["Un murciélago común", "Un zorro", "Una gaviota"],
+            answer: 0,
+            feedback: "El texto identifica al animal como un Pipistrellus pipistrellus (murciélago común)."
+          },          {
+            q: "¿Cómo llama Sofía a la salamanquesa (Tarentola mauritanica) de su habitación?",
+            options: ["Dragoneta", "Perla", "Brisa"],
+            answer: 0,
+            feedback: "En el episodio, Sofía llama Dragoneta a la salamanquesa con la que comparte habitación."
+          },          {
+            q: "¿Qué barrio comercial prefiere Sofía frente a los escaparates de Colón?",
+            options: ["Ruzafa", "El Saler", "Benicalap"],
+            answer: 0,
+            feedback: "El relato explica que Sofía prefiere los pequeños comercios de Ruzafa."
+          }
+        ]
+      },      {
+        id: "d-03",
+        order: 3,
+        voice: "Mateo",
+        lat: 39.4712,
+        lng: -0.3865,
+        name: "Extramurs",
+        zone: "Bordes de la ciudad · Transición",
+        imageUrl: 'https://bylinedu.github.io/vemimun/img/d03.jpeg',
+        fallbackImageUrl: 'img/3.jpeg',
+        storyExcerpt: "Mateo camina por Extramurs con sus primos Alejandro y Pablo, descubriendo la Finca Roja, la historia de la Roqueta y el Jardín Botánico mientras nota el peso del pastillero rojo y la presencia de los hombres de negro.",
+        hitos: [
+          {
+            id: "h1",
+            name: "Finca Roja (Arrancapins)",
+            lat: 39.4658,
+            lng: -0.3864,
+            radiusMeters: 25,
+            prompt: "Identificar el rasgo más característico de sus esquinas.",
+            options: ["Torreones de ladrillo rojo", "Cúpula de cristal", "Arco romano"]
+          },          {
+            id: "h2",
+            name: "Estación del Norte",
+            lat: 39.4666,
+            lng: -0.3772,
+            radiusMeters: 25,
+            prompt: "Observar la fachada principal y el barrio histórico donde se ubica.",
+            options: ["Barrio de la Roqueta", "Playa de la Malvarrosa", "Albufera"]
+          },          {
+            id: "h3",
+            name: "Jardín Botánico",
+            lat: 39.4765,
+            lng: -0.3854,
+            radiusMeters: 25,
+            prompt: "Registrar el contraste entre el arbolado denso y las avenidas cercanas.",
+            options: ["Vegetación cerrada y umbría", "Paseo marítimo", "Polígono industrial"]
+          }
+        ],
+        questionBank: [
+          {
+            q: "¿Con qué otro nombre se conoce popularmente a la Finca Roja en el relato?",
+            options: ["Casa colmena", "Torre del vigía", "Palacio de cristal"],
+            answer: 0,
+            feedback: "Alejandro explica que a la Finca Roja también se la conoce como casa colmena."
+          },          {
+            q: "¿Para qué fueron ideados originalmente los torreones de la Finca Roja según el texto?",
+            options: ["Depósitos de agua", "Faros marítimos", "Campanarios"],
+            answer: 0,
+            feedback: "El relato comenta que los torreones fueron ideados para ser depósitos de agua."
+          },          {
+            q: "¿Cómo se llama el barrio donde se sitúa la Estación del Norte?",
+            options: ["La Roqueta", "El Cabanyal", "Torrefiel"],
+            answer: 0,
+            feedback: "En el episodio se menciona que el barrio de la estación se llama Roqueta."
+          },          {
+            q: "¿Qué lleva Mateo en el bolsillo que le preocupa durante el paseo?",
+            options: ["La cajita roja con gominolas", "Un telescopio", "Una flauta"],
+            answer: 0,
+            feedback: "Mateo nota en el bolsillo la cajita metálica roja de su padre."
+          }
+        ]
+      },      {
+        id: "d-04",
+        order: 4,
+        voice: "Sofía",
+        lat: 39.4846,
+        lng: -0.3977,
+        name: "Campanar",
+        zone: "Memoria de huerta · Calma y barrio",
+        imageUrl: 'https://bylinedu.github.io/vemimun/img/d04.jpeg',
+        fallbackImageUrl: 'img/4.jpeg',
+        storyExcerpt: "Sofía y Mateo conversan en el cauce y en Campanar sobre cómo ha cambiado la huerta, el barrio de Sant Pau y el origen de expresiones locales mientras Sofía busca recuperar la calma tras un cambio de rutina.",
+        hitos: [
+          {
+            id: "h1",
+            name: "Entorno de Campanar / huerta",
+            lat: 39.4847,
+            lng: -0.3978,
+            radiusMeters: 25,
+            prompt: "Localizar un punto de transición entre calle urbana y memoria agrícola.",
+            options: ["Arbolado y acequias/entorno", "Puerto deportivo", "Estación de esquí"]
+          },          {
+            id: "h2",
+            name: "Zona de Les Tendetes / Nuevo Centro",
+            lat: 39.481,
+            lng: -0.3886,
+            radiusMeters: 25,
+            prompt: "Identificar la trama de avenidas y equipamientos del sector.",
+            options: ["Avenidas y centros de servicios", "Casco amurallado medieval", "Acantilado"]
+          }
+        ],
+        questionBank: [
+          {
+            q: "¿Qué transformación destaca Sofía sobre el distrito de Campanar?",
+            options: ["Antes era huerta en gran parte", "Siempre fue un puerto", "Nunca tuvo viviendas"],
+            answer: 0,
+            feedback: "Sofía comenta que antes Campanar eran campos de huerta hasta donde alcanzaba la vista."
+          },          {
+            q: "¿Qué ave menciona Sofía observando en los jardines cerca del río?",
+            options: ["Gorrión chillón (Petronia petronia)", "Flamenco rosa", "Pingüino"],
+            answer: 0,
+            feedback: "El relato cita al Petronia petronia, conocido como gorrión chillón."
+          },          {
+            q: "¿Qué barrio menciona Sofía en relación con su tía antes de mudarse?",
+            options: ["Sant Pau", "Pinedo", "El Palmar"],
+            answer: 0,
+            feedback: "Sofía explica que su tía vivía en Sant Pau."
+          },          {
+            q: "¿Qué ayuda a Mateo a bajar los nervios durante la conversación?",
+            options: ["Hablar de historia y lugares del barrio", "Correr una maratón", "Encender luces intermitentes"],
+            answer: 0,
+            feedback: "El relato de Sofía sobre Campanar y Les Tendetes ayuda a calmar a Mateo."
+          }
+        ]
+      },      {
+        id: "d-05",
+        order: 5,
+        voice: "Mateo",
+        lat: 39.4865,
+        lng: -0.3775,
+        name: "Zaïdia",
+        zone: "Marxalenes y Morvedre · Caminos antiguos",
+        imageUrl: 'https://bylinedu.github.io/vemimun/img/d05.jpeg',
+        fallbackImageUrl: 'img/5.jpeg',
+        storyExcerpt: "En el autobús por la Zaïdia, Mateo lee datos sobre Marxalenes, Morvedre, Trinitat, Tormos y Sant Antoni, y Sofía explica con claridad qué es el síndrome de Asperger y cómo le ayudan sus auriculares y la observación de animales.",
+        hitos: [
+          {
+            id: "h1",
+            name: "Jardines de Viveros",
+            lat: 39.4806,
+            lng: -0.3699,
+            radiusMeters: 25,
+            prompt: "Observar los accesos ajardinados y la fauna habitual del parque.",
+            options: ["Zonas verdes y aves/gatos", "Dársenas de carga", "Teleférico"]
+          },          {
+            id: "h2",
+            name: "Trazado histórico de Morvedre",
+            lat: 39.4825,
+            lng: -0.3755,
+            radiusMeters: 25,
+            prompt: "Identificar el carácter de calle tradicional del distrito.",
+            options: ["Calles de barrio y memoria viaria", "Rascacielos de oficinas", "Playa urbana"]
+          }
+        ],
+        questionBank: [
+          {
+            q: "¿Qué antigua vía romana recuerda el episodio al hablar de Morvedre?",
+            options: ["La Vía Augusta", "La Ruta de la Plata", "El Camino de Santiago"],
+            answer: 0,
+            feedback: "El texto menciona que por una calle de Morvedre pasaba la Vía Augusta."
+          },          {
+            q: "¿Qué cantante valenciana aparece en la pantalla del autobús en el relato?",
+            options: ["Conchita Piquer", "Rocío Jurado", "Nino Bravo"],
+            answer: 0,
+            feedback: "Aparece una imagen de Conchita Piquer y una pasajera canta copla."
+          },          {
+            q: "¿Qué recurso usa Sofía para regular el ruido en el autobús?",
+            options: ["Auriculares", "Megáfono", "Linterna"],
+            answer: 0,
+            feedback: "Sofía se coloca auriculares para reducir el impacto sensorial."
+          },          {
+            q: "¿Qué barrios cita el relato dentro de la Zaïdia?",
+            options: ["Marxalenes, Morvedre y Trinitat", "El Saler, Pinedo y Castellar", "Ayora, Grao y Nazaret"],
+            answer: 0,
+            feedback: "El episodio enumera Marxalenes, Morvedre, Trinitat, Tormos y Sant Antoni."
+          }
+        ]
+      },      {
+        id: "d-06",
+        order: 6,
+        voice: "Sofía",
+        lat: 39.4796,
+        lng: -0.3658,
+        name: "Pla del Reial",
+        zone: "Jardín de Monforte · Paseo de la Alameda / Facultades",
+        imageUrl: 'https://bylinedu.github.io/vemimun/img/d06.jpeg',
+        fallbackImageUrl: 'img/6.jpeg',
+        storyExcerpt: "En Pla del Reial, Sofía y Mateo recorren el entorno de los jardines y las facultades (con el Jardín de Monforte como refugio botánico y el Paseo de la Alameda como eje estable del distrito, más allá de la memoria del episodio).",
+        hitos: [
+          {
+            id: "h1",
+            name: "Jardín de Monforte",
+            lat: 39.4805,
+            lng: -0.3652,
+            radiusMeters: 25,
+            prompt: "Confirmar los elementos escultóricos, setos y fuentes del jardín histórico.",
+            options: ["Parterres, esculturas y estanque", "Muelle pesquero", "Pasarela de tren"]
+          },          {
+            id: "h2",
+            name: "Paseo de la Alameda / Facultades",
+            lat: 39.4782,
+            lng: -0.3638,
+            radiusMeters: 25,
+            prompt: "Observar el arbolado del paseo y la fachada universitaria del entorno.",
+            options: ["Paseo arbolado y campus", "Mercado de abastos", "Muralla costera"]
+          }
+        ],
+        questionBank: [
+          {
+            q: "¿Qué jardín cercano a las universidades menciona Mateo como favorito de su madre?",
+            options: ["Jardín de Monforte", "Parque del Oeste", "Jardín de Ayora"],
+            answer: 0,
+            feedback: "Mateo comenta que el jardín favorito de su madre es el Jardín de Monforte."
+          },          {
+            q: "¿Qué expresión figurada desconcierta a Sofía cuando Mateo dice que le caería bien su madre?",
+            options: ["El sentido metafórico de 'caer bien'", "El nombre de un río", "Un número de autobús"],
+            answer: 0,
+            feedback: "Sofía reflexiona sobre el significado neurotípico de afinidad interpersonal."
+          },          {
+            q: "¿Qué ave rapaz nocturna imagina Sofía en su audio de naturaleza?",
+            options: ["Búho real (Bubo bubo)", "Pelícano", "Avestruz"],
+            answer: 0,
+            feedback: "Sofía evoca un Bubo bubo entre las ramas."
+          },          {
+            q: "¿Qué eje urbano usamos en la ruta actual junto a Facultades en Pla del Reial?",
+            options: ["Paseo de la Alameda", "Puerto exterior", "Polígono industrial"],
+            answer: 0,
+            feedback: "Para mantener la ruta vigente a largo plazo, combinamos Jardín de Monforte y Paseo de la Alameda / Facultades."
+          }
+        ]
+      },      {
+        id: "d-07",
+        order: 7,
+        voice: "Mateo",
+        lat: 39.4698,
+        lng: -0.4055,
+        name: "L'Olivereta",
+        zone: "Nou Moles, Soternes y Tres Forques",
+        imageUrl: 'https://bylinedu.github.io/vemimun/img/d07.jpeg',
+        fallbackImageUrl: 'img/7.jpeg',
+        storyExcerpt: "Gloria comenta sus visitas por Nou Moles, Soternes, Tres Forques, Fontsanta y La Llum mientras los hombres de negro vuelven a aparecer cerca del grupo.",
+        hitos: [
+          {
+            id: "h1",
+            name: "Entorno Nou Moles / antigua Cárcel Modelo",
+            lat: 39.473,
+            lng: -0.3982,
+            radiusMeters: 25,
+            prompt: "Identificar el uso actual del conjunto frente a su memoria histórica.",
+            options: ["Oficinas y equipamientos", "Castillo amurallado", "Playa"]
+          },          {
+            id: "h2",
+            name: "Parque del Oeste",
+            lat: 39.466,
+            lng: -0.4048,
+            radiusMeters: 25,
+            prompt: "Localizar el espacio verde y los senderos del distrito.",
+            options: ["Zonas ajardinadas y paseos", "Dársena de barcos", "Estación de esquí"]
+          }
+        ],
+        questionBank: [
+          {
+            q: "¿Qué barrios de L'Olivereta nombra Gloria en su conversación?",
+            options: ["Nou Moles, Soternes y Tres Forques", "El Palmar, Perellonet y Pinedo", "Orriols, Torrefiel y Sant Llorenç"],
+            answer: 0,
+            feedback: "El episodio cita Nou Moles, Soternes, Tres Forques, Fontsanta y La Llum."
+          },          {
+            q: "¿Qué le llama la atención a Mateo del Parque del Oeste en el relato?",
+            options: ["Las áreas verdes y referencias del parque", "Un teleférico alpino", "Un glaciar"],
+            answer: 0,
+            feedback: "En la charla surgen el parque y su entorno vecinal."
+          },          {
+            q: "¿Quién es el profesor de matemáticas que menciona el episodio?",
+            options: ["Amadeo", "Rodrigo", "Arturo"],
+            answer: 0,
+            feedback: "Mateo y Sofía recuerdan a su profesor de matemáticas, Amadeo."
+          },          {
+            q: "¿Con qué municipio comparte el relato el barrio de La Llum?",
+            options: ["Xirivella", "Gandía", "Sagunto"],
+            answer: 0,
+            feedback: "Gloria señala que el barrio de La Llum se comparte con Xirivella."
+          }
+        ]
+      },      {
+        id: "d-08",
+        order: 8,
+        voice: "Sofía",
+        lat: 39.4648,
+        lng: -0.406,
+        name: "Patraix",
+        zone: "Plaza de Patraix · Favara y Vara de Quart",
+        imageUrl: 'https://bylinedu.github.io/vemimun/img/d08.jpeg',
+        fallbackImageUrl: 'img/8.jpeg',
+        storyExcerpt: "Gloria lleva a Sofía a Patraix; en la plaza destacan la Iglesia del Sagrado Corazón y la conversación sobre Vara de Quart, Favara y la acequia.",
+        hitos: [
+          {
+            id: "h1",
+            name: "Plaza de Patraix / Iglesia del Sagrado Corazón",
+            lat: 39.4638,
+            lng: -0.3917,
+            radiusMeters: 25,
+            prompt: "Observar el campanario y la configuración de la plaza.",
+            options: ["Campanario esbelto y plaza", "Muelle pesquero", "Pista de atletismo"]
+          },          {
+            id: "h2",
+            name: "Entorno Vara de Quart / Favara",
+            lat: 39.4618,
+            lng: -0.4025,
+            radiusMeters: 25,
+            prompt: "Registrar la conexión con el trazado de acequias y vías del sector.",
+            options: ["Calles y memoria de acequia", "Acantilado costero", "Muralla romana"]
+          }
+        ],
+        questionBank: [
+          {
+            q: "¿Qué templo reconoce Sofía en la plaza de Patraix?",
+            options: ["Iglesia del Sagrado Corazón", "Catedral gótica", "Ermita de Borbotó"],
+            answer: 0,
+            feedback: "Sofía reconoce la Iglesia del Sagrado Corazón con su campanario."
+          },          {
+            q: "¿Qué característica destaca un vecino sobre el polígono de Vara de Quart?",
+            options: ["Calles con nombres de gremios", "Un puerto deportivo", "Un anfiteatro"],
+            answer: 0,
+            feedback: "El texto menciona calles asociadas a gremios como fusters, ferrers o picapedrers."
+          },          {
+            q: "¿A qué acequia histórica alude la conversación en el distrito?",
+            options: ["Favara", "Túria alta", "Júcar"],
+            answer: 0,
+            feedback: "Se comenta Favara y su vínculo con las acequias."
+          },          {
+            q: "¿Qué animal es Mateo en el episodio de Patraix según Sofía?",
+            options: ["Una lagartija (Podarcis hispanicus)", "Un delfín", "Un búho"],
+            answer: 0,
+            feedback: "Sofía identifica la pequeña sargantana junto al botón verde."
+          }
+        ]
+      },      {
+        id: "d-09",
+        order: 9,
+        voice: "Mateo",
+        lat: 39.4578,
+        lng: -0.386,
+        name: "Jesús",
+        zone: "L'Hort de Senabre · La Creu Coberta",
+        imageUrl: 'https://bylinedu.github.io/vemimun/img/d09.jpeg',
+        fallbackImageUrl: 'img/9.jpeg',
+        storyExcerpt: "Mateo descifra la nota oculta en el doble fondo del pastillero con ayuda de un espejo y recorre el distrito de Jesús entre l'Hort de Senabre, La Raïosa y La Creu Coberta.",
+        hitos: [
+          {
+            id: "h1",
+            name: "Cementerio Británico Protestante",
+            lat: 39.4538,
+            lng: -0.3818,
+            radiusMeters: 25,
+            prompt: "Observar el muro perimetral y el acceso histórico en el barrio.",
+            options: ["Muro y verja ajardinada", "Estación marítima", "Rascacielos"]
+          },          {
+            id: "h2",
+            name: "Monumento de La Creu Coberta",
+            lat: 39.4576,
+            lng: -0.3867,
+            radiusMeters: 25,
+            prompt: "Confirmar la referencia escultórica del cruce.",
+            options: ["Monumento en forma de cruz", "Fuente cibernética", "Puente colgante"]
+          }
+        ],
+        questionBank: [
+          {
+            q: "¿Qué elemento de la cajita roja ayuda a leer la nota oculta?",
+            options: ["Un espejo interior", "Una lupa de cristal", "Un imán"],
+            answer: 0,
+            feedback: "La nota tiene una caligrafía invertida que se descifra con el espejo."
+          },          {
+            q: "¿Qué monumento da nombre al cruce que reconoce Mateo?",
+            options: ["La Creu Coberta", "La Torre del Micalet", "El Portal de Quart"],
+            answer: 0,
+            feedback: "Mateo reconoce el monumento con forma de cruz de La Creu Coberta."
+          },          {
+            q: "¿En qué barrio del distrito de Jesús se sitúa el Cementerio Británico?",
+            options: ["L'Hort de Senabre", "El Cabanyal", "Benimaclet"],
+            answer: 0,
+            feedback: "El relato sitúa el cementerio en l'Hort de Senabre."
+          },          {
+            q: "¿Qué objeto encuentra Mateo junto a la mesita con una luz parpadeante?",
+            options: ["Un localizador", "Un compás", "Un walkie-talkie"],
+            answer: 0,
+            feedback: "Encuentra un pequeño dispositivo con luz LED que sospechan que es un localizador."
+          }
+        ]
+      },      {
+        id: "d-10",
+        order: 10,
+        voice: "Sofía",
+        lat: 39.4585,
+        lng: -0.3735,
+        name: "Quatre Carrers",
+        zone: "Monteolivete · Ciutat de les Arts i les Ciències",
+        imageUrl: 'https://bylinedu.github.io/vemimun/img/d10.jpeg',
+        fallbackImageUrl: 'img/10.jpeg',
+        storyExcerpt: "Sofía y Mateo interpretan el mapa del QR a través de los barrios de Quatre Carrers (Monteolivete, En Corts, Malilla, Fonteta de Sant Lluís, La Punta y la Ciutat de les Arts i les Ciències).",
+        hitos: [
+          {
+            id: "h1",
+            name: "Museu Faller (Monteolivete)",
+            lat: 39.4616,
+            lng: -0.3635,
+            radiusMeters: 25,
+            prompt: "Identificar el equipamiento cultural vinculado a la tradición fallera.",
+            options: ["Edificio museístico de barrio", "Faro costero", "Acueducto romano"]
+          },          {
+            id: "h2",
+            name: "Ciutat de les Arts i les Ciències",
+            lat: 39.454,
+            lng: -0.3556,
+            radiusMeters: 25,
+            prompt: "Observar la silueta arquitectónica y los espejos de agua.",
+            options: ["Conjunto blanco y láminas de agua", "Casas de huerta", "Mercado medieval"]
+          }
+        ],
+        questionBank: [
+          {
+            q: "¿Qué se conserva en el Museu Faller de Monteolivete según el relato?",
+            options: ["Ninots indultats", "Barcas de pesca", "Armaduras"],
+            answer: 0,
+            feedback: "Sofía recuerda haber visto ninots indultats en el Museu Faller."
+          },          {
+            q: "¿Qué edificio de la Ciutat de les Arts i les Ciències cita Sofía como favorito?",
+            options: ["L'Oceanogràfic", "El Teatro Principal", "La Lonja"],
+            answer: 0,
+            feedback: "Sofía señala L'Oceanogràfic como su favorito del conjunto."
+          },          {
+            q: "¿De qué año aproximado habla el relato sobre la fuente de En Corts?",
+            options: ["Alrededor de 1400", "1992", "1812"],
+            answer: 0,
+            feedback: "El episodio evoca una fuente histórica de la zona en torno a 1400."
+          },          {
+            q: "¿Qué encuentran Sofía y Mateo oculto en una escultura del entorno?",
+            options: ["Un cuaderno/libro protegido", "Un ancla", "Un mapa de metro"],
+            answer: 0,
+            feedback: "Sofía halla un libro protegido con plástico en un recoveco."
+          }
+        ]
+      },      {
+        id: "d-11",
+        order: 11,
+        voice: "Mateo",
+        lat: 39.4565,
+        lng: -0.342,
+        name: "Poblats Marítims",
+        zone: "El Cabanyal, Canyamelar y Malvarrosa",
+        imageUrl: 'https://bylinedu.github.io/vemimun/img/d11.jpeg',
+        fallbackImageUrl: 'img/11.jpeg',
+        storyExcerpt: "Tras el episodio marítimo, Mateo y Sofía recorren el litoral entre la Malvarrosa —vinculada a Joaquín Sorolla y al geranio malvarrosa— y las fachadas de azulejos del Cabanyal y Canyamelar.",
+        hitos: [
+          {
+            id: "h1",
+            name: "Puerto / Marina",
+            lat: 39.4612,
+            lng: -0.3245,
+            radiusMeters: 25,
+            prompt: "Observar el frente marítimo y los espigones del área portuaria.",
+            options: ["Dársenas y paseo portuario", "Bosque de montaña", "Plaza mayor"]
+          },          {
+            id: "h2",
+            name: "Paseo de la Malvarrosa",
+            lat: 39.4774,
+            lng: -0.3238,
+            radiusMeters: 25,
+            prompt: "Identificar el frente de playa y el paseo peatonal.",
+            options: ["Arena, paseo y arbolado", "Muralla interior", "Estación de tren"]
+          },          {
+            id: "h3",
+            name: "Casas del Cabanyal",
+            lat: 39.4694,
+            lng: -0.3298,
+            radiusMeters: 25,
+            prompt: "Fijarte en la cerámica y los colores de las fachadas históricas.",
+            options: ["Azulejos y fachadas tradicionales", "Bloques de cristal", "Torres góticas"]
+          }
+        ],
+        questionBank: [
+          {
+            q: "¿Qué pintor asocia Mateo a la playa de la Malvarrosa?",
+            options: ["Joaquín Sorolla", "Francisco de Goya", "Velázquez"],
+            answer: 0,
+            feedback: "Mateo recuerda que Joaquín Sorolla plasmó en lienzo escenas de la playa."
+          },          {
+            q: "¿Qué destaca el relato en las fachadas del Cabanyal?",
+            options: ["Los azulejos y colores", "Cúpulas doradas", "Muros de adobe"],
+            answer: 0,
+            feedback: "El texto destaca las fachadas de azulejos y colores del antiguo barrio pesquero."
+          },          {
+            q: "¿A qué alude el nombre de Canyamelar según el episodio?",
+            options: ["A cañas en el pasado", "A salinas", "A viñedos"],
+            answer: 0,
+            feedback: "El relato señala que en el Canyamelar hubo cañas."
+          },          {
+            q: "¿Qué valoran Mateo y Sofía al ver plásticos en el agua?",
+            options: ["Cuidar el entorno y usar papeleras", "Ignorar los residuos", "Navegar sin rumbo"],
+            answer: 0,
+            feedback: "La experiencia refuerza la conciencia ambiental sobre los residuos marinos."
+          }
+        ]
+      },      {
+        id: "d-12",
+        order: 12,
+        voice: "Sofía",
+        lat: 39.4675,
+        lng: -0.3335,
+        name: "Camins del Grau",
+        zone: "Palacete de Ayora · Creu del Grau",
+        imageUrl: 'https://bylinedu.github.io/vemimun/img/d12.jpeg',
+        fallbackImageUrl: 'img/12.jpeg',
+        storyExcerpt: "En Camins del Grau, Sofía lee fragmentos del diario de José Tomás y ambos investigan el Palacete de Ayora y la memoria del distrito.",
+        hitos: [
+          {
+            id: "h1",
+            name: "Palacete de Ayora",
+            lat: 39.4664,
+            lng: -0.3514,
+            radiusMeters: 25,
+            prompt: "Confirmar el contraste entre el ladrillo rojo y los detalles blancos.",
+            options: ["Ladrillo rojo y jardín", "Puente metálico", "Estación subterránea"]
+          },          {
+            id: "h2",
+            name: "Entorno de la Creu del Grau",
+            lat: 39.4638,
+            lng: -0.3435,
+            radiusMeters: 25,
+            prompt: "Identificar el hito del cruce y el eje de la avenida.",
+            options: ["Monumento del cruce", "Playa de dunas", "Claustro monástico"]
+          }
+        ],
+        questionBank: [
+          {
+            q: "¿Qué edificio buscan y localizan en Camins del Grau?",
+            options: ["El Palacete de Ayora", "El Mercado Central", "La Torre de Serranos"],
+            answer: 0,
+            feedback: "El mapa y las pistas conducen al Palacete de Ayora."
+          },          {
+            q: "¿Qué insecto admira Sofía al final del cuaderno?",
+            options: ["Una libélula (Anisoptera)", "Un escarabajo rinoceronte", "Una hormiga"],
+            answer: 0,
+            feedback: "Sofía menciona Anisoptera y destaca su visión amplia."
+          },          {
+            q: "¿Qué material predomina en la fachada del Palacete de Ayora según el relato?",
+            options: ["Ladrillo rojo con detalles blancos", "Mármol negro", "Madera de pino"],
+            answer: 0,
+            feedback: "El texto describe el palacete de ladrillo rojo perfilado de blanco."
+          },          {
+            q: "¿Qué descubre Sofía al leer el diario de José Tomás?",
+            options: ["La historia de la investigación de Marta", "El horario del metro", "Una receta de pan"],
+            answer: 0,
+            feedback: "El diario revela notas sobre el experimento y la búsqueda de Marta."
+          }
+        ]
+      },      {
+        id: "d-13",
+        order: 13,
+        voice: "Mateo",
+        lat: 39.4765,
+        lng: -0.351,
+        name: "Algirós",
+        zone: "Plaza del Cedro · Amistat e Illa Perduda",
+        imageUrl: 'https://bylinedu.github.io/vemimun/img/d13.jpeg',
+        fallbackImageUrl: 'img/13.jpeg',
+        storyExcerpt: "Mateo cruza hacia Algirós pasando por la Plaza del Cedro, Illa Perduda y Amistad, recordando el origen del nombre vinculado a los trabajadores de la estación.",
+        hitos: [
+          {
+            id: "h1",
+            name: "Plaza del Cedro",
+            lat: 39.4755,
+            lng: -0.3522,
+            radiusMeters: 25,
+            prompt: "Observar la configuración de la plaza y sus zonas de sombra.",
+            options: ["Plaza arbolada y bancos", "Muelle de carga", "Mirador de montaña"]
+          },          {
+            id: "h2",
+            name: "Entorno Amistat / Illa Perduda",
+            lat: 39.4748,
+            lng: -0.3545,
+            radiusMeters: 25,
+            prompt: "Registrar el carácter residencial y los accesos del barrio.",
+            options: ["Calles y jardines de barrio", "Castillo medieval", "Faro"]
+          }
+        ],
+        questionBank: [
+          {
+            q: "¿A quién asocia el relato el nombre del barrio de Amistad?",
+            options: ["A trabajadores de la Estación de Aragón", "A navegantes fenicios", "A alfareros"],
+            answer: 0,
+            feedback: "El cartel del relato vincula Amistad a los trabajadores de la Estación de Aragón."
+          },          {
+            q: "¿Qué era originalmente la 'Illa Perduda' según el episodio?",
+            options: ["Una casa con huerta", "Un islote en alta mar", "Un faro"],
+            answer: 0,
+            feedback: "El texto aclara que no era una isla marina, sino una casa con huerta."
+          },          {
+            q: "¿Qué plaza de Algirós aparece en el recorrido?",
+            options: ["Plaza del Cedro", "Plaza Redonda", "Plaza del Ayuntamiento"],
+            answer: 0,
+            feedback: "Mateo llega a la Plaza del Cedro en Ciudad Jardín / Algirós."
+          },          {
+            q: "¿Qué recuerdo familiar despierta la figura de la libélula?",
+            options: ["La memoria de la madre de Mateo", "Un partido de tenis", "Un viaje en tren"],
+            answer: 0,
+            feedback: "Mateo recuerda la figura especial que guardaba de su madre."
+          }
+        ]
+      },      {
+        id: "d-14",
+        order: 14,
+        voice: "Sofía",
+        lat: 39.4885,
+        lng: -0.356,
+        name: "Benimaclet",
+        zone: "Núcleo histórico · Camí de Vera y huerta",
+        imageUrl: 'https://bylinedu.github.io/vemimun/img/d14.jpeg',
+        fallbackImageUrl: 'img/14.jpeg',
+        storyExcerpt: "Sofía y Mateo atraviesan el borde de Camí de Vera y la huerta hasta el núcleo de Benimaclet, donde revisan la caja de figuras y preparan el siguiente tramo en tranvía.",
+        hitos: [
+          {
+            id: "h1",
+            name: "Centro histórico de Benimaclet",
+            lat: 39.4906,
+            lng: -0.3592,
+            radiusMeters: 25,
+            prompt: "Identificar las calles estrechas y la escala de antiguo pueblo.",
+            options: ["Calles bajas y plazas vecinales", "Rascacielos", "Puerto"]
+          },          {
+            id: "h2",
+            name: "Entorno Camí de Vera / huerta",
+            lat: 39.4865,
+            lng: -0.3485,
+            radiusMeters: 25,
+            prompt: "Observar el borde entre tramas urbanas y campos.",
+            options: ["Campos y sendas agrícolas", "Dunas costeras", "Túnel urbano"]
+          }
+        ],
+        questionBank: [
+          {
+            q: "¿Qué elemento de la huerta o arquitectura aparece en el tránsito hacia Benimaclet?",
+            options: ["Barracas y campos de cultivo", "Muelles de cruceros", "Estaciones de esquí"],
+            answer: 0,
+            feedback: "El relato menciona barracas y campos en el tránsito hacia el barrio."
+          },          {
+            q: "¿Qué transporte eligen para continuar hacia Rascanya?",
+            options: ["El tranvía", "Un transbordador", "Un globo"],
+            answer: 0,
+            feedback: "El episodio siguiente comienza subiendo al tranvía."
+          },          {
+            q: "¿Qué rasgo urbano caracteriza el centro de Benimaclet?",
+            options: ["Su aire de antiguo pueblo con vida vecinal", "Avenidas de diez carriles", "Zona portuaria"],
+            answer: 0,
+            feedback: "Se destaca la escala cercana y la vida comunitaria del barrio."
+          },          {
+            q: "¿Qué objeto singular revisan en la habitación de Mateo?",
+            options: ["Una figura distinta de libélula", "Un reloj de bolsillo", "Un mapa náutico"],
+            answer: 0,
+            feedback: "Encuentran una figura de libélula diferente al resto de la colección."
+          }
+        ]
+      },      {
+        id: "d-15",
+        order: 15,
+        voice: "Mateo",
+        lat: 39.4985,
+        lng: -0.3765,
+        name: "Rascanya",
+        zone: "San Miguel de los Reyes · Orriols y Torrefiel",
+        imageUrl: 'https://bylinedu.github.io/vemimun/img/d15.jpeg',
+        fallbackImageUrl: 'img/15.jpeg',
+        storyExcerpt: "En tranvía hasta Sant Llorenç, Mateo y Sofía llegan al Monasterio de San Miguel de los Reyes, resuelven el enigma histórico y consultan el libro vinculado a Marta.",
+        hitos: [
+          {
+            id: "h1",
+            name: "Monasterio de San Miguel de los Reyes",
+            lat: 39.4976,
+            lng: -0.3694,
+            radiusMeters: 25,
+            prompt: "Confirmar la fachada monumental y el entorno de Sant Llorenç.",
+            options: ["Claustro y fachada histórica", "Paseo marítimo", "Estadio cubierto"]
+          },          {
+            id: "h2",
+            name: "Entorno Orriols / Sant Llorenç",
+            lat: 39.4988,
+            lng: -0.3748,
+            radiusMeters: 25,
+            prompt: "Observar la conexión con el tranvía y las plazas del distrito.",
+            options: ["Parada y calles de barrio", "Acantilado", "Bosque alpino"]
+          }
+        ],
+        questionBank: [
+          {
+            q: "¿Qué monumento emblemático centra el episodio de Rascanya?",
+            options: ["Monasterio de San Miguel de los Reyes", "Lonja de la Seda", "Torres de Quart"],
+            answer: 0,
+            feedback: "El destino principal del tramo es el Monasterio de San Miguel de los Reyes."
+          },          {
+            q: "¿Qué barrios aparecen en el trayecto del tranvía?",
+            options: ["Orriols y Torrefiel", "Pinedo y El Saler", "Patraix y Jesús"],
+            answer: 0,
+            feedback: "Mateo observa Orriols y Torrefiel desde el tranvía."
+          },          {
+            q: "¿Qué decisión responsable toma Sofía respecto al libro encontrado?",
+            options: ["Pedirlo prestado con su carné de biblioteca", "Romper sus páginas", "Dejarlo en la calle"],
+            answer: 0,
+            feedback: "Sofía tramita el préstamo del libro en la biblioteca."
+          },          {
+            q: "¿Qué actitud muestra el relato ante el desacuerdo entre amigos?",
+            options: ["Escuchar y explicar motivos sin romper el vínculo", "Ignorarse para siempre", "Competir por puntos"],
+            answer: 0,
+            feedback: "Aunque discuten sobre el plan, ambos reconocen el valor de la amistad."
+          }
+        ]
+      },      {
+        id: "d-16",
+        order: 16,
+        voice: "Sofía",
+        lat: 39.5045,
+        lng: -0.3945,
+        name: "Benicalap",
+        zone: "Núcleo de Benicalap · Ciudad Fallera",
+        imageUrl: 'https://bylinedu.github.io/vemimun/img/d16.jpeg',
+        fallbackImageUrl: 'img/16.jpeg',
+        storyExcerpt: "Sofía conversa con su madre en casa sobre los nombres que empiezan por 'Beni' y el papel de Benicalap y la Ciudad Fallera en la memoria artesanal de Valencia.",
+        hitos: [
+          {
+            id: "h1",
+            name: "Entorno de Benicalap",
+            lat: 39.5028,
+            lng: -0.3948,
+            radiusMeters: 25,
+            prompt: "Identificar los espacios de barrio y la memoria local.",
+            options: ["Calles y equipamientos vecinales", "Puerto pesquero", "Dunas"]
+          },          {
+            id: "h2",
+            name: "Ciudad Fallera / Museo del Artista Fallero",
+            lat: 39.5072,
+            lng: -0.3972,
+            radiusMeters: 25,
+            prompt: "Reconocer el vínculo con el oficio artesanal y escultórico.",
+            options: ["Talleres y figuras festivas", "Estación ferroviaria", "Muralla"]
+          }
+        ],
+        questionBank: [
+          {
+            q: "¿Qué espacio artesanal vincula la madre de Sofía a Benicalap?",
+            options: ["La Ciudad Fallera / Museo del Artista Fallero", "El Museo Oceanográfico", "La Marina"],
+            answer: 0,
+            feedback: "El texto destaca la Ciudad Fallera y el Museo del Artista Fallero."
+          },          {
+            q: "¿Qué recurso usa Sofía cuando se queda sin móvil?",
+            options: ["Preguntar y contrastar pistas en familia", "Rendirse sin buscar", "Inventar el mapa"],
+            answer: 0,
+            feedback: "El diálogo con su madre ayuda a acotar opciones."
+          },          {
+            q: "¿Qué tema central atraviesa el cuaderno de Marta según el relato?",
+            options: ["La empatía hacia las especies y el medio ambiente", "Carreras de coches", "Comercio de oro"],
+            answer: 0,
+            feedback: "Marta investigaba cómo comprender a los animales y proteger su entorno."
+          },          {
+            q: "¿Por qué es valioso el modo Casa en este distrito?",
+            options: ["Permite investigar pistas sin depender de pantalla", "Obliga a correr", "Elimina la historia"],
+            answer: 0,
+            feedback: "El juego familiar invita a leer, conversar y deducir con calma."
+          }
+        ]
+      },      {
+        id: "d-17",
+        order: 17,
+        voice: "Mateo",
+        lat: 39.512,
+        lng: -0.396,
+        name: "Pobles Nord",
+        zone: "Ermita de Borbotó · Carpesa y huerta norte",
+        imageUrl: 'https://bylinedu.github.io/vemimun/img/d17.jpeg',
+        fallbackImageUrl: 'img/17.jpeg',
+        storyExcerpt: "José Tomás relata a Mateo cómo escondió pistas por los Pueblos del Norte (Borbotó, Massarrojos, Carpesa, Casas de Bárcenas, Benifaraig) mientras ambos reflexionan sobre el miedo y el cuidado mutuo.",
+        hitos: [
+          {
+            id: "h1",
+            name: "Ermita de Borbotó",
+            lat: 39.5122,
+            lng: -0.3958,
+            radiusMeters: 25,
+            prompt: "Observar la arquitectura rural y el entorno de plaza de pueblo.",
+            options: ["Ermita y plaza tradicional", "Rascacielos", "Muelle"]
+          },          {
+            id: "h2",
+            name: "Entorno de pedanías del norte",
+            lat: 39.5205,
+            lng: -0.392,
+            radiusMeters: 25,
+            prompt: "Registrar el paisaje de huerta y caminos vecinales.",
+            options: ["Campos de cultivo y caminos", "Playa urbana", "Centro comercial"]
+          }
+        ],
+        questionBank: [
+          {
+            q: "¿Qué deporte tradicional valenciano evoca el relato en Borbotó?",
+            options: ["Pelota valenciana", "Hockey sobre hielo", "Bádminton"],
+            answer: 0,
+            feedback: "El padre recuerda un partido de pelota valenciana en las calles de Borbotó."
+          },          {
+            q: "¿Qué pedanías del norte aparecen en la conversación?",
+            options: ["Borbotó, Carpesa y Benifaraig", "El Palmar, Pinedo y Castellar", "Ayora, Grao y Nazaret"],
+            answer: 0,
+            feedback: "El episodio cita varias pedanías de Pobles Nord."
+          },          {
+            q: "¿Cómo conviene validar este distrito en familia?",
+            options: ["Con respaldo manual o en ruta en coche/bici", "Solo en ascensor", "Sin leer el contexto"],
+            answer: 0,
+            feedback: "Por su extensión rural, la validación manual/sin señal facilita la participación."
+          },          {
+            q: "¿Qué cambia entre Mateo y su padre tras el susto?",
+            options: ["La forma de escucharse y cuidarse", "Dejan de hablarse", "Olvidan su historia"],
+            answer: 0,
+            feedback: "Ambos reconocen lo importante que es comunicarse mejor."
+          }
+        ]
+      },      {
+        id: "d-18",
+        order: 18,
+        voice: "Sofía",
+        lat: 39.4935,
+        lng: -0.436,
+        name: "Pobles de l'Oest",
+        zone: "Biblioteca de Benimàmet · Beniferri",
+        imageUrl: 'https://bylinedu.github.io/vemimun/img/d18.jpeg',
+        fallbackImageUrl: 'img/18.jpeg',
+        storyExcerpt: "Sofía y su madre acuden a la Biblioteca de Benimàmet (el chalet de Panach), donde el relato resuelve el enigma con calma, humor familiar y cuidado hacia Dragoneta.",
+        hitos: [
+          {
+            id: "h1",
+            name: "Biblioteca de Benimàmet (chalet de Panach)",
+            lat: 39.4937,
+            lng: -0.4362,
+            radiusMeters: 25,
+            prompt: "Observar el jardín y la fachada del chalet histórico.",
+            options: ["Chalet con jardín y verja", "Dársena portuaria", "Estadio"]
+          },          {
+            id: "h2",
+            name: "Entorno de Beniferri",
+            lat: 39.491,
+            lng: -0.409,
+            radiusMeters: 25,
+            prompt: "Identificar el tránsito entre la trama urbana y el entorno.",
+            options: ["Calles y zonas verdes", "Acantilado", "Desierto"]
+          }
+        ],
+        questionBank: [
+          {
+            q: "¿Qué edificio histórico acoge la biblioteca de Benimàmet en el relato?",
+            options: ["El chalet de Panach", "Una torre defensiva", "Un faro"],
+            answer: 0,
+            feedback: "El episodio menciona el chalet de Panach como biblioteca de Benimàmet."
+          },          {
+            q: "¿Qué actitud muestra la madre de Sofía al final del trayecto?",
+            options: ["Acompaña y ayuda pese a las dudas iniciales", "Cierra la puerta sin mirar", "Prohíbe hablar"],
+            answer: 0,
+            feedback: "Aunque discuten, su madre termina acompañándola al lugar."
+          },          {
+            q: "¿Qué enseñanza deja el cierre del enigma sobre las trampas y alarmas?",
+            options: ["La prudencia y el trabajo en equipo", "Actuar sin avisar", "Arriesgarse en solitario"],
+            answer: 0,
+            feedback: "El desenlace subraya la importancia de actuar con cautela."
+          },          {
+            q: "¿Qué animal acompañaba a Sofía desde el principio?",
+            options: ["Dragoneta", "Un camello", "Un koala"],
+            answer: 0,
+            feedback: "Dragoneta forma parte del vínculo animal de Sofía en la novela."
+          }
+        ]
+      },      {
+        id: "d-19",
+        order: 19,
+        voice: "Mateo",
+        lat: 39.3335,
+        lng: -0.3335,
+        name: "Pobles del Sud",
+        zone: "Playa de la Devesa · El Palmar y l'Albufera",
+        imageUrl: 'https://bylinedu.github.io/vemimun/img/d19.jpeg',
+        fallbackImageUrl: 'img/19.jpeg',
+        storyExcerpt: "El viaje culmina en Pobles del Sud, entre la playa de la Devesa y el Parque Natural de l'Albufera en El Palmar, celebrando la amistad, la neurodiversidad y el reencuentro familiar.",
+        hitos: [
+          {
+            id: "h1",
+            name: "Playa de la Devesa",
+            lat: 39.354,
+            lng: -0.326,
+            radiusMeters: 25,
+            prompt: "Observar el cordón dunar, los pinos y el horizonte del litoral.",
+            options: ["Dunas, pinada y mar", "Calles de oficinas", "Plaza medieval"]
+          },          {
+            id: "h2",
+            name: "El Palmar / embarcadero de l'Albufera",
+            lat: 39.327,
+            lng: -0.321,
+            radiusMeters: 25,
+            prompt: "Registrar el embarcadero, las barcas y el paisaje del lago.",
+            options: ["Embarcadero y arrozales", "Túnel ferroviario", "Muralla"]
+          }
+        ],
+        questionBank: [
+          {
+            q: "¿Qué rasgo distingue a Pobles del Sud frente a otros distritos?",
+            options: ["Es muy extenso y con menor densidad de población", "Es el más pequeño", "No tiene costa ni huerta"],
+            answer: 0,
+            feedback: "El relato destaca su gran extensión con arrozales, huerta y litoral."
+          },          {
+            q: "¿Qué pedanías forman parte de Pobles del Sud según el episodio?",
+            options: ["El Palmar, Pinedo y El Saler", "Sant Pau, Morvedre y Trinitat", "La Roqueta, Arrancapins y Botànic"],
+            answer: 0,
+            feedback: "Se citan El Palmar, Pinedo, El Saler, Castellar-Oliveral y Forn d'Alcedo."
+          },          {
+            q: "¿Qué parque natural acompaña el cierre en El Palmar?",
+            options: ["Parque Natural de l'Albufera", "Parque Nacional de Ordesa", "Sierra Nevada"],
+            answer: 0,
+            feedback: "El desenlace transcurre junto a l'Albufera."
+          },          {
+            q: "¿Qué simboliza la última gominola de la ruta?",
+            options: ["El cierre de una aventura compartida en familia", "Un fin de semana de puntos", "Una competición"],
+            answer: 0,
+            feedback: "Culmina el recorrido con la reunión familiar y la memoria de la ruta."
+          }
+        ]
       }
     ];
 
-        const EXPANSION_IMAGES = {
-      'd-07': 'img/7.png',
-      'd-08': 'img/8.png',
-      'd-09': 'img/9.png',
-      'd-10': 'img/10.png',
-      'd-11': 'img/11.png',
-      'd-12': 'img/12.png',
-      'd-13': 'img/13.png',
-      'd-14': 'img/14.png',
-      'd-15': 'img/15.png',
-      'd-16': 'img/16.png',
-      'd-17': 'img/17.png',
-      'd-18': 'img/18.png',
-      'd-19': 'img/19.png'
+    const I18N = {
+      es: {
+        brandTitle: "Operación Gominolas · València: Fil d'Històries",
+        brandSub: "VEMIMUN · 19 distritos · Ruta familiar sin prisas",
+        duaLabel: "Lectura fácil · Enfoque DUA",
+        audio: "Escuchar audio / voz",
+        guided: "Lectura guiada visual",
+        stop: "Detener",
+        reset: "Reiniciar",
+        asideKicker: "Zonas y distritos",
+        asideTitle: "19 Distritos",
+        asideDesc: "Elige cualquier distrito para avanzar por zonas en el momento que prefieras.",
+        todoTitle: "Qué hacer en este distrito (antes de validar)",
+        todoCasa: [
+          "Lee o escucha el relato ampliado del distrito en el acordeón plegable.",
+          "Responde las 4 preguntas del banco aleatorio con explicación inmediata.",
+          "Anota opcionalmente una idea o recuerdo en la Nota para el Cuaderno Familiar."
+        ],
+        todoCalle: [
+          "Comprueba qué debes buscar en cada hito (fachada, placa, monumento o entorno).",
+          "Pulsa «Comprobar GPS (25 m)» o activa «Validación manual / sin señal».",
+          "Responde la observación en pantalla y valida el hito para sumar la gominola."
+        ],
+        accordionSummary: "Leer contexto y relato del distrito (plegable)",
+        notePrefix: "Nota para el Cuaderno Familiar en Distrito",
+        optional: "(opcional)",
+        notePlaceholder: "Escribe aquí una observación, fotografía mental o conversación en familia...",
+        gpsReq: "Requisito: comprobar GPS o activar validación manual antes de validar.",
+        saveTitle: "Guardar / Cargar partida (ByLinedu · local)",
+        saveDesc: "Autoguardado en este navegador. También puedes descargar un .json o copiar un código para pasarla a otro equipo.",
+        exportJson: "Descargar .json",
+        importJson: "Cargar .json",
+        codeCopy: "Código / Copia"
+      },
+      val: {
+        brandTitle: "Operación Gominolas · València: Fil d'Històries",
+        brandSub: "VEMIMUN · 19 districtes · Ruta familiar sense presses",
+        duaLabel: "Lectura fàcil · Enfocament DUA",
+        audio: "Escoltar àudio / veu",
+        guided: "Lectura guiada visual",
+        stop: "Detindre",
+        reset: "Reiniciar",
+        asideKicker: "Zones i districtes",
+        asideTitle: "19 Districtes",
+        asideDesc: "Tria qualsevol districte per a avançar per zones quan ho preferisques.",
+        todoTitle: "Què fer en este districte (abans de validar)",
+        todoCasa: [
+          "Llig o escolta el relat ampliat del districte en l'acordió plegable.",
+          "Respon les 4 preguntes del banc aleatori amb explicació immediata.",
+          "Anota opcionalment una idea o record en la Nota per al Quadern Familiar."
+        ],
+        todoCalle: [
+          "Comprova què has de buscar en cada fita (façana, placa, monument o entorn).",
+          "Prem «Comprovar GPS (25 m)» o activa «Validació manual / sense senyal».",
+          "Respon l'observació en pantalla i valida la fita per a sumar la llaminadura."
+        ],
+        accordionSummary: "Llegir context i relat del districte (plegable)",
+        notePrefix: "Nota per al Quadern Familiar en Districte",
+        optional: "(opcional)",
+        notePlaceholder: "Escriu ací una observació, detall o conversa en família...",
+        gpsReq: "Requisit: comprovar GPS o activar validació manual abans de validar.",
+        saveTitle: "Guardar / Carregar partida (ByLinedu · local)",
+        saveDesc: "Autoguardat en este navegador. També pots descarregar un .json o copiar un codi per a passar-la a un altre equip.",
+        exportJson: "Descarregar .json",
+        importJson: "Carregar .json",
+        codeCopy: "Codi / Còpia"
+      }
     };
-    const STORAGE_KEY = 'vemimun_operacion_gominolas_v4';
 
-    function createInitialState() {
-      const base = {
-        packId: PACK_META.packId,
-        lang: 'ca',
-        selectedStopId: DISTRICTS[0].id,
-        completedIds: [],
-        validationMode: 'remote',
-        hintsRevealedByStop: {},
-        notesByStop: {},
-        codeInputByStop: {},
-        lastGpsInfo: null
-      };
+    const STORAGE_KEY = 'vemimun_gominolas_v6_familiar';
+
+    function defaultState() {
+      const quizDraw = {};
       DISTRICTS.forEach(d => {
-        base.hintsRevealedByStop[d.id] = 0;
-        base.notesByStop[d.id] = '';
-        base.codeInputByStop[d.id] = '';
+        const idxs = d.questionBank.map((_, i) => i);
+        for (let i = idxs.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [idxs[i], idxs[j]] = [idxs[j], idxs[i]];
+        }
+        quizDraw[d.id] = idxs.slice(0, Math.min(4, idxs.length));
       });
-      return base;
+      return {
+        lang: 'es',
+        mode: 'casa',
+        guidedRead: false,
+        selectedId: DISTRICTS[0].id,
+        completedDistricts: [],
+        completedHitos: {},
+        manualHitos: {},
+        quizAnswers: {},
+        familyNotes: {},
+        quizDraw
+      };
     }
 
     function loadState() {
       try {
-        const raw = window.localStorage.getItem(STORAGE_KEY);
-        if (!raw) return createInitialState();
-        return normalizeState(JSON.parse(raw));
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        const base = defaultState();
+        return Object.assign(base, parsed, {
+          completedHitos: Object.assign({}, parsed.completedHitos || {}),
+          manualHitos: Object.assign({}, parsed.manualHitos || {}),
+          quizAnswers: Object.assign({}, parsed.quizAnswers || {}),
+          familyNotes: Object.assign({}, parsed.familyNotes || {}),
+          quizDraw: Object.assign(base.quizDraw, parsed.quizDraw || {})
+        });
       } catch (_e) {
-        return createInitialState();
+        return defaultState();
       }
-    }
-
-    function normalizeState(parsed) {
-      const base = createInitialState();
-      if (!parsed || typeof parsed !== 'object') return base;
-      const validIds = DISTRICTS.map(d => d.id);
-      const completed = Array.isArray(parsed.completedIds) ? parsed.completedIds.filter(id => validIds.includes(id)) : [];
-      const selected = validIds.includes(parsed.selectedStopId) ? parsed.selectedStopId : base.selectedStopId;
-      const hints = Object.assign({}, base.hintsRevealedByStop);
-      const notes = Object.assign({}, base.notesByStop);
-      const codes = Object.assign({}, base.codeInputByStop);
-      validIds.forEach(id => {
-        if (parsed.hintsRevealedByStop && typeof parsed.hintsRevealedByStop[id] === 'number') hints[id] = parsed.hintsRevealedByStop[id];
-        if (parsed.notesByStop && typeof parsed.notesByStop[id] === 'string') notes[id] = parsed.notesByStop[id];
-        if (parsed.codeInputByStop && typeof parsed.codeInputByStop[id] === 'string') codes[id] = parsed.codeInputByStop[id];
-      });
-      return {
-        packId: PACK_META.packId,
-        lang: ['ca', 'es'].includes(parsed.lang) ? parsed.lang : base.lang,
-        selectedStopId: selected,
-        completedIds: completed,
-        validationMode: ['remote', 'gps'].includes(parsed.validationMode) ? parsed.validationMode : base.validationMode,
-        hintsRevealedByStop: hints,
-        notesByStop: notes,
-        codeInputByStop: codes,
-        lastGpsInfo: parsed.lastGpsInfo || null
-      };
     }
 
     let state = loadState();
-    let guidedIndex = 0;
-    let guidedSentences = [];
-    let currentAudio = null;
+    let gpsStatus = {};
+    let gpsChecked = {};
 
-    const t = () => I18N[state.lang] || I18N.ca;
-    const stopData = (d) => d[state.lang] || d.ca;
-
-    function persist() {
-      try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_e) {}
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_e) {}
     }
 
-    function setLanguage(lang) {
-      if (!['ca', 'es'].includes(lang)) return;
+    function notify(msg) {
+      const el = document.getElementById('bannerBox');
+      el.textContent = msg;
+      el.classList.add('show');
+    }
+
+    function setLang(lang) {
       state.lang = lang;
-      document.documentElement.lang = lang;
-      persist();
-      renderAll();
+      document.documentElement.lang = lang === 'val' ? 'ca' : 'es';
+      saveState();
+      render();
     }
 
-    function isUnlocked(_stop) {
-      return true;
+    function setMode(mode) {
+      state.mode = mode;
+      saveState();
+      render();
     }
 
-    function showBanner(msg, type = 'info') {
-      const b = document.getElementById('statusBanner');
-      document.getElementById('statusBannerText').textContent = msg;
-      b.className = `status-banner visible ${type}`;
+    function selectDistrict(id) {
+      stopAudio();
+      state.selectedId = id;
+      saveState();
+      render();
     }
 
-    function hideStatusBanner() {
-      document.getElementById('statusBanner').className = 'status-banner';
+    function toggleGuidedRead() {
+      state.guidedRead = !state.guidedRead;
+      saveState();
+      render();
     }
 
-    function stopAudioAll() {
-      if (currentAudio) {
-        try { currentAudio.pause(); currentAudio.currentTime = 0; } catch (_e) {}
-        currentAudio = null;
+    function speakStory() {
+      if (!('speechSynthesis' in window)) {
+        notify('La síntesis de voz no está disponible en este navegador.');
+        return;
       }
+      window.speechSynthesis.cancel();
+      const d = DISTRICTS.find(x => x.id === state.selectedId) || DISTRICTS[0];
+      const utt = new SpeechSynthesisUtterance(`${d.name}. ${d.storyExcerpt}`);
+      utt.lang = state.lang === 'val' ? 'ca-ES' : 'es-ES';
+      utt.rate = 0.96;
+      window.speechSynthesis.speak(utt);
+      notify(state.lang === 'val' ? `Reproduint àudio de ${d.name}...` : `Reproduciendo audio de ${d.name}...`);
+    }
+
+    function stopAudio() {
       if ('speechSynthesis' in window) {
-        try { window.speechSynthesis.cancel(); } catch (_e) {}
+        window.speechSynthesis.cancel();
       }
     }
 
-    function splitSentences(text) {
-      return String(text || '')
-        .split(/(?<=[.!?])\s+/)
-        .map(s => s.trim())
-        .filter(Boolean);
+    function saveFamilyNote(districtId, val) {
+      state.familyNotes[districtId] = val;
+      saveState();
     }
 
-    function openGuidedReaderForStop(stopId) {
-      const stop = DISTRICTS.find(d => d.id === stopId) || DISTRICTS[0];
-      const data = stopData(stop);
-      openGuidedReader(`${data.name}. ${data.story} ${data.easyRead} ${data.hapticAudio}`);
-    }
-    function openGuidedReader(text) {
-      guidedSentences = splitSentences(text);
-      guidedIndex = 0;
-      const box = document.getElementById('guidedReaderBox');
-      if (box) {
-        box.classList.add('visible');
-        renderGuidedSentence();
-      }
-    }
-
-    function closeGuidedReader() {
-      const box = document.getElementById('guidedReaderBox');
-      if (box) box.classList.remove('visible');
-    }
-
-    function moveGuided(delta) {
-      if (!guidedSentences.length) return;
-      guidedIndex = Math.max(0, Math.min(guidedSentences.length - 1, guidedIndex + delta));
-      renderGuidedSentence();
-    }
-
-    function renderGuidedSentence() {
-      const el = document.getElementById('guidedSentenceText');
-      const countEl = document.getElementById('guidedCounter');
-      if (!el || !guidedSentences.length) return;
-      el.textContent = guidedSentences[guidedIndex];
-      if (countEl) countEl.textContent = `${guidedIndex + 1} / ${guidedSentences.length}`;
-    }
-
-    function playStopAudio(stopId) {
-      const stop = DISTRICTS.find(d => d.id === stopId);
-      if (!stop) return;
-      const data = stopData(stop);
-      const speechText = `${data.name}. ${data.story} ${data.easyRead} ${data.hapticAudio}`;
-      const src = stop.audioSrc && stop.audioSrc[state.lang];
-
-      stopAudioAll();
-
-      const tryTtsOrFallback = () => {
-        if ('speechSynthesis' in window) {
-          const voices = window.speechSynthesis.getVoices() || [];
-          const langPrefix = state.lang === 'ca' ? 'ca' : 'es';
-          const hasLangVoice = voices.some(v => (v.lang || '').toLowerCase().startsWith(langPrefix));
-          if (hasLangVoice || voices.length > 0) {
-            try {
-              const u = new SpeechSynthesisUtterance(speechText);
-              u.lang = state.lang === 'ca' ? 'ca-ES' : 'es-ES';
-              u.rate = 0.95;
-              u.onerror = () => {
-                openGuidedReader(speechText);
-                showBanner(t().audioFallbackNotice, 'warning');
-              };
-              window.speechSynthesis.speak(u);
-              showBanner(t().audioTtsOk, 'info');
-              return;
-            } catch (_e) {}
-          }
-        }
-        openGuidedReader(speechText);
-        showBanner(t().audioFallbackNotice, 'warning');
-      };
-
-      if (src) {
-        const audio = new Audio(src);
-        currentAudio = audio;
-        audio.play().then(() => {
-          showBanner(t().audioLocalOk, 'info');
-        }).catch(() => {
-          tryTtsOrFallback();
-        });
-      } else {
-        tryTtsOrFallback();
-      }
+    function resetProgress() {
+      if (!confirm('¿Reiniciar las 19 gominolas, notas y progreso guardado?')) return;
+      stopAudio();
+      state = defaultState();
+      gpsStatus = {};
+      gpsChecked = {};
+      saveState();
+      render();
+      notify('Progreso reiniciado. ¡Nueva partida familiar lista!');
     }
 
     function distMeters(lat1, lng1, lat2, lng2) {
-      const R = 6371000, r = d => d * Math.PI / 180;
-      const a = Math.sin(r(lat2 - lat1)/2)**2 + Math.cos(r(lat1))*Math.cos(r(lat2))*Math.sin(r(lng2 - lng1)/2)**2;
+      const R = 6371000;
+      const toRad = d => d * Math.PI / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLng = toRad(lng2 - lng1);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
       return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
     }
 
-    function checkGps(stopId) {
-      const stop = DISTRICTS.find(d => d.id === stopId);
-      if (!stop || !('geolocation' in navigator)) {
-        showBanner(state.lang === 'ca' ? 'GPS no disponible. Usa "A casa / Remot" o Clau.' : 'GPS no disponible. Usa "En casa / Remoto" o Clave.', 'warning');
+    function checkGps(districtId, hito) {
+      const key = districtId + ':' + hito.id;
+      gpsChecked[key] = true;
+      if (!navigator.geolocation) {
+        gpsStatus[key] = 'GPS no disponible en este dispositivo. Usa «Validación manual / sin señal».';
+        render();
         return;
       }
-      navigator.geolocation.getCurrentPosition(pos => {
-        const d = distMeters(pos.coords.latitude, pos.coords.longitude, stop.lat, stop.lng);
-        state.lastGpsInfo = { stopId, distanceMeters: d, withinRange: d <= stop.radiusMeters, timestamp: new Date().toLocaleTimeString() };
-        persist();
-        renderActiveStop();
-      }, () => {
-        showBanner(state.lang === 'ca' ? 'No s’ha pogut obtindre el GPS. Pots validar des de casa.' : 'No se pudo obtener el GPS. Puedes validar desde casa.', 'warning');
-      }, { enableHighAccuracy: true, timeout: 10000 });
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          const d = distMeters(pos.coords.latitude, pos.coords.longitude, hito.lat, hito.lng);
+          const ok = d <= hito.radiusMeters;
+          gpsStatus[key] = ok
+            ? `Dentro del radio (${d} m ≤ ${hito.radiusMeters} m). Completa la observación para validar.`
+            : `Distancia actual: ${d} m (objetivo ≤ ${hito.radiusMeters} m). Si no hay cobertura, usa validación manual.`;
+          render();
+        },
+        () => {
+          gpsStatus[key] = 'No se pudo leer el GPS. Usa «Validación manual / sin señal» para continuar.';
+          render();
+        },
+        { enableHighAccuracy: true, timeout: 9000 }
+      );
     }
 
-    function selectStop(id) { stopAudioAll(); state.selectedStopId = id; persist(); renderAll(); }
-    function setMode(mode) { state.validationMode = mode; persist(); renderActiveStop(); }
-    function revealHint(id) {
-      const stop = DISTRICTS.find(d => d.id === id);
-      const cur = state.hintsRevealedByStop[id] || 0;
-      if (cur < stopData(stop).hints.length) { state.hintsRevealedByStop[id] = cur + 1; persist(); renderActiveStop(); }
+    function toggleManual(districtId, hitoId) {
+      const key = districtId + ':' + hitoId;
+      state.manualHitos[key] = !state.manualHitos[key];
+      saveState();
+      render();
     }
-    function updateNote(id, v) { state.notesByStop[id] = v; persist(); }
-    function updateCode(id, v) { state.codeInputByStop[id] = v; persist(); }
 
-    function completeStop(id) {
-      const stop = DISTRICTS.find(d => d.id === id);
-      if (!stop || !isUnlocked(stop)) return;
-      if (state.validationMode === 'gps') {
-        const ok = state.lastGpsInfo && state.lastGpsInfo.stopId === id && state.lastGpsInfo.withinRange;
-        if (!ok) {
-          showBanner(state.lang === 'ca' ? 'Comprova el GPS dins del radi o passa a "A casa / Remot".' : 'Comprueba el GPS dentro del radio o pasa a "En casa / Remoto".', 'warning');
-          return;
-        }
+    function selectHitoOption(districtId, hitoId, optIdx) {
+      const key = districtId + ':' + hitoId;
+      state.quizAnswers['hito:' + key] = optIdx;
+      saveState();
+      render();
+    }
+
+    function validateHito(districtId, hito) {
+      const key = districtId + ':' + hito.id;
+      const hasProof = !!gpsChecked[key] || !!state.manualHitos[key];
+      if (!hasProof) {
+        notify('Primero pulsa «Comprobar GPS (25 m)» o activa «Validación manual / sin señal» para este hito.');
+        return;
       }
-      if (!state.completedIds.includes(id)) state.completedIds.push(id);
-      const next = DISTRICTS[stop.order];
-      if (next) state.selectedStopId = next.id;
-      persist();
-      renderAll();
-      showBanner(state.lang === 'ca' ? `Districte ${stop.order} completat.` : `¡Distrito ${stop.order} completado!`, 'success');
+      const chosen = state.quizAnswers['hito:' + key];
+      if (chosen === undefined) {
+        notify('Selecciona primero una opción de observación en pantalla para este hito.');
+        return;
+      }
+      const doneMap = state.completedHitos[districtId] || {};
+      doneMap[hito.id] = true;
+      state.completedHitos[districtId] = doneMap;
+      checkAndAwardDistrict(districtId);
+      saveState();
+      render();
     }
 
-    function toggleResetConfirm(show) {
-      const box = document.getElementById('resetConfirmBox');
-      if (!show) { box.classList.remove('visible'); return; }
-      const tr = t();
-      box.innerHTML = `<strong>${tr.resetConfirm}</strong><div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="btn btn-accent" onclick="confirmReset()">${tr.resetYes}</button><button type="button" class="btn btn-secondary" onclick="toggleResetConfirm(false)">${tr.resetCancel}</button></div>`;
-      box.classList.add('visible');
+    function answerQuiz(districtId, qIdx, optIdx) {
+      const qKey = districtId + ':' + qIdx;
+      state.quizAnswers[qKey] = optIdx;
+      checkAndAwardDistrict(districtId);
+      saveState();
+      render();
     }
 
-    function confirmReset() {
-      stopAudioAll();
-      const lang = state.lang;
-      state = createInitialState();
-      state.lang = lang;
-      try { window.localStorage.removeItem(STORAGE_KEY); } catch (_e) {}
-      toggleResetConfirm(false);
-      renderAll();
+    function checkAndAwardDistrict(districtId) {
+      const d = DISTRICTS.find(x => x.id === districtId);
+      if (!d) return;
+      const hMap = state.completedHitos[districtId] || {};
+      const allHitosDone = d.hitos.every(h => !!hMap[h.id]);
+
+      const drawn = state.quizDraw[districtId] || [];
+      const allQuizCorrect = drawn.length > 0 && drawn.every(qIdx => {
+        const q = d.questionBank[qIdx];
+        return state.quizAnswers[districtId + ':' + qIdx] === q.answer;
+      });
+
+      const earned = (state.mode === 'calle' && allHitosDone) || (state.mode === 'casa' && allQuizCorrect);
+      if (earned && !state.completedDistricts.includes(districtId)) {
+        state.completedDistricts.push(districtId);
+        notify(`¡Gominola conseguida en ${d.name}! (${state.completedDistricts.length} / 19)`);
+      }
+    }
+
+    function esc(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+
+    function buildSavePayload() {
+      return {
+        app: 'vemimun-operacion-gominolas',
+        version: 'v6.1',
+        savedAt: new Date().toISOString(),
+        state: state
+      };
+    }
+
+    function applyImportedPayload(rawObj) {
+      const incoming = rawObj && rawObj.state ? rawObj.state : rawObj;
+      if (!incoming || typeof incoming !== 'object') {
+        throw new Error('Formato de partida no válido.');
+      }
+      const base = defaultState();
+      state = Object.assign(base, incoming, {
+        completedDistricts: Array.isArray(incoming.completedDistricts) ? incoming.completedDistricts : [],
+        completedHitos: Object.assign({}, incoming.completedHitos || {}),
+        manualHitos: Object.assign({}, incoming.manualHitos || {}),
+        quizAnswers: Object.assign({}, incoming.quizAnswers || {}),
+        familyNotes: Object.assign({}, incoming.familyNotes || {}),
+        quizDraw: Object.assign(base.quizDraw, incoming.quizDraw || {})
+      });
+      if (!DISTRICTS.some(d => d.id === state.selectedId)) {
+        state.selectedId = DISTRICTS[0].id;
+      }
+      gpsStatus = {};
+      gpsChecked = {};
+      saveState();
+      render();
+      syncSaveCodeArea();
+      notify(`Partida cargada (${state.completedDistricts.length} / 19 gominolas).`);
     }
 
     function exportSaveJson() {
-      const payload = { meta: PACK_META, exportedAt: new Date().toISOString(), state };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const payload = JSON.stringify(buildSavePayload(), null, 2);
+      const blob = new Blob([payload], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `vemimun-partida-${PACK_META.packId}.json`;
+      const stamp = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `vemimun-gominolas-${stamp}.json`;
+      document.body.appendChild(a);
       a.click();
-      URL.revokeObjectURL(a.href);
-      showBanner(t().savedJsonOk, 'success');
+      a.remove();
+      URL.revokeObjectURL(url);
+      notify('Archivo .json descargado. Guárdalo para continuar otro día.');
     }
 
-    function importSaveJson(event) {
-      const file = event.target.files && event.target.files[0];
+    function triggerImportJson() {
+      const input = document.getElementById('importJsonInput');
+      if (input) {
+        input.value = '';
+        input.click();
+      }
+    }
+
+    function handleImportJsonFile(ev) {
+      const file = ev.target && ev.target.files && ev.target.files[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
         try {
-          const parsed = JSON.parse(String(reader.result || '{}'));
-          state = normalizeState(parsed.state || parsed);
-          persist();
-          renderAll();
-          showBanner(t().importedJsonOk, 'success');
+          const parsed = JSON.parse(String(reader.result || ''));
+          applyImportedPayload(parsed);
         } catch (_e) {
-          showBanner(t().codeInvalid, 'warning');
+          notify('No se pudo leer el archivo .json. Comprueba que sea una partida válida.');
         }
       };
-      reader.readAsText(file);
-      event.target.value = '';
+      reader.readAsText(file, 'utf-8');
     }
 
-    function encodeSaveCode(obj) {
-      const jsonStr = JSON.stringify(obj);
+    function encodeSaveCode() {
+      const jsonStr = JSON.stringify(buildSavePayload());
       const bytes = new TextEncoder().encode(jsonStr);
       let bin = '';
-      bytes.forEach(b => { bin += String.fromCharCode(b); });
-      return btoa(bin);
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return 'VEMIMUN1:' + btoa(bin);
     }
 
-    function decodeSaveCode(code) {
-      const bin = atob(code.trim());
+    function decodeSaveCode(codeStr) {
+      const clean = String(codeStr || '').trim();
+      if (!clean) throw new Error('Vacío');
+      if (clean.startsWith('{')) {
+        return JSON.parse(clean);
+      }
+      const b64 = clean.startsWith('VEMIMUN1:') ? clean.slice('VEMIMUN1:'.length) : clean;
+      const bin = atob(b64);
       const bytes = new Uint8Array(bin.length);
       for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
       const jsonStr = new TextDecoder().decode(bytes);
       return JSON.parse(jsonStr);
     }
 
-    function toggleCodeBox() {
-      const box = document.getElementById('codeBox');
+    function syncSaveCodeArea() {
       const area = document.getElementById('saveCodeArea');
-      box.classList.toggle('visible');
-      if (box.classList.contains('visible')) {
-        area.value = encodeSaveCode({ meta: PACK_META, state });
-      }
+      if (area) area.value = encodeSaveCode();
+    }
+
+    function toggleCodeDrawer() {
+      const drawer = document.getElementById('codeDrawer');
+      if (!drawer) return;
+      const show = drawer.style.display === 'none';
+      drawer.style.display = show ? 'block' : 'none';
+      if (show) syncSaveCodeArea();
     }
 
     function copySaveCode() {
+      const code = encodeSaveCode();
       const area = document.getElementById('saveCodeArea');
-      area.value = encodeSaveCode({ meta: PACK_META, state });
-      area.select();
-      try { navigator.clipboard.writeText(area.value); } catch (_e) { document.execCommand('copy'); }
-      showBanner(t().codeCopiedOk, 'info');
+      if (area) area.value = code;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(
+          () => notify('Código de partida copiado al portapapeles.'),
+          () => { if (area) { area.select(); document.execCommand('copy'); } notify('Código listo para copiar.'); }
+        );
+      } else if (area) {
+        area.select();
+        document.execCommand('copy');
+        notify('Código listo para copiar.');
+      }
     }
 
     function loadSaveCode() {
       const area = document.getElementById('saveCodeArea');
+      if (!area) return;
       try {
         const parsed = decodeSaveCode(area.value);
-        state = normalizeState(parsed.state || parsed);
-        persist();
-        renderAll();
-        showBanner(t().codeLoadedOk, 'success');
+        applyImportedPayload(parsed);
       } catch (_e) {
-        showBanner(t().codeInvalid, 'warning');
+        notify('El código pegado no es válido. Revisa que esté completo.');
       }
     }
 
-    function downloadLogbookTxt() {
-      const tr = t();
-      const lines = [
-        `${tr.brandTitle} — ${tr.logTitle}`,
-        `${new Date().toLocaleDateString()} · ${tr.threads(state.completedIds.length, DISTRICTS.length)}`,
-        ''
-      ];
-      DISTRICTS.forEach(d => {
-        const data = stopData(d);
-        const done = state.completedIds.includes(d.id);
-        const note = (state.notesByStop[d.id] || '').trim();
-        lines.push(`${d.order}. ${data.name} (${d.voice}) [${done ? tr.statusDone : tr.statusLocked}]`);
-        lines.push(`   ${data.threadSummary}`);
-        if (note) lines.push(`   ${tr.logNoteLabel} ${note}`);
-        lines.push('');
-      });
-      lines.push(tr.expNote);
-      lines.push(tr.bibRef);
-      lines.push(tr.webRef);
-      lines.push(tr.footerAuth);
-      const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `vemimun-quadern-${state.lang}.txt`;
-      a.click();
-      URL.revokeObjectURL(a.href);
-    }
+    function render() {
+      const t = I18N[state.lang] || I18N.es;
+      const count = state.completedDistricts.length;
 
-    function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-    function escA(s) { return esc(s).replace(/'/g,'&#39;'); }
 
-    function renderChrome() {
-      const tr = t();
-      document.getElementById('langCaBtn').classList.toggle('active', state.lang === 'ca');
-      document.getElementById('langEsBtn').classList.toggle('active', state.lang === 'es');
-      document.getElementById('uiBrandTitle').textContent = tr.brandTitle;
-      document.getElementById('uiBrandSub').textContent = tr.brandSub;
-      document.getElementById('restartBtn').textContent = tr.restart;
-      document.getElementById('statusCloseBtn').textContent = tr.close;
-      document.getElementById('uiSidebarKicker').textContent = tr.sidebarKicker;
-      document.getElementById('uiSidebarTitle').textContent = tr.sidebarTitle;
-      document.getElementById('uiSidebarIntro').textContent = tr.sidebarIntro;
-      document.getElementById('uiSaveTitle').textContent = tr.saveTitle;
-      document.getElementById('uiSaveDesc').textContent = tr.saveDesc;
-      document.getElementById('exportJsonBtn').textContent = tr.exportJson;
-      document.getElementById('importJsonBtn').textContent = tr.importJson;
-      document.getElementById('toggleCodeBtn').textContent = tr.toggleCode;
-      document.getElementById('copyCodeBtn').textContent = tr.copyCode;
-      document.getElementById('loadCodeBtn').textContent = tr.loadCode;
-      document.getElementById('uiLogKicker').textContent = tr.logKicker;
-      document.getElementById('uiLogTitle').textContent = tr.logTitle;
-      document.getElementById('uiLogIntro').textContent = tr.logIntro;
-      document.getElementById('downloadLogBtn').textContent = tr.downloadLog;
-      document.getElementById('printLogBtn').textContent = tr.printLog;
-      document.getElementById('uiSummaryKicker').textContent = tr.summaryKicker;
-      document.getElementById('uiSummaryTitle').textContent = tr.summaryTitle;
-      document.getElementById('uiFooterAuth').textContent = tr.footerAuth;
-      document.getElementById('uiFooterBib').textContent = tr.bibRef;
-      const webLabel = state.lang === "ca" ? "Web del projecte: " : "Web del proyecto: ";
-      document.getElementById('uiFooterWeb').innerHTML = `${esc(webLabel)}<a href="http://vemimun.bylinedu.org/" target="_blank" rel="noopener noreferrer" style="color:var(--med-800);font-weight:600;">http://vemimun.bylinedu.org/</a>`;
+      document.getElementById('saveTitle').textContent = t.saveTitle;
+      document.getElementById('saveDesc').textContent = t.saveDesc;
+      document.getElementById('btnExportJson').textContent = t.exportJson;
+      document.getElementById('btnImportJson').textContent = t.importJson;
+      document.getElementById('btnToggleCode').textContent = t.codeCopy;
 
-      const count = state.completedIds.length;
-      document.getElementById('threadCounterBadge').textContent = tr.threads(count, DISTRICTS.length);
-      document.getElementById('routeProgressFill').style.width = `${Math.round(count / DISTRICTS.length * 100)}%`;
-      document.getElementById('routeProgressBar').setAttribute('aria-valuenow', String(count));
-    }
+      document.getElementById('brandTitle').textContent = t.brandTitle;
+      document.getElementById('brandSub').textContent = t.brandSub;
+      document.getElementById('duaLabel').textContent = t.duaLabel;
+      document.getElementById('btnAudio').textContent = t.audio;
+      document.getElementById('btnGuided').textContent = t.guided;
+      document.getElementById('btnGuided').classList.toggle('active-tool', !!state.guidedRead);
+      document.getElementById('btnStop').textContent = t.stop;
+      document.getElementById('resetBtn').textContent = t.reset;
+      document.getElementById('asideKicker').textContent = t.asideKicker;
+      document.getElementById('asideTitle').textContent = t.asideTitle;
+      document.getElementById('asideDesc').textContent = t.asideDesc;
 
-    function renderSidebar() {
-      const tr = t();
-      const box = document.getElementById('stopsListContainer');
-      box.innerHTML = '';
-      DISTRICTS.forEach(d => {
-        const data = stopData(d);
-        const done = state.completedIds.includes(d.id);
-        const unlocked = isUnlocked(d);
-        const badgeClass = done ? 'badge-done' : unlocked ? 'badge-active' : 'badge-locked';
-        const badgeLabel = done ? tr.statusDone : unlocked ? tr.statusActive : tr.statusLocked;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `stop-item ${state.selectedStopId === d.id ? 'selected' : ''} ${!unlocked ? 'locked' : ''}`;
-        btn.onclick = () => selectStop(d.id);
-        btn.innerHTML = `<div class="stop-item-top"><span class="stop-num">${esc(tr.stopOf(d.order, DISTRICTS.length))} · ${esc(d.voice)}</span><span class="badge ${badgeClass}">${esc(badgeLabel)}</span></div><div class="stop-name">${esc(data.name)}</div><div class="stop-zone">${esc(data.zone)}</div>`;
-        box.appendChild(btn);
-      });
-    }
+      document.getElementById('gominolasCounter').textContent = `Gominolas: ${count} / ${DISTRICTS.length}`;
+      document.getElementById('progressFill').style.width = `${Math.round((count / DISTRICTS.length) * 100)}%`;
 
-    function renderActiveStop() {
-      const tr = t();
-      const stop = DISTRICTS.find(d => d.id === state.selectedStopId) || DISTRICTS[0];
-      const data = stopData(stop);
-      const unlocked = isUnlocked(stop);
-      const done = state.completedIds.includes(stop.id);
-      const hintsShown = state.hintsRevealedByStop[stop.id] || 0;
-      const speech = `${data.name}. ${data.story} ${data.easyRead} ${data.hapticAudio}`;
+      document.getElementById('langVal').classList.toggle('active', state.lang === 'val');
+      document.getElementById('langEs').classList.toggle('active', state.lang === 'es');
+      document.getElementById('switchCasa').classList.toggle('active', state.mode === 'casa');
+      document.getElementById('switchCalle').classList.toggle('active', state.mode === 'calle');
 
-      const badge = done ? `<span class="badge badge-done">${esc(tr.badgeDone)}</span>` : unlocked ? `<span class="badge badge-active">${esc(tr.badgeActive)}</span>` : `<span class="badge badge-locked">${esc(tr.badgeLocked)}</span>`;
-
-      const hintsHtml = hintsShown > 0
-        ? `<ol class="hints-list">${data.hints.slice(0, hintsShown).map(h => `<li>${esc(h)}</li>`).join('')}</ol>`
-        : `<p style="margin:6px 0 0;font-size:0.84rem;color:#5c3706;">${esc(tr.noHintsYet(data.hints.length))}</p>`;
-
-      let modeHtml = '';
-      if (state.validationMode === 'remote') {
-        modeHtml = `<div class="mode-panel"><p style="margin:0;font-size:0.88rem;">${esc(tr.remoteText)}</p></div>`;
-      } else {
-        const g = state.lastGpsInfo && state.lastGpsInfo.stopId === stop.id ? state.lastGpsInfo : null;
-        modeHtml = `<div class="mode-panel"><p style="margin:0 0 8px;font-size:0.88rem;">${esc(tr.gpsIntro)}</p><button type="button" class="btn btn-primary" onclick="checkGps('${stop.id}')">${esc(tr.gpsBtn)}</button><div class="gps-readout">${g ? esc(tr.gpsReadout(g.timestamp, g.distanceMeters, data.name, stop.radiusMeters, g.withinRange)) : esc(tr.gpsRef(stop.lat, stop.lng, stop.radiusMeters))}</div></div>`;
-      }
-
-      const prev = stop.order > 1 ? stopData(DISTRICTS[stop.order - 2]).name : '';
-      const next = DISTRICTS[stop.order];
-      const nextBtn = next ? `<button type="button" class="btn btn-soft-accent" onclick="selectStop('${next.id}')">${esc(tr.nextStopBtn(next.order))}</button>` : `<button type="button" class="btn btn-soft-accent" onclick="document.getElementById('finalSummaryCard').scrollIntoView({behavior:'smooth',block:'nearest'})">${esc(tr.seeSummaryBtn)}</button>`;
-
-      document.getElementById('activeStopCard').innerHTML = `
-        <div class="hito-header">
-          <div><p class="section-kicker">${esc(tr.stopOf(stop.order, DISTRICTS.length))} · ${esc(data.zone)}</p><h2 class="card-title" style="margin-bottom:2px;">${esc(data.name)}</h2></div>
-          ${badge}
-        </div>
-        <div class="story-box"><div class="dua-label" style="margin-bottom:4px;">${esc(tr.storyLabel)} · ${esc(stop.voice)}</div><p style="margin:0;">${esc(data.story)}</p></div>
-        <div class="family-prompt"><strong>${esc(tr.familyPromptLabel)}:</strong> ${esc(data.familyPrompt)}</div>
-        <div class="dua-box">
-          <div class="dua-toolbar"><span class="dua-label">${esc(tr.duaLabel)}</span><div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary" onclick="playStopAudio('${stop.id}')">${esc(tr.audioBtn)}</button>
-            <button type="button" class="btn btn-secondary" onclick="openGuidedReaderForStop('${stop.id}')">${esc(tr.guidedBtn)}</button>
-            <button type="button" class="btn btn-secondary" onclick="stopAudioAll()">${esc(tr.stopSpeakBtn)}</button>
-          </div></div>
-          <p class="easy-read-text">${esc(data.easyRead)}</p>
-          <div id="guidedReaderBox" class="guided-reader" aria-live="polite">
-            <p id="guidedSentenceText" class="guided-sentence"></p>
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-              <span id="guidedCounter" style="font-size:0.82rem;font-weight:700;color:var(--text-muted);"></span>
-              <div style="display:flex;gap:6px;">
-                <button type="button" class="btn btn-secondary" style="padding:5px 10px;font-size:0.8rem;" onclick="moveGuided(-1)">${esc(tr.guidedPrev)}</button>
-                <button type="button" class="btn btn-secondary" style="padding:5px 10px;font-size:0.8rem;" onclick="moveGuided(1)">${esc(tr.guidedNext)}</button>
-                <button type="button" class="btn btn-secondary" style="padding:5px 10px;font-size:0.8rem;" onclick="closeGuidedReader()">${esc(tr.guidedClose)}</button>
-              </div>
+      const listEl = document.getElementById('districtList');
+      listEl.innerHTML = DISTRICTS.map(d => {
+        const done = state.completedDistricts.includes(d.id);
+        const active = state.selectedId === d.id;
+        return `
+          <button type="button" class="d-item ${active ? 'active' : ''}" onclick="selectDistrict('${d.id}')">
+            <div class="d-item-top">
+              <span>${d.order}. ${esc(d.name)}</span>
+              <span class="badge ${done ? 'badge-done' : 'badge-todo'}">${done ? 'Gominola ✓' : 'Pendiente'}</span>
             </div>
+            <div style="font-size:0.78rem;color:var(--sub);margin-top:2px;">Voz: ${esc(d.voice)} · ${esc(d.zone)}</div>
+          </button>
+        `;
+      }).join('');
+
+      const d = DISTRICTS.find(x => x.id === state.selectedId) || DISTRICTS[0];
+      const isDone = state.completedDistricts.includes(d.id);
+      const todoItems = state.mode === 'casa' ? t.todoCasa : t.todoCalle;
+
+      const extendedStory = `${d.storyExcerpt} En este distrito (${d.zone}), la voz de ${d.voice} invita a observar cómo se conectan la memoria urbana, los oficios o el paisaje con la vida cotidiana de la familia. Hitos de referencia: ${d.hitos.map(h => h.name).join(' · ')}.`;
+
+      let modeContent = '';
+      if (state.mode === 'casa') {
+        const drawn = state.quizDraw[d.id] || [];
+        const correctCount = drawn.filter(qIdx => state.quizAnswers[d.id + ':' + qIdx] === d.questionBank[qIdx].answer).length;
+        modeContent = `
+          <p class="kicker">Modo Casa · Banco aleatorio (${correctCount} / ${drawn.length} correctas)</p>
+          <p style="margin:0 0 12px;font-size:0.9rem;color:var(--sub);">Responde las preguntas apoyándote en el relato plegable para sumar la gominola de este distrito.</p>
+          ${drawn.map((qIdx, pos) => {
+            const q = d.questionBank[qIdx];
+            const ans = state.quizAnswers[d.id + ':' + qIdx];
+            const hasAns = ans !== undefined;
+            const ok = ans === q.answer;
+            return `
+              <div class="hito-box ${ok ? 'done' : ''}">
+                <div style="font-weight:800;color:var(--med-900);">${pos + 1}. ${esc(q.q)}</div>
+                <div class="opts">
+                  ${q.options.map((opt, oi) => `
+                    <button type="button" class="opt-btn ${ans === oi ? 'selected' : ''}" onclick="answerQuiz('${d.id}', ${qIdx}, ${oi})">${esc(opt)}</button>
+                  `).join('')}
+                </div>
+                ${hasAns ? `<div class="feedback ${ok ? 'ok' : 'err'}">${ok ? '¡Bien! ' : 'Revisa el relato. '}${esc(q.feedback)}</div>` : ''}
+              </div>
+            `;
+          }).join('')}
+        `;
+      } else {
+        const hMap = state.completedHitos[d.id] || {};
+        modeContent = `
+          <p class="kicker">Modo Calle · Radio objetivo 25 m + guía GPS</p>
+          <p style="margin:0 0 12px;font-size:0.9rem;color:var(--sub);">Comprueba qué debes buscar en cada hito, valida GPS o respaldo manual y responde la observación en pantalla.</p>
+          ${d.hitos.map((h, idx) => {
+            const key = d.id + ':' + h.id;
+            const done = !!hMap[h.id];
+            const manual = !!state.manualHitos[key];
+            const chosen = state.quizAnswers['hito:' + key];
+            const gMsg = gpsStatus[key] || `GPS objetivo: ${h.lat}, ${h.lng} · Radio ${h.radiusMeters} m`;
+            return `
+              <div class="hito-box ${done ? 'done' : ''}">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                  <strong>Hito ${idx + 1}: ${esc(h.name)}</strong>
+                  <span class="badge ${done ? 'badge-done' : 'badge-todo'}">${done ? 'Validado ✓' : 'Pendiente'}</span>
+                </div>
+                <div class="gps-guide"><strong>Qué buscar con GPS:</strong> ${esc(h.prompt)} · <em>Coordenadas: ${h.lat}, ${h.lng} (≤ ${h.radiusMeters} m)</em></div>
+                <div class="gps-line">${esc(gMsg)}</div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+                  <button type="button" class="btn btn-primary" onclick="checkGps('${d.id}', DISTRICTS.find(x=>x.id==='${d.id}').hitos[${idx}])">Comprobar GPS (25 m)</button>
+                  <button type="button" class="btn btn-secondary" onclick="toggleManual('${d.id}', '${h.id}')">${manual ? 'Validación manual activada ✓' : 'Validación manual / sin señal'}</button>
+                </div>
+                <div class="opts">
+                  ${h.options.map((opt, oi) => `
+                    <button type="button" class="opt-btn ${chosen === oi ? 'selected' : ''}" onclick="selectHitoOption('${d.id}', '${h.id}', ${oi})">${esc(opt)}</button>
+                  `).join('')}
+                </div>
+                <button type="button" class="btn btn-accent" onclick="validateHito('${d.id}', DISTRICTS.find(x=>x.id==='${d.id}').hitos[${idx}])">${done ? 'Revalidar hito' : 'Validar hito'}</button>
+                ${(!gpsChecked[key] && !manual) ? `<div style="margin-top:6px;font-size:0.8rem;color:var(--terra-700);font-weight:700;">${esc(t.gpsReq)}</div>` : ''}
+              </div>
+            `;
+          }).join('')}
+        `;
+      }
+
+      const noteVal = state.familyNotes[d.id] || '';
+
+      document.getElementById('mainPanel').innerHTML = `
+        <div class="mode-chooser">
+          <button type="button" class="mode-card ${state.mode === 'casa' ? 'active' : ''}" onclick="setMode('casa')">
+            <strong>Modo Casa (Preguntas del relato)</strong>
+            <span>4 preguntas aleatorias por distrito con explicación inmediata.</span>
+          </button>
+          <button type="button" class="mode-card ${state.mode === 'calle' ? 'active' : ''}" onclick="setMode('calle')">
+            <strong>Modo Calle (Ruta 25 m + observación)</strong>
+            <span>Hitos físicos verificables con guía GPS y respaldo manual.</span>
+          </button>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
+          <div>
+            <p class="kicker">Distrito ${d.order} de 19 · Voz de ${esc(d.voice)}</p>
+            <h2 class="title">${esc(d.name)}</h2>
+            <div style="font-size:0.88rem;color:var(--sub);">${esc(d.zone)}</div>
+          </div>
+          <span class="badge ${isDone ? 'badge-done' : 'badge-todo'}">${isDone ? 'Gominola obtenida ✓' : 'Sin gominola aún'}</span>
+        </div>
+
+        <div class="todo-box">
+          <h3>${esc(t.todoTitle)}</h3>
+          <ul>${todoItems.map(item => `<li>${esc(item)}</li>`).join('')}</ul>
+        </div>
+
+        <div class="hero-img-wrap">
+          <img src="${esc(d.imageUrl)}" alt="Ilustración familiar de ${esc(d.name)}"
+               onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${esc(d.fallbackImageUrl)}';}else{this.style.display='none';document.getElementById('fb-${d.id}').style.display='block';}" />
+          <div class="img-fallback" id="fb-${d.id}" style="display:none;">
+            Imagen pendiente en GitHub: <code>https://bylinedu.github.io/vemimun/img/d${String(d.order).padStart(2,'0')}.jpeg</code>
           </div>
         </div>
-                <div class="haptic-panel">
-          <div class="haptic-svg-box">
-            ${stop.imageSrc
-              ? `<img src="${escA(stop.imageSrc)}" alt="${escA(data.hapticTitle)}" style="width:100%;height:100%;object-fit:contain;border-radius:10px;background:#ffffff;padding:4px;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;">${stop.hapticSvg}</div>`
-              : stop.hapticSvg}
+
+        <details class="accordion" open>
+          <summary>${esc(t.accordionSummary)}</summary>
+          <div class="${state.guidedRead ? 'guided-read' : ''}">
+            <p class="story-p">${esc(d.storyExcerpt)}</p>
+            <p class="story-p">${esc(extendedStory)}</p>
           </div>
-          <div><div class="dua-label" style="margin-bottom:4px;">${esc(data.hapticTitle)}</div><p style="margin:0;font-size:0.9rem;">${esc(data.hapticAudio)}</p></div>
+        </details>
+
+        ${modeContent}
+
+        <div class="note-box">
+          <label for="familyNoteArea" style="font-weight:800;color:var(--med-900);">
+            ${esc(t.notePrefix)} ${d.order} · ${esc(d.name)} ${esc(t.optional)}
+          </label>
+          <textarea id="familyNoteArea" placeholder="${esc(t.notePlaceholder)}" oninput="saveFamilyNote('${d.id}', this.value)">${esc(noteVal)}</textarea>
         </div>
-        <div class="hints-box">
-          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;"><strong style="font-size:0.86rem;color:#5c3706;">${esc(tr.hintsTitle(hintsShown, data.hints.length))}</strong><button type="button" class="btn btn-secondary" style="padding:6px 11px;font-size:0.8rem;" onclick="revealHint('${stop.id}')" ${hintsShown >= data.hints.length ? 'disabled' : ''}>${esc(hintsShown >= data.hints.length ? tr.allHintsBtn : tr.nextHintBtn)}</button></div>
-          ${hintsHtml}
-        </div>
-        <div class="challenge-box">
-          <div class="dua-label">${esc(tr.challengeTitle)}</div>
-          <div class="challenge-grid">
-            <div class="challenge-pill"><strong>${esc(tr.streetStepLabel)}:</strong> ${esc(data.streetStep)}</div>
-            <div class="challenge-pill"><strong>${esc(tr.homeStepLabel)}:</strong> ${esc(data.homeStep)}</div>
-          </div>
-        </div>
-        ${!unlocked ? `<div style="margin-top:14px;background:var(--warn-bg);border:1px solid #f2cf8d;border-radius:12px;padding:14px;font-size:0.9rem;color:#5c3706;">${tr.lockNotice(esc(data.name), stop.order - 1, esc(prev))}</div>` : `
-        <div class="validation-box">
-          <div class="dua-label">${esc(tr.validationTitle)}</div>
-          <div class="validation-modes">
-            <button type="button" class="mode-btn ${state.validationMode === 'remote' ? 'active' : ''}" onclick="setMode('remote')">${esc(tr.modeRemote)}</button>
-            <button type="button" class="mode-btn ${state.validationMode === 'gps' ? 'active' : ''}" onclick="setMode('gps')">${esc(tr.modeGps)}</button>
-          </div>
-          ${modeHtml}
-          <div class="note-row"><label class="field-label" for="noteInput">${esc(tr.noteLabel(data.name))}</label><textarea id="noteInput" rows="2" class="text-area" oninput="updateNote('${stop.id}', this.value)" placeholder="${escA(tr.notePlaceholder)}">${esc(state.notesByStop[stop.id] || '')}</textarea></div>
-          <div class="action-footer"><button type="button" class="btn btn-accent" onclick="completeStop('${stop.id}')">${esc(done ? tr.revalidateBtn : tr.completeBtn)}</button>${nextBtn}</div>
-        </div>`}
       `;
     }
 
-    function renderLogbook() {
-      const tr = t();
-      const doneStops = DISTRICTS.filter(d => state.completedIds.includes(d.id));
-      const box = document.getElementById('logbookEntries');
-      if (doneStops.length === 0) {
-        box.innerHTML = `<div class="log-entry"><div class="log-entry-head">${esc(tr.noLogYetTitle)}</div><p class="log-entry-body">${esc(tr.noLogYetBody)}</p></div>`;
-      } else {
-        box.innerHTML = doneStops.map(d => {
-          const data = stopData(d);
-          const note = (state.notesByStop[d.id] || '').trim();
-          return `<div class="log-entry"><div class="log-entry-head"><span>${esc(tr.logThreadLabel(d.order, data.name, d.voice))}</span><span class="badge badge-done">${esc(tr.statusDone)}</span></div><p class="log-entry-body">${esc(data.threadSummary)}</p><p class="log-entry-body" style="color:var(--med-900);"><strong>${esc(tr.logNoteLabel)}</strong> ${esc(note || tr.noNote)}</p></div>`;
-        }).join('');
-      }
-      const sumCard = document.getElementById('finalSummaryCard');
-      if (doneStops.length === DISTRICTS.length) {
-        sumCard.classList.add('visible');
-        document.getElementById('finalSummaryBody').innerHTML = `<ul style="margin:0 0 10px;padding-left:20px;">${doneStops.map(d => { const data = stopData(d); const n = (state.notesByStop[d.id] || '').trim(); return `<li><strong>${esc(data.name)}:</strong> ${esc(data.threadSummary)}${n ? ` <em>(${esc(n)})</em>` : ''}</li>`; }).join('')}</ul><p style="margin:0 0 6px;font-size:0.85rem;color:var(--text-muted);">${esc(tr.expNote)}</p><p style="margin:0 0 4px;font-size:0.82rem;color:var(--text-muted);"><strong>${esc(tr.bibRef)}</strong></p><p style="margin:0;font-size:0.82rem;color:var(--text-muted);">${esc(state.lang === "ca" ? "Web del projecte: " : "Web del proyecto: ")}<a href="http://vemimun.bylinedu.org/" target="_blank" rel="noopener noreferrer" style="color:var(--med-800);font-weight:700;">http://vemimun.bylinedu.org/</a></p>`;
-      } else {
-        sumCard.classList.remove('visible');
-      }
-    }
-
-    function renderAll() {
-      try {
-        renderChrome();
-        renderSidebar();
-        renderActiveStop();
-        renderLogbook();
-      } catch (err) {
-        const host = document.getElementById('activeStopCard');
-        if (host) {
-          host.innerHTML = '<p style="color:#a84220;font-weight:700;">Error de renderizado: ' + String(err && err.message || err) + '</p>';
-        }
-      }
-    }
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', renderAll);
-    } else {
-      renderAll();
-    }
+    render();
   </script>
 </body>
 </html>
-Mostrando operacion-gominolas-piloto-v4-8.html.
