@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Operación Gominolas · València: Fil d'Històries (VEMIMUN · v7)</title>
+  <title>Operación Gominolas · València: Fil d'Històries (VEMIMUN · v7.1)</title>
   <style>
     :root {
       --bg: #faf6ef;
@@ -275,6 +275,21 @@
     </div>
   </section>
 
+  <div class="banner">
+    <div class="banner-inner" id="bannerBox" role="status" aria-live="polite"></div>
+  </div>
+
+  <main class="container">
+    <aside class="card">
+      <p class="kicker" id="asideKicker">Zonas y distritos</p>
+      <h2 class="title" id="asideTitle">19 Distritos</h2>
+      <p id="asideDesc" style="margin:0 0 10px;font-size:0.84rem;color:var(--sub);">Elige cualquier distrito para avanzar por zonas en el momento que prefieras.</p>
+      <div class="district-list" id="districtList"></div>
+    </aside>
+
+    <section class="card" id="mainPanel"></section>
+  </main>
+
   <section class="save-panel" aria-label="Guardar o cargar partida">
     <div class="save-inner">
       <div class="save-meta">
@@ -297,21 +312,6 @@
       </div>
     </div>
   </section>
-
-  <div class="banner">
-    <div class="banner-inner" id="bannerBox" role="status" aria-live="polite"></div>
-  </div>
-
-  <main class="container">
-    <aside class="card">
-      <p class="kicker" id="asideKicker">Zonas y distritos</p>
-      <h2 class="title" id="asideTitle">19 Distritos</h2>
-      <p id="asideDesc" style="margin:0 0 10px;font-size:0.84rem;color:var(--sub);">Elige cualquier distrito para avanzar por zonas en el momento que prefieras.</p>
-      <div class="district-list" id="districtList"></div>
-    </aside>
-
-    <section class="card" id="mainPanel"></section>
-  </main>
 
   <footer>
     <p><strong>VEMIMUN es un proyecto de la Asociación ByLinedu · Licencia CC BY-NC-ND</strong></p>
@@ -1656,7 +1656,7 @@
     function buildSavePayload() {
       return {
         app: 'vemimun-operacion-gominolas',
-        version: 'v7.0',
+        version: 'v7.1',
         savedAt: new Date().toISOString(),
         state: state
       };
